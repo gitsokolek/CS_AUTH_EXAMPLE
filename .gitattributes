@@ -1,0 +1,5 @@
+# Git sam pilnuje znaków końca linii, żeby pliki działały i na Windowsie, i na Linuksie.
+* text=auto
+
+# Cudza biblioteka: zapisujemy ją bajt w bajt, żeby jej suma kontrolna zawsze się zgadzała.
+src/Biblioteka.Api/wwwroot/lib/** -text linguist-vendored

@@ -1,0 +1,305 @@
+/*
+    Po co: wygląd całej strony.
+    Gdzie i w jakim celu: dołącza go index.html. Słowo przed klamrą mówi, co opisujemy,
+    a linijki w klamrze mówią, jak to ma wyglądać.
+*/
+
+/* Kolory używane w wielu miejscach. Dzięki nazwom wystarczy zmienić je raz. */
+:root {
+    --ink: #20292b; /* zwykły tekst */
+    --faded: #55605f; /* tekst mniej ważny */
+    --paper: #f4f1ea; /* tło strony */
+    --card: #fff; /* tło ramek */
+    --line: #d8d2c4; /* cienkie linie */
+    --accent: #1d5b4f; /* przyciski i odnośniki */
+    --danger: #a12a1f; /* błędy i kasowanie */
+}
+
+/* Wszystkie elementy: szerokość liczymy razem z obramowaniem, bo tak jest łatwiej. */
+* {
+    box-sizing: border-box; /* szerokość obejmuje obramowanie i odstępy */
+}
+
+/* Cała strona. */
+body {
+    margin: 0; /* bez pustego paska dookoła */
+    color: var(--ink); /* kolor liter */
+    background: var(--paper); /* kolor tła */
+    font: 1rem/1.5 system-ui, sans-serif; /* rozmiar, odstęp między wierszami i krój liter z systemu */
+}
+
+/* Części, których Alpine jeszcze nie przygotował, są ukryte. */
+[x-cloak] {
+    display: none; /* nie pokazuj */
+}
+
+/* Pasek na górze strony. */
+header {
+    display: flex; /* ustaw wszystko w jednym rzędzie */
+    flex-wrap: wrap; /* gdy brakuje miejsca, przejdź do następnego rzędu */
+    align-items: center; /* wyrównaj w pionie do środka */
+    gap: 0.5rem 1.5rem; /* odstępy między elementami */
+    padding: 0.75rem 1rem; /* miejsce przy brzegach */
+    background: var(--card); /* białe tło */
+    border-bottom: 1px solid var(--line); /* cienka linia pod paskiem */
+}
+
+/* Napis w lewym górnym rogu: status klienta albo rola. */
+.badge {
+    margin: 0; /* bez dodatkowych odstępów */
+    padding: 0.35rem 0.9rem; /* miejsce wokół napisu */
+    color: #fff; /* białe litery */
+    background: var(--accent); /* zwykły kolor, gdy nie ma statusu */
+    border-radius: 2rem; /* zaokrąglone brzegi */
+    font-weight: 700; /* grube litery */
+}
+
+/* Status brązowy. */
+.badge[data-status="bronze"] {
+    background: #8a4a17; /* brąz */
+}
+
+/* Status srebrny. */
+.badge[data-status="silver"] {
+    background: #59646c; /* srebro */
+}
+
+/* Status złoty. */
+.badge[data-status="gold"] {
+    background: #7c5c00; /* ciemne złoto, żeby białe litery były czytelne */
+}
+
+/* Status platynowy. */
+.badge[data-status="platinum"] {
+    background: #2c5675; /* stalowy błękit */
+}
+
+/* Nazwa programu. */
+h1 {
+    margin: 0; /* bez dodatkowych odstępów */
+    font-size: 1.25rem; /* trochę większe litery */
+}
+
+/* Tytuły ramek. */
+h2 {
+    margin: 0 0 0.75rem; /* odstęp tylko pod spodem */
+    font-size: 1.15rem; /* trochę większe litery */
+}
+
+/* Mniejszy tytuł w środku ramki. */
+h3 {
+    margin: 1rem 0 0.25rem; /* większy odstęp nad tytułem niż pod nim */
+    font-size: 1rem; /* zwykła wielkość liter */
+}
+
+/* Odnośniki do trzech stron. */
+nav {
+    display: flex; /* obok siebie */
+    gap: 1rem; /* odstęp między odnośnikami */
+}
+
+/* Jeden odnośnik. */
+nav a {
+    color: var(--accent); /* zielony */
+}
+
+/* Odnośnik do strony, na której teraz jesteśmy. */
+nav a[aria-current] {
+    color: var(--ink); /* kolor zwykłego tekstu */
+    font-weight: 700; /* grube litery */
+    text-decoration: none; /* bez podkreślenia */
+}
+
+/* Login i przycisk wylogowania. */
+.user {
+    display: flex; /* obok siebie */
+    align-items: center; /* wyrównaj w pionie do środka */
+    gap: 0.75rem; /* odstęp */
+    margin: 0 0 0 auto; /* odsuń do prawego brzegu */
+}
+
+/* Wiadomość, jak poszła ostatnia czynność. */
+.message {
+    display: block; /* cały wiersz dla siebie */
+    min-height: 1.5rem; /* zajmuje miejsce także wtedy, gdy jest pusta, więc strona nie skacze */
+    margin: 0.75rem 1rem 0; /* odstępy od innych części */
+    color: var(--accent); /* zielony, gdy się udało */
+    font-weight: 700; /* grube litery */
+}
+
+/* Wiadomość o błędzie. */
+.message[data-failed="true"] {
+    color: var(--danger); /* czerwony */
+}
+
+/* Właściwa treść: kolumny obok siebie, a na wąskim ekranie jedna pod drugą. */
+main {
+    display: grid; /* siatka */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); /* tyle kolumn, ile się zmieści */
+    align-items: start; /* kolumny zaczynają się na tej samej wysokości */
+    gap: 1rem; /* odstęp między kolumnami */
+    max-width: 90rem; /* na ogromnym ekranie strona nie rozciąga się bez końca */
+    padding: 0.75rem 1rem 2rem; /* miejsce przy brzegach */
+}
+
+/* Jedna kolumna. */
+.column {
+    display: grid; /* ramki jedna pod drugą */
+    gap: 1rem; /* odstęp między ramkami */
+    min-width: 0; /* długi tekst nie rozepchnie kolumny */
+}
+
+/* Jedna ramka. */
+.card {
+    padding: 1rem; /* miejsce w środku */
+    overflow-x: auto; /* zbyt szeroką tabelkę można przesuwać */
+    background: var(--card); /* białe tło */
+    border: 1px solid var(--line); /* cienkie obramowanie */
+    border-radius: 0.5rem; /* zaokrąglone rogi */
+}
+
+/* Formularz: pola obok siebie, a przycisk na końcu. */
+form {
+    display: flex; /* w jednym rzędzie */
+    flex-wrap: wrap; /* gdy brakuje miejsca, przejdź do następnego rzędu */
+    align-items: end; /* przycisk na wysokości pól, a nie podpisów */
+    gap: 0.75rem; /* odstępy */
+}
+
+/* Podpis nad polem. */
+form label {
+    display: grid; /* podpis nad polem, a nie obok */
+    flex: 1 1 11rem; /* pola dzielą się miejscem po równo */
+    font-size: 0.9rem; /* trochę mniejsze litery */
+}
+
+/* Pola, listy i przyciski mają takie same litery jak reszta strony. */
+input,
+select,
+button {
+    padding: 0.45rem 0.7rem; /* miejsce w środku */
+    border: 1px solid var(--faded); /* widoczne obramowanie */
+    border-radius: 0.35rem; /* zaokrąglone rogi */
+    font: inherit; /* ten sam krój liter */
+}
+
+/* Zwykły przycisk. */
+button {
+    color: #fff; /* białe litery */
+    background: var(--accent); /* zielone tło */
+    border-color: var(--accent); /* obramowanie w kolorze tła */
+    overflow-wrap: normal; /* na telefonie nie łam słów w środku */
+    cursor: pointer; /* rączka zamiast strzałki */
+}
+
+/* Przycisk mniej ważny. */
+button.quiet {
+    color: var(--accent); /* zielone litery */
+    background: none; /* bez tła */
+}
+
+/* Przycisk, który coś kasuje. */
+button.danger {
+    color: var(--danger); /* czerwone litery */
+    background: none; /* bez tła */
+    border-color: var(--danger); /* czerwone obramowanie */
+}
+
+/* Element wybrany klawiaturą ma wyraźną ramkę. */
+:focus-visible {
+    outline: 3px solid #c77700; /* gruba pomarańczowa linia */
+    outline-offset: 2px; /* mały odstęp */
+}
+
+/* Tabelka. */
+table {
+    width: 100%; /* cała szerokość ramki */
+    border-collapse: collapse; /* jedna linia między komórkami zamiast dwóch */
+}
+
+/* Komórki tabelki. */
+th,
+td {
+    padding: 0.4rem 0.75rem 0.4rem 0; /* odstępy między kolumnami */
+    border-top: 1px solid var(--line); /* linia nad każdym wierszem */
+    overflow-wrap: anywhere; /* długie napisy można łamać */
+    text-align: left; /* tekst od lewej */
+    vertical-align: top; /* tekst od góry */
+}
+
+/* Krótkie nazwy zostają w jednym kawałku. */
+th,
+code,
+td span {
+    white-space: nowrap; /* nie łam */
+}
+
+/* Nagłówki kolumn. */
+th {
+    border-top: 0; /* bez linii nad nagłówkiem */
+    color: var(--faded); /* mniej widoczne litery */
+    font-size: 0.85rem; /* mniejsze litery */
+}
+
+/* Listy w tabelce i w dzienniku. */
+ul {
+    margin: 0; /* bez dodatkowych odstępów */
+    padding: 0; /* bez wcięcia */
+    list-style: none; /* bez kropek */
+}
+
+/* Podpowiedzi. */
+.hint {
+    color: var(--faded); /* mniej widoczne litery */
+    font-size: 0.9rem; /* trochę mniejsze litery */
+}
+
+/* Pasek odliczania. */
+progress {
+    display: block; /* pod napisem */
+    width: 100%; /* cała szerokość */
+    accent-color: var(--accent); /* zielony */
+}
+
+/* Pole wyboru razem z podpisem. */
+.check {
+    display: block; /* cały wiersz dla siebie */
+    margin: 0.5rem 0; /* odstęp nad i pod */
+}
+
+/* Cały JWT. */
+.token {
+    padding: 0.75rem; /* miejsce w środku */
+    overflow-wrap: anywhere; /* bilet to jedno bardzo długie słowo, więc trzeba je łamać */
+    background: var(--paper); /* delikatne tło */
+    border-radius: 0.35rem; /* zaokrąglone rogi */
+    font: 0.85rem/1.6 ui-monospace, monospace; /* wszystkie litery tej samej szerokości */
+}
+
+/* Pierwsza część biletu: nagłówek. */
+.token span:nth-child(1) {
+    color: #a3263f; /* malinowy */
+}
+
+/* Druga część biletu: napisy. */
+.token span:nth-child(2) {
+    color: #5b3f9e; /* fioletowy */
+}
+
+/* Trzecia część biletu: podpis. */
+.token span:nth-child(3) {
+    color: #0b6078; /* morski */
+}
+
+/* Jedno zdarzenie w dzienniku. */
+.events li {
+    padding: 0.2rem 0; /* odstęp między wierszami */
+    overflow-wrap: anywhere; /* długie adresy można łamać */
+    font-size: 0.9rem; /* trochę mniejsze litery */
+}
+
+/* Godzina zdarzenia. */
+.events time {
+    color: var(--faded); /* mniej widoczne litery */
+    font-variant-numeric: tabular-nums; /* każda cyfra ma tę samą szerokość, więc godziny są równo */
+}

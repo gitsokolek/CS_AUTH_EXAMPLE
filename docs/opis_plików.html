@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opis plików – Biblioteka</title>
+<!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+<link rel="stylesheet" href="dokumentacja.css">
+<style>
+  /* Strona „Opis plików”: pierwsza kolumna z nazwą pliku jest węższa. */
+  td:first-child, th:first-child { width: 36%; }
+  @media (max-width: 40rem) { td:first-child, th:first-child { width: auto; } }
+</style>
+</head>
+<body>
+
+<!-- Pasek z powrotem do strony głównej dokumentacji. -->
+<nav class="pasek">
+  <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+  <span class="marka">Biblioteka – demo JWT</span>
+</nav>
+
+<main class="tresc">
+
+<header>
+  <h1>Opis plików</h1>
+  <p class="podtytul">Który plik za co odpowiada</p>
+</header>
+
+<p>Konfiguracja tokenów mieści się w jednym pliku i dwóch klasach: w sekcji Tokens pliku <code>appsettings.json</code> oraz w klasach <code>TokenSettings</code> i <code>TokensSetup</code>. Za działanie odpowiadają głównie <code>SessionService</code> (refresh tokeny i sesje) oraz <code>JwtIssuer</code> (JWT).</p>
+
+<p>Ścieżki podaję względem <code>src/Biblioteka.Api</code>, a liczby w nawiasach to numery linii. Przeczytałem kod, ale nie uruchamiałem programu ani testów.</p>
+
+<h2>Konfiguracja</h2>
+<table>
+  <thead>
+    <tr><th scope="col">Plik</th><th scope="col">Za co odpowiada</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>appsettings.json</code>, sekcja Tokens (4–13)</td>
+      <td>Issuer, Audience, czas życia JWT (15 sekund) i czas sesji (30 minut)</td>
+    </tr>
+    <tr>
+      <td><code>Auth/TokenSettings.cs</code></td>
+      <td>Klasa, do której trafia sekcja Tokens. Dopuszcza JWT do 5 minut i sesję do 1 doby. Przy złych wartościach program nie wystartuje.</td>
+    </tr>
+    <tr>
+      <td><code>Auth/TokensSetup.cs</code></td>
+      <td>AddTokens (38) rejestruje usługi, klucz podpisu i JWT Bearer. ConfigureJwt (116) określa, jaki JWT jest ważny. RequireRole (101) wpuszcza pod adres tylko wybrane role.</td>
+    </tr>
+    <tr>
+      <td><code>Program.cs</code></td>
+      <td>Woła AddTokens (29), włącza uwierzytelnianie (62) i autoryzację (68), dołącza adresy logowania (71)</td>
+    </tr>
+    <tr>
+      <td><code>Biblioteka.Api.csproj</code> (7) i <code>Directory.Packages.props</code> (15, katalog główny)</td>
+      <td>Pakiet Microsoft.AspNetCore.Authentication.JwtBearer 11.0.1, który sprawdza JWT</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>appsettings.Development.json</code> nie ma sekcji Tokens, więc niczego w tokenach nie zmienia. <code>Properties/launchSettings.json</code> działa tylko pośrednio: ustawia tryb Development i adres https, a ciasteczko z refresh tokenem ma cechę Secure.</p>
+
+<h2>Działanie po stronie serwera</h2>
+<table>
+  <thead>
+    <tr><th scope="col">Plik</th><th scope="col">Za co odpowiada</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>Auth/AuthEndpoints.cs</code></td>
+      <td>Adresy login, refresh i logout dla każdej roli. Send (197) odsyła JWT w treści, a refresh token w ciasteczku.</td>
+    </tr>
+    <tr>
+      <td><code>Auth/SessionService.cs</code></td>
+      <td>StartAsync (59) otwiera sesję, RefreshAsync (109) wymienia refresh token na nową parę tokenów, EndAsync (183) i EndAllAsync (202) kończą sesje. Drugie użycie tego samego refresh tokena kończy całą sesję (160).</td>
+    </tr>
+    <tr>
+      <td><code>Auth/JwtIssuer.cs</code></td>
+      <td>Create (43) składa i podpisuje JWT z danymi konta i numerem sesji</td>
+    </tr>
+    <tr>
+      <td><code>Auth/RefreshCookie.cs</code></td>
+      <td>Zapisuje, odczytuje i kasuje ciasteczko __Host-refresh-{rola}, niewidoczne dla skryptów</td>
+    </tr>
+    <tr>
+      <td><code>Data/Session.cs</code> i <code>Data/LibraryDb.cs</code> (22)</td>
+      <td>Tabela Sessions: skrót aktualnego refresh tokena i koniec sesji. Samego tokena w bazie nie ma.</td>
+    </tr>
+    <tr>
+      <td><code>Auth/EndedSessions.cs</code></td>
+      <td>Lista zakończonych sesji, dzięki której JWT przestaje działać od razu po wylogowaniu</td>
+    </tr>
+    <tr>
+      <td><code>Auth/SameOriginFilter.cs</code></td>
+      <td>Odrzuca refresh i logout wysłane z cudzej strony (CSRF)</td>
+    </tr>
+    <tr>
+      <td><code>Auth/CurrentUser.cs</code></td>
+      <td>Odczytuje z JWT numer konta, status i numer sesji</td>
+    </tr>
+    <tr>
+      <td><code>Auth/AuthContracts.cs</code>, rekord TokenResponse (82)</td>
+      <td>Treść odpowiedzi: JWT i liczba sekund ważności</td>
+    </tr>
+    <tr>
+      <td><code>Accounts/AccountService.cs</code></td>
+      <td>Sprawdza hasło przed wydaniem tokenów (54). Zmiana hasła (153) i skasowanie konta (218) kończą wszystkie sesje.</td>
+    </tr>
+    <tr>
+      <td><code>Books/LoanEndpoints.cs</code> (79–85)</td>
+      <td>Przykład użycia JWT: numer konta i status, od którego zależy limit książek, pochodzą z tokena</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Działanie po stronie klienta</h2>
+<table>
+  <thead>
+    <tr><th scope="col">Plik</th><th scope="col">Za co odpowiada</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>wwwroot/js/session.js</code></td>
+      <td>Trzyma JWT tylko w pamięci strony, dołącza go do żądań (218), odświeża (110), a po kodzie 401 ponawia żądanie (171)</td>
+    </tr>
+    <tr>
+      <td><code>wwwroot/js/app.js</code></td>
+      <td>Odlicza czas ważności (184) i uruchamia odświeżanie (215)</td>
+    </tr>
+    <tr>
+      <td><code>wwwroot/js/jwt.js</code></td>
+      <td>Odczytuje treść JWT do pokazania na stronie. Podpis sprawdza tylko serwer.</td>
+    </tr>
+    <tr>
+      <td><code>postman/*.json</code> (katalog główny)</td>
+      <td>Skrypt przed każdym żądaniem odświeża przeterminowany JWT</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Na co uważać</h2>
+<p><strong>Klucza podpisu nie ma w żadnym pliku.</strong> TokensSetup.cs (56) losuje go przy każdym uruchomieniu. Po restarcie stare JWT nie działają, a sesje znikają razem z bazą, która jest w pamięci.</p>
+<p><strong>Część parametrów jest zapisana na stałe w kodzie.</strong> To algorytm HS256 (JwtIssuer.cs 88, TokensSetup.cs 132), długość refresh tokena (SessionService.cs 51) i cechy ciasteczka (RefreshCookie.cs 67).</p>
+<p><strong>RefreshTokenLifetime to czas całej sesji od zalogowania.</strong> Odświeżanie go nie przedłuża (SessionService.cs 77).</p>
+<p>Oczekiwane zachowanie tokenów dobrze pokazują też testy JwtTests, RefreshTests i LoginTests w folderze <code>tests/Biblioteka.Tests/Auth</code>.</p>
+
+<h2>Czy w tym projekcie jest więc sesja?</h2>
+<p>Tak, ale jest to sesja logowania związana z refresh tokenem, a nie klasyczna sesja w stylu HttpSession z Javy.</p>
+<p>Sesja to tutaj jeden wiersz w tabeli Sessions (<code>Data/Session.cs</code>). Powstaje przy logowaniu i jest ważna do wylogowania, najwyżej 30 minut. Zawiera tylko numer sesji, numer konta, skrót aktualnego refresh tokena i termin końca. Jest potrzebna, bo refresh token ma działać tylko raz i dać się unieważnić, a to serwer musi gdzieś zapamiętać.</p>
+<p>Klasycznej sesji nie ma: w kodzie nie występuje AddSession, UseSession, HttpContext.Session ani logowanie ciasteczkiem (AddCookie). Przy zwykłym żądaniu, na przykład o listę książek, serwer nie szuka sesji w bazie. Numer konta, rolę i status odczytuje z samego JWT. Do tabeli Sessions zagląda tylko przy logowaniu, odświeżaniu, wylogowaniu, zmianie hasła i kasowaniu konta.</p>
+<p>Projekt nie jest jednak w pełni bezstanowy. JWT zawiera numer sesji (claim sid), a serwer przy każdym żądaniu z JWT sprawdza w pamięci, czy ta sesja nie została zakończona (<code>Auth/TokensSetup.cs</code>, linia 154, i klasa EndedSessions). Bez tego JWT działałby jeszcze do 15 sekund po wylogowaniu.</p>
+<p>Nie pomyl tego z klasą Session w <code>wwwroot/js/session.js</code>. Ona pilnuje JWT w przeglądarce i nie jest sesją po stronie serwera.</p>
+
+</main>
+
+<footer class="stopka">
+  <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+</footer>
+
+</body>
+</html>

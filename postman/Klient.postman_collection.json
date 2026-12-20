@@ -1,0 +1,805 @@
+{
+  "info": {
+    "_postman_id": "3d0f6a52-8f0e-4f0a-9c55-0b6f5f2c1a01",
+    "name": "Biblioteka: klient",
+    "description": "Żądania klienta biblioteki: zakładanie konta, logowanie, wypożyczanie i oddawanie książek.\n\n**Jak zacząć:** uruchom web service, a potem wysyłaj żądania od góry do dołu. Możesz też uruchomić całą kolekcję naraz (przycisk Run).\n\n**JWT działa tylko 15 sekund.** Kolekcja odświeża go sama. Żeby zobaczyć, co się dzieje bez odświeżania, wpisz w zmiennych kolekcji (zakładka Variables) `autoRefresh` = `nie` i odczekaj 15 sekund.\n\n**Certyfikat:** adres `https://localhost:7443` ma certyfikat, który komputer wystawił sam sobie. Żądania z tej kolekcji to uwzględniają. Nie dotyczy to samoczynnego odświeżania, bo skrypty słuchają tylko ustawień całego Postmana. Dlatego wyłącz w nich „SSL certificate verification”. Wyłączaj to tylko na czas zabawy z tym projektem.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Konto i tokeny",
+      "description": "Klient zakłada konto, loguje się i odświeża JWT.",
+      "item": [
+        {
+          "name": "Załóż konto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 201 znaczy „utworzono”.",
+                  "pm.test('Konto założone', () => pm.response.to.have.status(201));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 201) {",
+                  "    // Zapamiętujemy login, bo przyda się przy logowaniu.",
+                  "    pm.collectionVariables.set('login', pm.response.json().login);",
+                  "",
+                  "    // Numer konta przyda się adminowi przy zmianie statusu.",
+                  "    pm.collectionVariables.set('clientId', pm.response.json().id);",
+                  "",
+                  "    // Nowy klient zaczyna od statusu bronze.",
+                  "    pm.test('Status na początek to bronze', () => pm.expect(pm.response.json().status).to.equal('bronze'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"ola-{{$timestamp}}-{{$randomInt}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/client/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "client",
+                "register"
+              ]
+            },
+            "description": "Klient sam zakłada sobie konto. Login kończy się numerem, żeby za każdym razem był inny."
+          },
+          "response": []
+        },
+        {
+          "name": "Zaloguj się",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('Logowanie się udało', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // Zapamiętujemy JWT. Następne żądania dołączą go same.",
+                  "    pm.collectionVariables.set('accessToken', pm.response.json().accessToken);",
+                  "",
+                  "    // Refresh token jest tylko w ciasteczku. W treści odpowiedzi go nie ma.",
+                  "    pm.test('Refresh token jest w ciasteczku', () => pm.expect(pm.cookies.has('__Host-refresh-client')).to.be.true);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/client/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "client",
+                "login"
+              ]
+            },
+            "description": "Endpoint logowania klientów. W odpowiedzi jest JWT, a w ciasteczku `__Host-refresh-client` refresh token."
+          },
+          "response": []
+        },
+        {
+          "name": "Odśwież JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('JWT odświeżony', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // To naprawdę inny bilet, a nie stary wysłany drugi raz.",
+                  "    pm.test('Nowy JWT różni się od starego', () => pm.expect(pm.response.json().accessToken).to.not.equal(pm.collectionVariables.get('accessToken')));",
+                  "",
+                  "    // Zapamiętujemy nowy JWT.",
+                  "    pm.collectionVariables.set('accessToken', pm.response.json().accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/client/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "client",
+                "refresh"
+              ]
+            },
+            "description": "Wymienia refresh token z ciasteczka na nowy JWT i nowy refresh token. Stary refresh token przestaje działać."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Książki",
+      "description": "Klient wypożycza książkę i ją oddaje.",
+      "item": [
+        {
+          "name": "Lista książek",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('Lista książek przyszła', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // Na początku w bibliotece jest 20 książek, a bibliotekarz może dodać następne.",
+                  "    pm.test('Jest co najmniej 20 książek', () => pm.expect(pm.response.json().length).to.be.at.least(20));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "books"
+              ]
+            },
+            "description": "Książki, które można wypożyczyć."
+          },
+          "response": []
+        },
+        {
+          "name": "Wypożycz książkę",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 201 znaczy „utworzono”.",
+                  "pm.test('Książka wypożyczona', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": {{bookId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/loans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "loans"
+              ]
+            },
+            "description": "Wypożycza książkę o numerze ze zmiennej `bookId`."
+          },
+          "response": []
+        },
+        {
+          "name": "Moje książki",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('Lista moich książek przyszła', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // Najświeższe wypożyczenie jest ostatnie na liście. Jego numer przyda się przy oddawaniu.",
+                  "    const loan = pm.response.json().items.at(-1);",
+                  "    // Gdy klient nie ma żadnej książki, nie ma czego zapamiętać.",
+                  "    pm.collectionVariables.set('loanId', loan ? loan.id : '');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "loans"
+              ]
+            },
+            "description": "Wypożyczone książki i limit wynikający ze statusu zapisanego w JWT."
+          },
+          "response": []
+        },
+        {
+          "name": "Oddaj książkę",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 204 znaczy „zrobione”.",
+                  "pm.test('Książka oddana', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans/{{loanId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "loans",
+                "{{loanId}}"
+              ]
+            },
+            "description": "Oddaje książkę. Numer wypożyczenia pochodzi z żądania „Moje książki”."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Zmiana statusu",
+      "description": "Admin zmienia klientowi status, a klient widzi efekt dopiero w nowym JWT.",
+      "item": [
+        {
+          "name": "Admin loguje się",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('Admin zalogowany', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // JWT admina trzymamy osobno.",
+                  "    pm.collectionVariables.set('adminToken', pm.response.json().accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{adminLogin}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "admin",
+                "login"
+              ]
+            },
+            "description": "Tę część robi admin, dlatego jego JWT trafia do osobnej zmiennej `adminToken`."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin daje klientowi status gold",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 204 znaczy „zrobione”.",
+                  "pm.test('Status zmieniony', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"gold\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientId}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientId}}",
+                "status"
+              ]
+            },
+            "description": "Możliwe statusy: bronze, silver, gold, platinum. To żądanie wysyła admin."
+          },
+          "response": []
+        },
+        {
+          "name": "Klient odświeża JWT i widzi nowy status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('JWT odświeżony', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // Zapamiętujemy nowy JWT.",
+                  "    pm.collectionVariables.set('accessToken', pm.response.json().accessToken);",
+                  "",
+                  "    // Napisy na nowym bilecie.",
+                  "    const claims = JSON.parse(Buffer.from(pm.response.json().accessToken.split('.')[1], 'base64').toString());",
+                  "    // Pokazujemy je w konsoli Postmana.",
+                  "    console.log('Napisy w nowym JWT:', claims);",
+                  "    // Status zmienił się bez ponownego logowania.",
+                  "    pm.test('W nowym JWT jest status gold', () => pm.expect(claims.status).to.equal('gold'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/client/refresh",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "client",
+                "refresh"
+              ]
+            },
+            "description": "Wymienia refresh token z ciasteczka na nowy JWT i nowy refresh token. Stary refresh token przestaje działać. Dane konta są przy tym czytane z bazy od nowa."
+          },
+          "response": []
+        },
+        {
+          "name": "Nowy limit książek",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 200 znaczy „udało się”.",
+                  "pm.test('Lista moich książek przyszła', () => pm.response.to.have.status(200));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 200) {",
+                  "    // Status gold pozwala mieć 10 książek.",
+                  "    pm.test('Limit to teraz 10', () => pm.expect(pm.response.json().limit).to.equal(10));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "loans"
+              ]
+            },
+            "description": "Limit zależy od statusu zapisanego w JWT."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Czego klientowi nie wolno i wylogowanie",
+      "description": "Różnica między błędami 403 i 401.",
+      "item": [
+        {
+          "name": "Klient próbuje obejrzeć konta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 403 znaczy „wiem, kim jesteś, ale ci nie wolno”.",
+                  "pm.test('Klientowi nie wolno oglądać kont', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "accounts"
+              ]
+            },
+            "description": "Lista kont jest tylko dla admina."
+          },
+          "response": []
+        },
+        {
+          "name": "Wyloguj się",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 204 znaczy „zrobione”.",
+                  "pm.test('Wylogowano', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/client/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "client",
+                "logout"
+              ]
+            },
+            "description": "Kończy sesję. Od tej chwili nie działa ani JWT, ani refresh token."
+          },
+          "response": []
+        },
+        {
+          "name": "Po wylogowaniu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Kod 401 znaczy „nie wiem, kim jesteś”.",
+                  "pm.test('Po wylogowaniu JWT nie działa', () => pm.response.to.have.status(401));",
+                  "",
+                  "// Dalej idziemy tylko wtedy, gdy się udało.",
+                  "if (pm.response.code === 401) {",
+                  "    // Zapominamy bezużyteczny bilet.",
+                  "    pm.collectionVariables.set('accessToken', '');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/loans",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "loans"
+              ]
+            },
+            "description": "Ten sam JWT, który przed chwilą działał, teraz jest odrzucany."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Po co: odświeża JWT, gdy stracił ważność. Dzięki temu można klikać żądania bez patrzenia na zegarek.",
+          "// Gdzie i w jakim celu: Postman wykonuje ten skrypt przed każdym żądaniem z kolekcji.",
+          "",
+          "// Ustawienie z JWT tylko dla tego jednego żądania. Mają je żądania, które w cudzej kolekcji wysyła admin.",
+          "const own = pm.request.auth?.parameters().get('token');",
+          "// Nazwa zmiennej, w której jest potrzebny JWT. Z napisu {{adminToken}} zostaje samo adminToken.",
+          "const variable = own ? own.slice(2, -2) : 'accessToken';",
+          "// JWT z ostatniego logowania albo odświeżenia.",
+          "const token = pm.collectionVariables.get(variable);",
+          "// Odświeżanie można wyłączyć, żeby zobaczyć, co się dzieje po 15 sekundach.",
+          "const enabled = pm.variables.get('autoRefresh') === 'tak';",
+          "// Pod adresy z /api/auth/ wchodzi się bez JWT.",
+          "const tokenNeeded = !pm.request.url.getPath().startsWith('/api/auth/');",
+          "",
+          "// Odświeżamy tylko wtedy, gdy jest co odświeżać i jest po co.",
+          "if (token && enabled && tokenNeeded) {",
+          "    // Środkowa część JWT to napisy na bilecie, zapisane w formacie Base64Url.",
+          "    const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString());",
+          "",
+          "    // Napis exp mówi, do której sekundy bilet jest ważny. Gdy została mniej niż sekunda, prosimy o nowy.",
+          "    if (claims.exp * 1000 < Date.now() + 1000) {",
+          "        // Napis role mówi, pod czyj adres trzeba pójść. Refresh token jest w ciasteczku, a ciasteczka Postman dołącza sam.",
+          "        const request = { method: 'POST', url: pm.variables.replaceIn(`{{baseUrl}}/api/auth/${claims.role}/refresh`) };",
+          "",
+          "        // Wysyłamy prośbę. Właściwe żądanie poczeka, aż skończymy.",
+          "        pm.sendRequest(request, (error, response) => {",
+          "            // Udało się, więc nowy bilet zastępuje stary.",
+          "            if (!error && response.code === 200) {",
+          "                // Właściwe żądanie dołączy już nowy bilet.",
+          "                pm.collectionVariables.set(variable, response.json().accessToken);",
+          "                // Zostawiamy ślad w konsoli Postmana (menu View, Show Postman Console).",
+          "                console.log('JWT stracił ważność, więc został odświeżony.');",
+          "                // To wszystko.",
+          "                return;",
+          "            }",
+          "",
+          "            // Nie udało się połączyć albo serwer odmówił. Podpowiadamy, co zrobić.",
+          "            console.warn(error",
+          "                ? 'Nie da się odświeżyć JWT. Wyłącz w ustawieniach Postmana „SSL certificate verification” albo zaloguj się jeszcze raz.'",
+          "                : response.json().detail);",
+          "        });",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7443",
+      "type": "string",
+      "description": "Adres web service."
+    },
+    {
+      "key": "autoRefresh",
+      "value": "tak",
+      "type": "string",
+      "description": "tak: kolekcja sama odświeża JWT, nie: po 15 sekundach zobaczysz błąd 401."
+    },
+    {
+      "key": "login",
+      "value": "",
+      "type": "string",
+      "description": "Login klienta. Wpisuje go tu żądanie „Załóż konto”. Możesz wpisać własny."
+    },
+    {
+      "key": "password",
+      "value": "zielony-parasol-7",
+      "type": "string",
+      "description": "Hasło klienta."
+    },
+    {
+      "key": "clientId",
+      "value": "",
+      "type": "string",
+      "description": "Numer konta klienta. Wpisuje go tu skrypt."
+    },
+    {
+      "key": "bookId",
+      "value": "1",
+      "type": "string",
+      "description": "Numer książki do wypożyczenia."
+    },
+    {
+      "key": "loanId",
+      "value": "",
+      "type": "string",
+      "description": "Numer wypożyczenia. Wpisuje go tu skrypt."
+    },
+    {
+      "key": "adminLogin",
+      "value": "admin",
+      "type": "string",
+      "description": "Login pierwszego admina."
+    },
+    {
+      "key": "adminPassword",
+      "value": "admin",
+      "type": "string",
+      "description": "Hasło pierwszego admina. Działa tylko w trybie Development."
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string",
+      "description": "JWT admina. Wpisuje go tu skrypt."
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string",
+      "description": "JWT. Wpisują go tu skrypty po zalogowaniu i po odświeżeniu."
+    }
+  ]
+}

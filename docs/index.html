@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteka – dokumentacja projektu</title>
+<!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+<link rel="stylesheet" href="dokumentacja.css">
+<style>
+  /* Wygląd tylko strony głównej: nagłówek powitalny i kafelki z odnośnikami. */
+
+  /* Środek strony: wszystko w jednej kolumnie o ograniczonej szerokości. */
+  .strona {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 3rem;
+  }
+
+  /* Nagłówek powitalny. */
+  .hero { text-align: center; }
+  .hero .okruszek {
+    margin: 0 0 .6rem;
+    color: var(--akcent-2);
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .hero h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+  .hero .podtytul { max-width: 38rem; margin: .6rem auto 0; }
+
+  /* Pasek z najważniejszymi faktami o projekcie. */
+  .fakty {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem .7rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fakty li {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .8rem;
+    background: var(--karta);
+    border: 1px solid var(--linia);
+    border-radius: 999px;
+    font-size: .88rem;
+    box-shadow: var(--cien);
+  }
+  .fakty b { color: var(--akcent); font-weight: 600; }
+  .fakty code { background: none; padding: 0; font-size: .85em; }
+
+  /* Siatka kafelków: dopasowuje liczbę kolumn do szerokości okna. */
+  .kafelki {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.1rem;
+    margin-top: 2.5rem;
+  }
+
+  /* Jeden kafelek to duży odnośnik do strony z treścią. */
+  .kafelek {
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem;
+    background: var(--karta);
+    border: 1px solid var(--linia);
+    border-radius: var(--radius);
+    box-shadow: var(--cien);
+    text-decoration: none;
+    color: var(--tekst);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  /* Przy najeździe myszą kafelek lekko się unosi. */
+  .kafelek:hover {
+    transform: translateY(-3px);
+    border-color: #b9ccd7;
+    box-shadow: 0 2px 4px rgba(15, 71, 97, .08), 0 14px 30px rgba(15, 71, 97, .12);
+  }
+
+  /* Ikona w kolorowym kółku. */
+  .kafelek .ikona {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 12px;
+    background: #e7f0f5;
+    color: var(--akcent-2);
+    margin-bottom: 1rem;
+  }
+  .kafelek .ikona svg { width: 1.6rem; height: 1.6rem; }
+
+  /* Mała etykieta nad tytułem. */
+  .kafelek .etykieta {
+    align-self: flex-start;
+    margin-bottom: .5rem;
+    padding: .12rem .55rem;
+    background: var(--kod-tlo);
+    color: var(--akcent);
+    border-radius: 999px;
+    font-size: .76rem;
+    font-weight: 600;
+  }
+  .kafelek h2 { margin: 0 0 .4rem; font-size: 1.2rem; border: none; padding: 0; }
+  .kafelek p { margin: 0; color: var(--szary); font-size: .95rem; line-height: 1.55; }
+
+  /* „Otwórz →” na dole kafelka. */
+  .kafelek .otworz {
+    margin-top: 1.1rem;
+    color: var(--akcent-2);
+    font-weight: 600;
+    font-size: .92rem;
+  }
+  .kafelek .otworz .strzalka { transition: transform .15s ease; display: inline-block; }
+  .kafelek:hover .otworz .strzalka { transform: translateX(3px); }
+
+  /* Stopka strony głównej. */
+  .stopka-glowna {
+    margin-top: 3rem;
+    text-align: center;
+    color: var(--szary);
+    font-size: .85rem;
+  }
+  .stopka-glowna code { font-size: .85em; }
+</style>
+</head>
+<body>
+
+<div class="strona">
+
+  <header class="hero">
+    <p class="okruszek">Dokumentacja projektu</p>
+    <h1>Biblioteka – demo JWT i refresh tokenów</h1>
+    <p class="podtytul">Mały web service w C#, który na prostym przykładzie biblioteki pokazuje logowanie, krótko żyjący token JWT i odświeżanie go refresh tokenem.</p>
+
+    <ul class="fakty">
+      <li><b>Adres</b> <code>https://localhost:7443</code></li>
+      <li><b>Pierwszy admin</b> admin / admin</li>
+      <li><b>Technologia</b> C# / .NET 11</li>
+      <li><b>JWT</b> 15 sekund</li>
+    </ul>
+  </header>
+
+  <nav class="kafelki" aria-label="Spis dokumentów">
+
+    <a class="kafelek" href="tokeny_jwt_-wymagania_projektu.html">
+      <span class="ikona" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/>
+          <rect x="8" y="2.6" width="8" height="3.4" rx="1"/>
+          <path d="M8.5 12l1.4 1.4L12.7 10"/>
+          <path d="M8.5 17l1.4 1.4L12.7 15"/>
+          <path d="M15 12.5h2.5"/>
+          <path d="M15 17.5h2.5"/>
+        </svg>
+      </span>
+      <span class="etykieta">9 działów</span>
+      <h2>Wymagania projektu</h2>
+      <p>Pełna specyfikacja: cel, technologia, konta i uprawnienia, logowanie i tokeny, książki, interfejs, API, testy oraz zasady spec-kit.</p>
+      <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+    </a>
+
+    <a class="kafelek" href="opis_plików.html">
+      <span class="ikona" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 3H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7z"/>
+          <path d="M14 3v4h4"/>
+          <path d="M9.5 12.5h5"/>
+          <path d="M9.5 15.5h5"/>
+          <path d="M9.5 9.5h2"/>
+        </svg>
+      </span>
+      <span class="etykieta">mapa kodu</span>
+      <h2>Opis plików</h2>
+      <p>Który plik za co odpowiada: konfiguracja tokenów, działanie po stronie serwera i klienta, na co uważać oraz czy w projekcie jest sesja.</p>
+      <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+    </a>
+
+    <a class="kafelek" href="kolekcje_postman.html">
+      <span class="ikona" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 3.5 11 14"/>
+          <path d="M21.5 3.5 15 21l-3.5-7L4.5 10.5z"/>
+        </svg>
+      </span>
+      <span class="etykieta">3 kolekcje</span>
+      <h2>Kolekcje Postmana</h2>
+      <p>Instrukcja obsługi: gdzie leżą kolekcje, jak je zaimportować i uruchomić, jak działa samoczynne odświeżanie JWT i co zawiera każda z nich.</p>
+      <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+    </a>
+
+  </nav>
+
+  <footer class="stopka-glowna">
+    <p>Projekt dydaktyczny. Uruchomienie: <code>dotnet run --project src/Biblioteka.Api</code></p>
+  </footer>
+
+</div>
+
+</body>
+</html>

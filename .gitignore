@@ -1,0 +1,15 @@
+# Ten plik mówi Gitowi, czego NIE zapisywać w repozytorium.
+
+# Prywatne pliki robocze Visual Studio (każdy programista ma swoje).
+.vs/
+*.user
+
+# Wyniki budowania. Powstają same z kodu, więc nie trzeba ich przechowywać.
+bin/
+obj/
+
+# Wyniki testów i pomiary pokrycia kodu testami.
+TestResults/
+
+# Prywatne ustawienia Claude Code na tym komputerze.
+.claude/settings.local.json

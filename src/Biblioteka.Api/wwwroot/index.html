@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<!--
+    Po co: jedyna strona programu. Widzi ją każdy, kto wejdzie na adres https://localhost:7443 (wymaganie 6.1).
+    Gdzie i w jakim celu: ten plik to szkielet. Wygląd opisuje css/site.css, a zachowanie js/app.js.
+
+    Napisy zaczynające się od x- to polecenia dla biblioteki Alpine.js:
+    x-text wpisuje tekst, x-show pokazuje albo ukrywa, x-if wstawia albo usuwa, x-for powtarza dla każdej rzeczy z listy,
+    x-bind ustawia cechę elementu, x-model łączy pole z wartością, a x-on reaguje na kliknięcie lub wysłanie formularza.
+    Wszystko trafia na stronę jako zwykły tekst, więc nikt nie przemyci w tytule książki złośliwego kodu (OWASP A05).
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Użytkownik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. Plik app.js dopisze do niej rolę. -->
+    <title>Biblioteka</title>
+    <!-- Ikona na karcie przeglądarki. -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <!-- Wygląd strony. -->
+    <link rel="stylesheet" href="css/site.css">
+    <!-- Zachowanie strony. Moduł uruchamia się dopiero wtedy, gdy przeczytana jest cała reszta pliku. -->
+    <script type="module" src="js/app.js"></script>
+</head>
+
+<!-- Widoczna część strony. Nazwa library wskazuje dane i metody z pliku app.js. -->
+<body x-data="library">
+
+    <!-- Pasek na górze strony. -->
+    <header>
+        <!-- Lewy górny róg: status klienta odczytany z JWT (wymaganie 6.2). Admin i bibliotekarz widzą tu swoją rolę. -->
+        <p class="badge" x-bind:data-status="claims && claims.status" x-text="badge()"></p>
+
+        <!-- Nazwa programu. -->
+        <h1>Biblioteka</h1>
+
+        <!-- Trzy strony, po jednej dla każdej roli (wymaganie 4.1). Bieżącą wyróżnia aria-current, także dla czytnika ekranu. -->
+        <nav aria-label="Wybór roli">
+            <!-- Strona klienta. -->
+            <a href="?rola=klient" x-bind:aria-current="page.role === 'client' ? 'page' : null">Klient</a>
+            <!-- Strona bibliotekarza. -->
+            <a href="?rola=bibliotekarz" x-bind:aria-current="page.role === 'librarian' ? 'page' : null">Bibliotekarz</a>
+            <!-- Strona admina. -->
+            <a href="?rola=admin" x-bind:aria-current="page.role === 'admin' ? 'page' : null">Admin</a>
+        </nav>
+
+        <!-- Prawy górny róg: kto jest zalogowany i przycisk wylogowania. -->
+        <template x-if="claims">
+            <!-- Login odczytany z JWT i przycisk obok siebie. -->
+            <p class="user">
+                <!-- Login. -->
+                <strong x-text="claims.name"></strong>
+                <!-- Kończy sesję na serwerze i czyści stronę. -->
+                <button type="button" class="quiet" x-on:click="logOut()">Wyloguj</button>
+            </p>
+        </template>
+    </header>
+
+    <!-- Wiadomość, jak poszła ostatnia czynność. Czytnik ekranu przeczyta ją sam. -->
+    <output class="message" x-bind:data-failed="failed" x-text="message"></output>
+
+    <!-- Właściwa treść. Znika na chwilę dzięki x-cloak, żeby nie było widać niegotowej strony. -->
+    <main x-cloak>
+
+        <!-- Lewa kolumna: to, co można robić w bibliotece. -->
+        <div class="column">
+
+            <!-- LOGOWANIE. Widoczne, gdy nikt nie jest zalogowany. -->
+            <section class="card" x-show="!claims">
+                <!-- Tytuł zależy od roli. -->
+                <h2 x-text="page.heading">Logowanie</h2>
+
+                <!-- Formularz logowania. Wysyła dane do metody logIn, a strona się nie przeładowuje. -->
+                <form x-on:submit.prevent="logIn($event.target)">
+                    <!-- Login. Menedżer haseł może wpisać go sam. -->
+                    <label>Login <input name="login" type="text" autocomplete="username" maxlength="30" required></label>
+                    <!-- Hasło. Zamiast liter widać kropki. -->
+                    <label>Hasło <input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+                    <!-- Wysyła formularz. -->
+                    <button type="submit">Zaloguj</button>
+                </form>
+
+                <!-- Podpowiedź dla bibliotekarza (wymaganie 3.8). -->
+                <p class="hint" x-show="page.role === 'librarian'">Konto bibliotekarza zakłada admin.</p>
+                <!-- Podpowiedź dla admina (wymaganie 3.3). Hasła celowo tu nie wypisujemy. -->
+                <p class="hint" x-show="page.role === 'admin'">Login i hasło pierwszego admina są w pliku appsettings.Development.json.</p>
+            </section>
+
+            <!-- ZAKŁADANIE KONTA. Tylko na stronie klienta (wymagania 3.13 i 4.2). -->
+            <section class="card" x-show="!claims && page.role === 'client'">
+                <!-- Tytuł. -->
+                <h2>Nie masz konta?</h2>
+
+                <!-- Formularz nowego konta. Po założeniu konta strona od razu loguje. -->
+                <form x-on:submit.prevent="register($event.target)">
+                    <!-- Nowy login. -->
+                    <label>Nowy login <input name="login" type="text" autocomplete="username" minlength="3" maxlength="30" required></label>
+                    <!-- Nowe hasło. Napis new-password pozwala przeglądarce zaproponować trudne hasło. -->
+                    <label>Nowe hasło <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+                    <!-- Wysyła formularz. -->
+                    <button type="submit">Załóż konto</button>
+                </form>
+
+                <!-- Podpowiedź, jakie hasło jest dobre. -->
+                <p class="hint">Hasło: co najmniej 8 znaków. Najlepsze są trzy przypadkowe słowa.</p>
+            </section>
+
+            <!-- STRONA KLIENTA: moje książki. -->
+            <template x-if="shows('client')">
+                <!-- Książki, które klient ma teraz u siebie (wymaganie 3.14). -->
+                <section class="card">
+                    <!-- Tytuł z licznikiem, na przykład „2 z 5”. Limit wynika ze statusu zapisanego w JWT. -->
+                    <h2 id="loans-title">Moje książki: <span x-text="loans.length + ' z ' + limit"></span></h2>
+
+                    <!-- Widoczne, gdy nie ma żadnej książki. -->
+                    <p x-show="loans.length === 0">Nie masz teraz żadnej książki. Wybierz coś z listy poniżej.</p>
+                    <!-- Widoczne, gdy limit jest wyczerpany. -->
+                    <p x-show="loans.length >= limit">Limit wyczerpany. Oddaj jakąś książkę albo poproś admina o wyższy status.</p>
+
+                    <!-- Tabelka z książkami. -->
+                    <table aria-labelledby="loans-title" x-show="loans.length > 0">
+                        <!-- Nagłówki kolumn. -->
+                        <thead><tr><th scope="col">Tytuł</th><th scope="col">Autor</th><th scope="col">Co zrobić?</th></tr></thead>
+                        <!-- Miejsce na wiersze. -->
+                        <tbody>
+                            <!-- Jeden wiersz dla każdego wypożyczenia. -->
+                            <template x-for="loan in loans" x-bind:key="loan.id">
+                                <!-- Wiersz z trzema komórkami. -->
+                                <tr>
+                                    <!-- Tytuł. -->
+                                    <td x-text="loan.title"></td>
+                                    <!-- Autor. -->
+                                    <td x-text="loan.author"></td>
+                                    <!-- Przycisk oddania (wymaganie 3.15). -->
+                                    <td><button type="button" class="quiet" x-on:click="giveBack(loan)">Oddaj</button></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </section>
+            </template>
+
+            <!-- STRONA BIBLIOTEKARZA: klienci i ich książki (wymaganie 3.10). -->
+            <template x-if="shows('librarian')">
+                <!-- Tabelka klientów. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2 id="clients-title">Klienci i ich książki</h2>
+
+                    <!-- Widoczne, gdy nikt jeszcze nie założył konta. -->
+                    <p x-show="clients.length === 0">Nie ma jeszcze żadnego klienta. Klienci sami zakładają sobie konta.</p>
+
+                    <!-- Tabelka. -->
+                    <table aria-labelledby="clients-title" x-show="clients.length > 0">
+                        <!-- Nagłówki kolumn. -->
+                        <thead><tr><th scope="col">Klient</th><th scope="col">Status</th><th scope="col">Wypożyczone książki</th></tr></thead>
+                        <!-- Miejsce na wiersze. -->
+                        <tbody>
+                            <!-- Jeden wiersz dla każdego klienta. -->
+                            <template x-for="client in clients" x-bind:key="client.id">
+                                <!-- Wiersz z trzema komórkami. -->
+                                <tr>
+                                    <!-- Login klienta. -->
+                                    <td x-text="client.login"></td>
+                                    <!-- Status klienta. -->
+                                    <td>
+                                        <!-- Lista statusów. Wybór nowego od razu go zmienia (wymaganie 3.11). -->
+                                        <select x-bind:aria-label="'Status: ' + client.login" x-on:change="changeStatus(client, $event.target.value)">
+                                            <!-- Cztery możliwe statusy. -->
+                                            <template x-for="status in statuses" x-bind:key="status">
+                                                <!-- Jeden status. Obecny jest zaznaczony. -->
+                                                <option x-bind:value="status" x-bind:selected="status === client.status" x-text="status"></option>
+                                            </template>
+                                        </select>
+                                    </td>
+                                    <!-- Tytuły książek, które klient ma u siebie. -->
+                                    <td>
+                                        <!-- Gdy klient nic nie ma, pokazujemy kreskę. -->
+                                        <span x-show="client.books.length === 0">–</span>
+                                        <!-- Lista tytułów. -->
+                                        <ul>
+                                            <!-- Jedna pozycja dla każdej książki. -->
+                                            <template x-for="book in client.books" x-bind:key="book.id">
+                                                <!-- Tytuł. -->
+                                                <li x-text="book.title"></li>
+                                            </template>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </section>
+            </template>
+
+            <!-- STRONA BIBLIOTEKARZA: dodawanie książki (wymaganie 3.12). -->
+            <template x-if="shows('librarian')">
+                <!-- Liczby egzemplarzy nie podajemy (wymaganie 5.2). -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2>Dodaj książkę</h2>
+                    <!-- Formularz nowej książki. -->
+                    <form x-on:submit.prevent="addBook($event.target)">
+                        <!-- Tytuł książki. -->
+                        <label>Tytuł <input name="title" type="text" maxlength="200" required></label>
+                        <!-- Autor książki. -->
+                        <label>Autor <input name="author" type="text" maxlength="200" required></label>
+                        <!-- Wysyła formularz. -->
+                        <button type="submit">Dodaj</button>
+                    </form>
+                </section>
+            </template>
+
+            <!-- STRONA KLIENTA I BIBLIOTEKARZA: cała kolekcja (wymaganie 3.14). -->
+            <template x-if="shows('client') || shows('librarian')">
+                <!-- Tabelka książek. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2 id="books-title">Książki w bibliotece</h2>
+                    <!-- Tabelka. -->
+                    <table aria-labelledby="books-title">
+                        <!-- Nagłówki kolumn. Ostatnia kolumna jest tylko dla klienta. -->
+                        <thead>
+                            <!-- Jedyny wiersz nagłówka. -->
+                            <tr>
+                                <!-- Kolumna z tytułem. -->
+                                <th scope="col">Tytuł</th>
+                                <!-- Kolumna z autorem. -->
+                                <th scope="col">Autor</th>
+                                <!-- Kolumna z przyciskiem. Widzi ją tylko klient. -->
+                                <th scope="col" x-show="page.role === 'client'">Co zrobić?</th>
+                            </tr>
+                        </thead>
+                        <!-- Miejsce na wiersze. -->
+                        <tbody>
+                            <!-- Jeden wiersz dla każdej książki. -->
+                            <template x-for="book in books" x-bind:key="book.id">
+                                <!-- Wiersz z komórkami. -->
+                                <tr>
+                                    <!-- Tytuł. -->
+                                    <td x-text="book.title"></td>
+                                    <!-- Autor. -->
+                                    <td x-text="book.author"></td>
+                                    <!-- Przycisk wypożyczenia albo informacja, że klient już ma tę książkę. -->
+                                    <td x-show="page.role === 'client'">
+                                        <!-- Widoczny, gdy klient nie ma tej książki. -->
+                                        <button type="button" x-show="!hasBook(book.id)" x-on:click="borrow(book)">Wypożycz</button>
+                                        <!-- Widoczne, gdy już ją ma. -->
+                                        <span x-show="hasBook(book.id)">masz ją</span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </section>
+            </template>
+
+            <!-- STRONA ADMINA: wszystkie konta. -->
+            <template x-if="shows('admin')">
+                <!-- Tabelka kont. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2 id="accounts-title">Konta</h2>
+                    <!-- Tabelka. -->
+                    <table aria-labelledby="accounts-title">
+                        <!-- Nagłówki kolumn. -->
+                        <thead><tr><th scope="col">Login</th><th scope="col">Rola i status</th><th scope="col">Co zrobić?</th></tr></thead>
+                        <!-- Miejsce na wiersze. -->
+                        <tbody>
+                            <!-- Jeden wiersz dla każdego konta. -->
+                            <template x-for="account in accounts" x-bind:key="account.id">
+                                <!-- Wiersz z trzema komórkami. -->
+                                <tr>
+                                    <!-- Login. -->
+                                    <td x-text="account.login"></td>
+                                    <!-- Rola i status. Status ma tylko klient. -->
+                                    <td>
+                                        <!-- Rola po polsku. -->
+                                        <span x-text="roleName(account.role)"></span>
+                                        <!-- Lista statusów. Wybór nowego od razu go zmienia (wymaganie 3.7). -->
+                                        <select x-show="account.status" x-bind:aria-label="'Status: ' + account.login"
+                                                x-on:change="changeStatus(account, $event.target.value)">
+                                            <!-- Cztery możliwe statusy. -->
+                                            <template x-for="status in statuses" x-bind:key="status">
+                                                <!-- Jeden status. Obecny jest zaznaczony. -->
+                                                <option x-bind:value="status" x-bind:selected="status === account.status" x-text="status"></option>
+                                            </template>
+                                        </select>
+                                    </td>
+                                    <!-- Kasowanie pracownika. Klientów admin nie kasuje. -->
+                                    <td>
+                                        <!-- Pierwsze kliknięcie pyta, a drugie kasuje (wymagania 3.4 i 3.5). -->
+                                        <button type="button" class="danger" x-show="account.role !== 'client'" x-on:click="deleteAccount(account)"
+                                                x-text="deletingId === account.id ? 'Na pewno usunąć?' : 'Usuń'">Usuń</button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </section>
+            </template>
+
+            <!-- STRONA ADMINA: nowy admin albo bibliotekarz (wymagania 3.4 i 3.5). -->
+            <template x-if="shows('admin')">
+                <!-- Ramka z formularzem. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2>Dodaj pracownika</h2>
+                    <!-- Formularz nowego pracownika. -->
+                    <form x-on:submit.prevent="addStaff($event.target)">
+                        <!-- Rola nowego pracownika. Wartość to końcówka adresu API. -->
+                        <label>Rola
+                            <!-- Lista z dwiema rolami. -->
+                            <select name="kind">
+                                <!-- Ta rola jest wybrana na początku. -->
+                                <option value="librarians">bibliotekarz</option>
+                                <!-- Druga możliwość. -->
+                                <option value="admins">admin</option>
+                            </select>
+                        </label>
+                        <!-- Login. -->
+                        <label>Login <input name="login" type="text" autocomplete="off" minlength="3" maxlength="30" required></label>
+                        <!-- Hasło. -->
+                        <label>Hasło <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+                        <!-- Wysyła formularz. -->
+                        <button type="submit">Dodaj</button>
+                    </form>
+                </section>
+            </template>
+
+            <!-- STRONA ADMINA: nowe hasło dla kogoś innego (wymagania 3.4 i 3.6). -->
+            <template x-if="shows('admin')">
+                <!-- Ramka z formularzem. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2>Ustaw komuś nowe hasło</h2>
+                    <!-- Formularz. -->
+                    <form x-on:submit.prevent="setPassword($event.target)">
+                        <!-- Wybór konta. Własnego konta tu nie ma, bo do zmiany swojego hasła trzeba znać stare. -->
+                        <label>Konto
+                            <!-- Lista kont. -->
+                            <select name="id" required>
+                                <!-- Pusta wartość na początku zmusza do świadomego wyboru. -->
+                                <option value="">wybierz konto</option>
+                                <!-- Jedna pozycja dla każdego konta oprócz własnego. -->
+                                <template x-for="account in otherAccounts()" x-bind:key="account.id">
+                                    <!-- Login i rola. -->
+                                    <option x-bind:value="account.id" x-text="account.login + ' (' + roleName(account.role) + ')'"></option>
+                                </template>
+                            </select>
+                        </label>
+                        <!-- Nowe hasło. -->
+                        <label>Nowe hasło <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+                        <!-- Wysyła formularz. -->
+                        <button type="submit">Ustaw hasło</button>
+                    </form>
+                </section>
+            </template>
+
+            <!-- WSZYSTKIE ROLE: zmiana własnego hasła (wymaganie 3.9). -->
+            <template x-if="claims">
+                <!-- Ramka z formularzem. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2>Moje hasło</h2>
+                    <!-- Formularz. Stare hasło chroni przed kimś, kto usiadł przy cudzym komputerze. -->
+                    <form x-on:submit.prevent="changeOwnPassword($event.target)">
+                        <!-- Dotychczasowe hasło. -->
+                        <label>Dotychczasowe <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required></label>
+                        <!-- Nowe hasło. -->
+                        <label>Nowe <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+                        <!-- Wysyła formularz. -->
+                        <button type="submit">Zmień hasło</button>
+                    </form>
+                </section>
+            </template>
+        </div>
+
+        <!-- Prawa kolumna: podglądamy, co dzieje się z tokenami. To najważniejsza część tego demo. -->
+        <div class="column">
+
+            <!-- BILET. Widoczny po zalogowaniu. -->
+            <template x-if="claims">
+                <!-- Ramka z biletem. -->
+                <section class="card">
+                    <!-- Tytuł. -->
+                    <h2>Twój JWT</h2>
+                    <!-- Krótkie wyjaśnienie. -->
+                    <p>JWT to bilet wstępu. Strona pokazuje go serwerowi przy każdym żądaniu.</p>
+
+                    <!-- Odliczanie: liczba i pasek, który się kurczy. -->
+                    <label>Ważny jeszcze: <strong x-text="secondsLeft + ' s'"></strong>
+                        <!-- Pasek. -->
+                        <progress x-bind:max="lifetime" x-bind:value="secondsLeft"></progress>
+                    </label>
+
+                    <!-- Wyłącznik automatycznego odświeżania (wymaganie 4.4). -->
+                    <label class="check"><input type="checkbox" x-model="autoRefresh"> Odświeżaj sam, gdy straci ważność</label>
+                    <!-- Wymiana refresh tokena na nowy JWT bez czekania. -->
+                    <button type="button" x-on:click="renew()">Odśwież teraz</button>
+                    <!-- Podpowiedź, jak się tym bawić (wymaganie 4.5). -->
+                    <p class="hint">Wyłącz odświeżanie, poczekaj, aż JWT straci ważność, i kliknij cokolwiek. W dzienniku zobaczysz kod 401,
+                        potem odświeżenie i drugą próbę.</p>
+
+                    <!-- Cały bilet. Każda z trzech części ma swój kolor: nagłówek, napisy i podpis. -->
+                    <p class="token"><span x-text="tokenParts[0]"></span>.<span x-text="tokenParts[1]"></span>.<span x-text="tokenParts[2]"></span></p>
+
+                    <!-- Napisy ze środkowej części, odczytane i wyjaśnione. -->
+                    <h3 id="claims-title">Co jest napisane na bilecie</h3>
+                    <!-- Tabelka z napisami. -->
+                    <table aria-labelledby="claims-title">
+                        <!-- Nagłówki kolumn. -->
+                        <thead><tr><th scope="col">Nazwa</th><th scope="col">Wartość</th><th scope="col">Co znaczy</th></tr></thead>
+                        <!-- Miejsce na wiersze. -->
+                        <tbody>
+                            <!-- Jeden wiersz dla każdego napisu. -->
+                            <template x-for="row in claimRows()" x-bind:key="row.name">
+                                <!-- Wiersz z trzema komórkami. -->
+                                <tr>
+                                    <!-- Nazwa, na przykład exp. -->
+                                    <td><code x-text="row.name"></code></td>
+                                    <!-- Wartość. -->
+                                    <td x-text="row.value"></td>
+                                    <!-- Wyjaśnienie po polsku. -->
+                                    <td x-text="row.meaning"></td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </section>
+            </template>
+
+            <!-- DZIENNIK. Widoczny zawsze, także przed zalogowaniem. -->
+            <section class="card">
+                <!-- Tytuł. -->
+                <h2>Co się dzieje</h2>
+                <!-- Krótkie wyjaśnienie kodów. -->
+                <p class="hint">Liczba po strzałce to odpowiedź serwera: 200, 201 i 204 znaczą „udało się”, 401 „pokaż ważny bilet”,
+                    403 „twoja rola na to nie pozwala”, a 409 „to się kłóci z zasadami”.</p>
+                <!-- Najnowsze zdarzenia są na górze. -->
+                <ul class="events">
+                    <!-- Jeden wiersz dla każdego zdarzenia. -->
+                    <template x-for="event in events" x-bind:key="event.number">
+                        <!-- Godzina i opis. -->
+                        <li><time x-text="event.time"></time> <span x-text="event.text"></span></li>
+                    </template>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- Wiadomość dla kogoś, kto wyłączył JavaScript. -->
+    <noscript>Ta strona potrzebuje JavaScriptu. Włącz go w ustawieniach przeglądarki.</noscript>
+</body>
+</html>

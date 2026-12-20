@@ -1,0 +1,24 @@
+# Wspólne zasady wyglądu plików. Visual Studio czyta je samo.
+
+# To jest najwyższy plik z zasadami, wyżej nie trzeba szukać.
+root = true
+
+# Zasady dla wszystkich plików.
+[*]
+# Kodowanie, w którym działają polskie litery.
+charset = utf-8
+# Wcięcia robimy spacjami, po cztery.
+indent_style = space
+indent_size = 4
+# Plik kończy się pustą linią, a na końcach linii nie ma zbędnych spacji.
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Pliki z ustawieniami i dokumenty mają mniejsze wcięcia.
+[*.{json,props,csproj,slnx,md}]
+indent_size = 2
+
+# Zasady tylko dla języka C#.
+[*.cs]
+# Przestrzeń nazw zapisujemy w jednej linii, bez dodatkowych klamer.
+csharp_style_namespace_declarations = file_scoped:warning

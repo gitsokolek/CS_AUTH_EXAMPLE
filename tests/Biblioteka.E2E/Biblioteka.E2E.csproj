@@ -1,0 +1,36 @@
+<!-- Przepis na testy strony w prawdziwej przeglądarce. Wspólne ustawienia są w Directory.Build.props, a wersje w Directory.Packages.props. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Rodzaj projektu. -->
+  <PropertyGroup>
+    <!-- Testy xUnit v3 są zwykłym programem, który można uruchomić. -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <!-- Gotowe części od innych. -->
+  <ItemGroup>
+    <!-- Uruchamia nasz web service razem z testem. -->
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <!-- Uruchamianie testów w Visual Studio i w poleceniu dotnet test. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <!-- Steruje przeglądarką: klika, pisze i czyta stronę jak człowiek. -->
+    <PackageReference Include="Microsoft.Playwright" />
+    <!-- Biblioteka, w której piszemy testy. -->
+    <PackageReference Include="xunit.v3" />
+    <!-- Łącznik między xUnit a oknem testów w Visual Studio. -->
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- To, co testujemy. -->
+  <ItemGroup>
+    <!-- Nasz web service razem ze stroną. -->
+    <ProjectReference Include="..\..\src\Biblioteka.Api\Biblioteka.Api.csproj" />
+  </ItemGroup>
+
+  <!-- Przestrzenie nazw dołączane do każdego pliku. -->
+  <ItemGroup>
+    <!-- Atrybut Fact i klasa Assert. -->
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,26 @@
+<!-- Ustawienia wspólne dla wszystkich projektów. MSBuild (program, który buduje kod) czyta ten plik sam. -->
+<Project>
+
+  <!-- Ogólne zasady budowania kodu. -->
+  <PropertyGroup>
+    <!-- Wersja platformy .NET, na której działa program. -->
+    <TargetFramework>net11.0</TargetFramework>
+    <!-- Kompilator pilnuje, żeby nikt przez pomyłkę nie użył pustej wartości (null). -->
+    <Nullable>enable</Nullable>
+    <!-- Najczęściej używane przestrzenie nazw dołączają się same, więc pliki są krótsze. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Każde ostrzeżenie zatrzymuje budowanie, więc żadnego nie da się przeoczyć. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Brak opisu przy publicznej klasie albo metodzie też jest ostrzeżeniem (wymaganie 7.3). -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- NuGet szuka znanych luk we wszystkich pakietach, także tych dociąganych pośrednio (OWASP A03). -->
+    <NuGetAuditMode>all</NuGetAuditMode>
+  </PropertyGroup>
+
+  <!-- Narzędzia potrzebne tylko podczas budowania. -->
+  <ItemGroup>
+    <!-- Te same reguły dla C#, których używa SonarQube. Działają przy każdym budowaniu (wymaganie 7.2). -->
+    <PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

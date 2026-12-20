@@ -1,0 +1,22 @@
+<!-- Lista projektów. Ten plik otwiera się w Visual Studio, a polecenia dotnet znajdują go same. -->
+<Solution>
+
+  <!-- Program: web service razem ze stroną. Stoi na początku, więc Visual Studio samo wybierze go do uruchamiania. -->
+  <Project Path="src/Biblioteka.Api/Biblioteka.Api.csproj" />
+
+  <!-- Szybkie testy web service, bez przeglądarki. -->
+  <Project Path="tests/Biblioteka.Tests/Biblioteka.Tests.csproj" />
+
+  <!-- Testy strony w prawdziwej przeglądarce. -->
+  <Project Path="tests/Biblioteka.E2E/Biblioteka.E2E.csproj" />
+
+  <!-- Wspólne pliki, widoczne w Visual Studio w folderze „ustawienia”. -->
+  <Folder Name="/ustawienia/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="README.md" />
+  </Folder>
+
+</Solution>

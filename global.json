@@ -1,0 +1,15 @@
+// Ustawienia polecenia dotnet w tym folderze.
+{
+  // Jakiego zestawu narzędzi .NET używamy.
+  "sdk": {
+    // Najstarsza odpowiednia wersja.
+    "version": "11.0.100",
+    // Nowsza wersja z tej samej rodziny 11.x też jest dobra.
+    "rollForward": "latestMinor"
+  },
+  // Jak działa polecenie dotnet test.
+  "test": {
+    // Nowy silnik testów Microsoftu. Biblioteka xUnit v3 korzysta z niego sama.
+    "runner": "Microsoft.Testing.Platform"
+  }
+}

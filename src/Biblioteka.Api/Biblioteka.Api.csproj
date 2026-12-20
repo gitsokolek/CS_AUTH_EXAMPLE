@@ -1,0 +1,14 @@
+<!-- Przepis na web service. Wspólne ustawienia są w Directory.Build.props, a wersje pakietów w Directory.Packages.props. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Gotowe części od innych, z których korzysta nasz kod. -->
+  <ItemGroup>
+    <!-- Sprawdza JWT w każdym żądaniu. Używany w Auth/TokensSetup.cs. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <!-- Baza danych w pamięci komputera. Używana w folderze Data. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <!-- Wykrywa hasła łatwe do zgadnięcia. Używany w Auth/StrongPasswordAttribute.cs. -->
+    <PackageReference Include="zxcvbn-core" />
+  </ItemGroup>
+
+</Project>

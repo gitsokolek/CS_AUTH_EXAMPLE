@@ -1,0 +1,177 @@
+/* Wspólny wygląd całej dokumentacji projektu „Biblioteka”.
+   Po co: jeden plik z wyglądem, żeby wszystkie strony wyglądały tak samo i dało się je przeglądać jak małą stronę.
+   Gdzie i w jakim celu: dołączają go index.html oraz trzy strony z treścią (wymagania, opis plików, Postman). */
+
+/* Nazwane kolory i miary. Zmiana tutaj zmienia wygląd wszystkich stron naraz. */
+:root {
+  --tekst: #1f2328;       /* zwykły tekst */
+  --akcent: #0f4761;      /* główny kolor: nagłówki i linki */
+  --akcent-2: #156082;    /* jaśniejszy akcent: najazd myszą */
+  --szary: #5b6670;       /* podtytuły i drobny tekst */
+  --linia: #d7dee4;       /* cienkie linie i ramki */
+  --tlo: #eef2f5;         /* tło całej strony */
+  --karta: #ffffff;       /* tło białej karty z treścią */
+  --kod-tlo: #eef3f6;     /* tło fragmentów kodu i nazw plików */
+  --cien: 0 1px 2px rgba(15, 71, 97, .06), 0 6px 22px rgba(15, 71, 97, .07); /* miękki cień karty */
+  --max: 54rem;           /* największa szerokość treści */
+  --radius: 14px;         /* zaokrąglenie rogów */
+}
+
+/* Szerokość liczymy razem z ramką i wyściółką. Tak jest prościej. */
+* { box-sizing: border-box; }
+
+/* Podstawa całej strony. */
+body {
+  margin: 0;
+  color: var(--tekst);
+  background: var(--tlo);
+  font: 1rem/1.6 Aptos, "Segoe UI", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Odnośniki. */
+a { color: var(--akcent-2); }
+
+/* ===== Górny pasek z powrotem do strony głównej ===== */
+
+/* Pasek zostaje na górze, nawet gdy przewijamy stronę. */
+.pasek {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem clamp(1rem, 4vw, 2rem);
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linia);
+}
+
+/* Odnośnik „← Dokumentacja”. */
+.pasek .powrot {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--akcent);
+}
+
+/* Lekka zmiana koloru i przesunięcie strzałki przy najeździe myszą. */
+.pasek .powrot:hover { color: var(--akcent-2); }
+.pasek .powrot:hover .strzalka { transform: translateX(-2px); }
+.pasek .powrot .strzalka { transition: transform .15s ease; font-size: 1.15em; line-height: 1; }
+
+/* Nazwa projektu po prawej stronie paska. */
+.pasek .marka { color: var(--szary); font-size: .9rem; }
+
+/* ===== Biała karta z treścią strony ===== */
+
+.tresc {
+  max-width: var(--max);
+  margin: 1.6rem auto 2.5rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--karta);
+  border: 1px solid var(--linia);
+  border-radius: var(--radius);
+  box-shadow: var(--cien);
+}
+
+/* ===== Nagłówki i tekst ===== */
+
+h1, h2, h3 { color: var(--akcent); line-height: 1.25; }
+h1 { margin: 0; font-size: 1.95rem; letter-spacing: -.01em; }
+h2 { margin: 2.4rem 0 .7rem; font-size: 1.32rem; padding-bottom: .3rem; border-bottom: 2px solid #eaeff3; }
+h3 { margin: 1.3rem 0 .4rem; font-size: 1.06rem; }
+.podtytul { margin: .35rem 0 0; color: var(--szary); font-size: 1.15rem; }
+
+/* Pierwszy nagłówek po karcie nie potrzebuje dużego odstępu u góry. */
+.tresc > h2:first-of-type { margin-top: 1.4rem; }
+
+p { margin: .75rem 0; }
+strong { color: #10323f; }
+
+/* Listy numerowane i wypunktowane. */
+ol, ul { margin: .75rem 0; padding-left: 1.5rem; }
+li { margin: .35rem 0; }
+li::marker { color: var(--akcent-2); }
+
+/* Nazwy plików, klas i metod piszemy czcionką o równej szerokości, żeby rzucały się w oczy. */
+code {
+  font-family: "Cascadia Code", Consolas, "SFMono-Regular", ui-monospace, monospace;
+  font-size: .9em;
+  background: var(--kod-tlo);
+  padding: .1em .35em;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+/* Polecenia do skopiowania. Ciemne tło jak w oknie konsoli. */
+pre {
+  margin: .9rem 0;
+  padding: .9rem 1.1rem;
+  background: #0f2b36;
+  color: #e8eef1;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+/* Wewnątrz ciemnego pudełka kod nie ma własnego tła. */
+pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ===== Tabele ===== */
+
+table { width: 100%; margin: .9rem 0 1.1rem; border-collapse: collapse; font-size: .97rem; }
+th, td { padding: .55rem .85rem; border-bottom: 1px solid var(--linia); text-align: left; vertical-align: top; }
+thead th { background: var(--kod-tlo); color: var(--akcent); border-bottom: 2px solid #cfdae1; }
+
+/* Co drugi wiersz ma lekko inne tło, żeby łatwiej było wodzić wzrokiem. */
+tbody tr:nth-child(even) { background: #f8fafb; }
+
+/* W tabeli nie dodajemy drugiego tła wokół nazw plików. */
+td code { background: none; padding: 0; }
+
+/* ===== Wyróżnione pudełko (uwaga / wskazówka) ===== */
+
+.notka {
+  margin: 1rem 0;
+  padding: .85rem 1.1rem;
+  background: #f1f7fa;
+  border-left: 4px solid var(--akcent-2);
+  border-radius: 0 8px 8px 0;
+}
+.notka p:first-child { margin-top: 0; }
+.notka p:last-child { margin-bottom: 0; }
+
+/* ===== Stopka pod kartą ===== */
+
+.stopka {
+  max-width: var(--max);
+  margin: 0 auto 3rem;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  color: var(--szary);
+  font-size: .85rem;
+  text-align: center;
+}
+
+/* ===== Druk na papierze ===== */
+
+@media print {
+  @page { size: A4; margin: 2cm 2.2cm; }
+  html { font-size: 11pt; }
+  /* Na papierze nie potrzeba tła, cienia, paska ani stopki. */
+  body { background: #fff; }
+  .pasek, .stopka { display: none; }
+  .tresc { max-width: none; margin: 0; padding: 0; border: none; border-radius: 0; box-shadow: none; }
+  h2, h3 { break-after: avoid; }
+  tr, p { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  code { background: none; padding: 0; }
+  /* Na papierze ciemne pudełko z poleceniem zamieniamy na jasne z ramką. */
+  pre { background: #fff; color: inherit; border: 1px solid var(--linia); }
+  thead th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

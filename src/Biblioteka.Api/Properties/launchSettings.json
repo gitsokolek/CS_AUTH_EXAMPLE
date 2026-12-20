@@ -1,0 +1,24 @@
+// Ten plik mówi Visual Studio i poleceniu „dotnet run”, jak uruchomić program na komputerze programisty.
+{
+  // Podpowiedzi edytora: adres opisu, jakie pola może mieć ten plik.
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  // Lista sposobów uruchamiania. Mamy jeden.
+  "profiles": {
+    // Nazwa widoczna przy zielonym przycisku startu w Visual Studio.
+    "Biblioteka": {
+      // Uruchom ten projekt (a nie na przykład serwer IIS).
+      "commandName": "Project",
+      // Pokazuj w konsoli, co się dzieje podczas startu.
+      "dotnetRunMessages": true,
+      // Po starcie otwórz przeglądarkę ze stroną biblioteki.
+      "launchBrowser": true,
+      // Jedyny adres strony. Tylko https, bo przez zwykłe http ktoś mógłby podsłuchać hasło (OWASP ASVS 12.2.1).
+      "applicationUrl": "https://localhost:7443",
+      // Ustawienia przekazywane programowi przy starcie.
+      "environmentVariables": {
+        // Tryb dla programistów. Tylko w nim wczytuje się appsettings.Development.json z pierwszym adminem.
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

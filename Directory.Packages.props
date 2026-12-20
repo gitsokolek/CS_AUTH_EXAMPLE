@@ -1,0 +1,42 @@
+<!-- Jedno miejsce z wersjami wszystkich pakietów NuGet. Projekty podają tylko nazwę pakietu. -->
+<Project>
+
+  <!-- Zasady zarządzania wersjami. -->
+  <PropertyGroup>
+    <!-- Wersje bierzemy z tego pliku, a nie z plików poszczególnych projektów. -->
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Wersje z tego pliku obowiązują też pakiety dociągane pośrednio przez inne pakiety. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Pakiety, z których korzysta web service. -->
+  <ItemGroup>
+    <!-- Sprawdzanie JWT dołączonych do żądań. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+    <!-- Baza SQLite i EF Core, czyli tłumacz między klasami C# a tabelami SQL. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <!-- Ocena, jak łatwo zgadnąć hasło. Zna 30 tysięcy najpopularniejszych haseł. -->
+    <PackageVersion Include="zxcvbn-core" Version="7.0.92" />
+    <!-- Pakiet pośredni: JwtBearer prosi o wersję 10.0.2, która ma lukę GHSA-jhxf-6qff-p2jg. Wymuszamy naprawioną. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+  </ItemGroup>
+
+  <!-- Narzędzia do budowania i testów. Nie trafiają do gotowego programu. -->
+  <ItemGroup>
+    <!-- Reguły SonarQube dla C#. -->
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
+    <!-- Uruchamianie całego web service wewnątrz testu. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <!-- Zegar, który test może przesuwać, żeby nie czekać naprawdę 15 sekund. -->
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <!-- Silnik uruchamiania testów w Visual Studio i w poleceniu dotnet test. -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <!-- Biblioteka, w której piszemy testy. -->
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <!-- Łącznik między xUnit a oknem testów w Visual Studio. -->
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <!-- Sterowanie prawdziwą przeglądarką w testach strony. -->
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
+  </ItemGroup>
+
+</Project>
