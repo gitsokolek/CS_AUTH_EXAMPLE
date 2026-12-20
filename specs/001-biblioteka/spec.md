@@ -106,6 +106,19 @@ Uczeń czyta kod i rozumie każdą linijkę. Programista albo AI odtwarza projek
 **Dlaczego tak ważne (Why this priority)**: projekt ma uczyć, a spec-kit ma przetrwać kod.
 **Jak sprawdzić osobno (Independent Test)**: uruchom testy zgodności z folderu `tests/Biblioteka.Tests/Project`.
 
+### Historia 9 (User Story 9): dokumentacja w przeglądarce (Priority: P3)
+
+Czytelnik wie z pliku `readme.md`, że w folderze `docs` jest `index.html` z wyjaśnieniami. Otwiera go i przegląda wymagania, opis plików, instrukcję Postmana i opis uruchamiania serwera jak małą stronę internetową. Programu nie musi uruchamiać.
+
+**Dlaczego tak ważne (Why this priority)**: program działa i bez niej, ale strona z wymaganiami to źródło całego projektu, więc musi być wygodna w czytaniu i zgodna ze spec-kit.
+**Jak sprawdzić osobno (Independent Test)**: otwórz `docs/index.html`, wejdź na każdą stronę i wróć strzałką.
+
+**Kiedy działa (Acceptance Scenarios)**:
+
+1. **Gdy** otworzę `docs/index.html`, **to** zobaczę cztery kafelki, a każdy prowadzi do jednej strony.
+2. **Mając** otwartą jedną z tych stron, **gdy** kliknę strzałkę powrotu, **to** wrócę na stronę główną.
+3. **Mając** same pliki spec-kit, **gdy** odtworzę z nich projekt, **to** powstanie też taka sama dokumentacja.
+
 ### Przypadki brzegowe (Edge Cases)
 
 - Dwie osoby zakładają naraz konto z tym samym loginem: konto dostaje tylko jedna.
@@ -127,9 +140,9 @@ Uczeń czyta kod i rozumie każdą linijkę. Programista albo AI odtwarza projek
 - **FR-006**: Program spełnia zasady z [dokumentu o bezpieczeństwie](contracts/security.md).
 - **FR-007**: Reguły SonarQube działają przy każdym budowaniu i nie zgłaszają żadnego zastrzeżenia.
 - **FR-008**: Każda klasa, metoda i linijka kodu ma komentarz zgodny z zasadą IV [konstytucji](../../.specify/memory/constitution.md).
-- **FR-009**: Spec-kit opisuje cały projekt, a testy pilnują, żeby był zgodny z kodem.
+- **FR-009**: Spec-kit opisuje cały projekt, a testy pilnują, żeby był zgodny z kodem. Każde nowe wymaganie trafia i do niego, i do dokumentacji HTML ([FR-1011](10-docs/spec.md)).
 
-Wymagania szczegółowe: [FR-1xx](01-data/spec.md), [FR-2xx](02-auth/spec.md), [FR-3xx](03-accounts/spec.md), [FR-4xx](04-books/spec.md), [FR-5xx](05-hosting/spec.md), [FR-6xx](06-web-page/spec.md), [FR-7xx](07-postman/spec.md), [FR-8xx](08-tests/spec.md), [FR-9xx](09-skills/spec.md).
+Wymagania szczegółowe: [FR-1xx](01-data/spec.md), [FR-2xx](02-auth/spec.md), [FR-3xx](03-accounts/spec.md), [FR-4xx](04-books/spec.md), [FR-5xx](05-hosting/spec.md), [FR-6xx](06-web-page/spec.md), [FR-7xx](07-postman/spec.md), [FR-8xx](08-tests/spec.md), [FR-9xx](09-skills/spec.md), [FR-10xx](10-docs/spec.md).
 
 ### Najważniejsze rzeczy (Key Entities)
 

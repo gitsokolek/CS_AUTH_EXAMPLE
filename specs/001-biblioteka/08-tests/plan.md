@@ -25,8 +25,9 @@ Dwa projekty z testami w xUnit v3. `Biblioteka.Tests` uruchamia cały program w 
 | `Hosting/AccessTests.cs`, `Hosting/LogTests.cs`, `Hosting/ServerTests.cs` | testy modułu [05-hosting](../05-hosting/spec.md) |
 | `Project/DocumentTests.cs` | komplet, długość i odnośniki dokumentów, śledzenie wymagań, opisy testów i skilli |
 | `Project/ContractTests.cs` | pliki, adresy, sygnatury, style, wiadomości, książki, ustawienia i pakiety |
-| `Project/CommentTests.cs` | komentarze w kodzie |
-| `Project/PostmanTests.cs` | kolekcje Postmana |
+| `Project/CommentTests.cs` | komentarze w kodzie i na stronach |
+| `Project/PostmanTests.cs` | kolekcje Postmana i lista żądań w ich instrukcji |
+| `Project/DocsTests.cs` | dokumentacja HTML z folderu `docs`: budowa, wygląd, treść, odnośniki, numery linii i adres serwera, a także to, czy prowadzi do niej `readme.md` |
 
 Testy bazy danych są razem z testami, które jej używają, bo baza nie ma własnych adresów.
 
@@ -41,6 +42,7 @@ Testy bazy danych są razem z testami, które jej używają, bo baza nie ma wła
 | `TokenTests.cs` | testy tokenów na stronie |
 | `RoleTests.cs` | testy pracy klienta, bibliotekarza i admina |
 | `RealServerTests.cs` | ustawienia, które widać tylko na prawdziwym serwerze |
+| `OfflineDocsTests.cs` | dokumentacja HTML otwarta prosto z dysku |
 
 ## Jak działa szybki test
 
@@ -69,6 +71,8 @@ Testy bazy danych są razem z testami, które jej używają, bo baza nie ma wła
 ## Jak działają testy zgodności
 
 `ProjectFiles` czyta pliki z dysku, począwszy od folderu, w którym jest `CS_AUTH_EXAMPLE.slnx`. Testy szukają w nich [ustalonych zapisów](data-model.md#zapis-w-dokumentach-który-czytają-testy) i porównują listy. `ProjectFiles.ExpectNone` wypisuje wszystkie problemy naraz, więc widać całą listę rzeczy do poprawienia.
+
+Stronę z folderu `docs` test najpierw dzieli na stały szkielet i treść. Szkielet porównuje z kontraktem, a treść zamienia na Markdown i porównuje linijka po linijce z dokumentem, z którego powstała. Znacznik, którego nie ma w [tabeli zamian](../10-docs/contracts/pages.md#zamiana-markdownu-na-html), zostaje w tekście i test się nie udaje.
 
 ## Zgodność z konstytucją (Constitution Check)
 

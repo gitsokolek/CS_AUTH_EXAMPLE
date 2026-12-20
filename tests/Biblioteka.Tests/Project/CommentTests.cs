@@ -15,16 +15,21 @@ public sealed class CommentTests
     /// <summary>Po co: każda instrukcja w C#, JavaScript i CSS ma komentarz nad sobą albo na końcu linijki.</summary>
     [Fact]
     public void EveryStatementIsExplained() => ProjectFiles.ExpectNone(
-        from path in CodeFiles(".cs", ".js", ".css")
-        from line in FindGaps(ProjectFiles.Read(path))
+        from path in CodeFiles(".cs", ".js", ".css", ".html")
+        let text = ProjectFiles.Read(path)
+        // Ze strony HTML bierzemy tylko CSS z elementu <style>. Gdy go nie ma, nie ma też czego sprawdzać.
+        from line in FindGaps(path.EndsWith(".html") ? Regex.Match(text, DocsTests.Styles, RegexOptions.Singleline).Value : text)
         select $"{path}: {line}");
 
     /// <summary>Po co: każdy znacznik na stronie ma komentarz linijkę wyżej.</summary>
     [Fact]
     public void EveryTagIsExplained() => ProjectFiles.ExpectNone(
         from path in CodeFiles(".html", ".svg")
+        let text = ProjectFiles.Read(path)
+        // Treść stron z folderu docs to tekst do czytania, a nie kod, więc ją pomijamy.
+        let tags = path.StartsWith("docs/") ? Regex.Replace(text, DocsTests.Content, "\n", RegexOptions.Singleline) : text
         // Szukamy linijek, które zaczynają się znacznikiem, a linijka nad nimi nie kończy się komentarzem.
-        from line in ProjectFiles.Find(ProjectFiles.Read(path), "^(?<!-->\\n) *(<\\w.*)$")
+        from line in ProjectFiles.Find(tags, "^(?<!-->\\n) *(<\\w.*)$")
         select $"{path}: {line}");
 
     /// <summary>Po co: opis każdej klasy, metody i funkcji mówi, po co ona jest oraz gdzie i w jakim celu się jej używa (wymaganie 7.3a).</summary>
@@ -103,5 +108,5 @@ public sealed class CommentTests
     /// <param name="extensions">Końcówki nazw, które nas interesują.</param>
     /// <returns>Ścieżki plików.</returns>
     private static IEnumerable<string> CodeFiles(params string[] extensions) => ProjectFiles.All.Where(path =>
-        (path.StartsWith("src/") || path.StartsWith("tests/")) && !path.Contains("/lib/") && extensions.Contains(Path.GetExtension(path)));
+        Regex.IsMatch(path, "^(?:src|tests|docs)/") && !path.Contains("/lib/") && extensions.Contains(Path.GetExtension(path)));
 }

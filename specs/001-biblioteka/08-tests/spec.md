@@ -9,8 +9,8 @@ Testy sprawdzają dwie rzeczy: czy program robi to, co obiecuje spec-kit, i czy 
 ## Wymagania (Requirements)
 
 - **FR-801**: Szybkie testy działają w pamięci, bez sieci i bez przeglądarki. Każdy test ma własny egzemplarz prawdziwego programu, własną bazę i własny zegar. Nie czeka 15 sekund, tylko przesuwa zegar.
-- **FR-802**: Testy strony klikają w prawdziwej przeglądarce Microsoft Edge, niewidocznej na ekranie, i łączą się z prawdziwym serwerem. Błąd w skrypcie albo plik zablokowany przez zasady bezpieczeństwa też oznacza nieudany test.
-- **FR-803**: Testy zgodności porównują spec-kit z kodem, stroną, ustawieniami i kolekcjami Postmana, i to w obie strony. Pilnują też komentarzy w kodzie oraz odnośników i długości dokumentów.
+- **FR-802**: Testy strony klikają w prawdziwej przeglądarce Microsoft Edge, niewidocznej na ekranie, i łączą się z prawdziwym serwerem. Błąd w skrypcie albo plik zablokowany przez zasady bezpieczeństwa też oznacza nieudany test. Dokumentację HTML otwierają prosto z dysku.
+- **FR-803**: Testy zgodności porównują spec-kit z kodem, stroną, ustawieniami, kolekcjami Postmana i dokumentacją HTML, i to w obie strony. Pilnują też komentarzy w kodzie oraz odnośników i długości dokumentów.
 - **FR-804**: Test musi wykrywać błąd. Gdy zepsuje się zachowanie, które opisuje, nie udaje się za każdym razem, a nie tylko czasem.
 - **FR-805**: Wszystkie testy uruchamia jedno polecenie albo okno testów w Visual Studio.
 - **FR-806**: Reguły SonarQube działają przy każdym budowaniu, w programie i w testach. Jedno ostrzeżenie zatrzymuje budowanie.

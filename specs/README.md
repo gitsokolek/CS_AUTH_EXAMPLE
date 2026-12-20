@@ -6,7 +6,7 @@ Te dokumenty opisują cały projekt. Z nich samych da się go odtworzyć od zera
 
 | Chcę wiedzieć | Dokument |
 |---|---|
-| o co prosił użytkownik | [requirements.md](requirements.md) (słowo w słowo) |
+| o co prosił użytkownik | [requirements.md](requirements.md) (słowo w słowo), a w przeglądarce [ta sama lista na stronie](../docs/tokeny_jwt_-wymagania_projektu.html) |
 | gdzie jest zrobione i przetestowane dane wymaganie | [traceability.md](traceability.md), a dokładniej [001-biblioteka/traceability.md](001-biblioteka/traceability.md) |
 | co znaczy trudne słowo | [glossary.md](glossary.md) |
 | co robi cała aplikacja | [001-biblioteka/spec.md](001-biblioteka/spec.md) |
@@ -19,7 +19,7 @@ Te dokumenty opisują cały projekt. Z nich samych da się go odtworzyć od zera
 
 1. **Cały projekt**: konstytucja, wymagania, śledzenie wymagań, słowniczek.
 2. **Cała aplikacja**: folder [001-biblioteka](001-biblioteka/spec.md). Opisuje to, co wspólne dla wszystkich części.
-3. **Moduły**: dziewięć podfolderów. Każdy odpowiada jednemu folderowi z kodem i opisuje go ze szczegółami.
+3. **Moduły**: dziesięć podfolderów. Każdy odpowiada jednemu folderowi z kodem i opisuje go ze szczegółami.
 
 | Moduł | Co opisuje |
 |---|---|
@@ -32,6 +32,7 @@ Te dokumenty opisują cały projekt. Z nich samych da się go odtworzyć od zera
 | [07-postman](001-biblioteka/07-postman/spec.md) | kolekcje Postmana |
 | [08-tests](001-biblioteka/08-tests/spec.md) | testy szybkie, testy strony, testy zgodności ze spec-kit |
 | [09-skills](001-biblioteka/09-skills/spec.md) | instrukcje i skille dla Claude |
+| [10-docs](001-biblioteka/10-docs/spec.md) | dokumentacja HTML z folderu `docs` |
 
 ## Co jest w każdym folderze
 
@@ -45,7 +46,7 @@ Te dokumenty opisują cały projekt. Z nich samych da się go odtworzyć od zera
 | `quickstart.md` | jak szybko sprawdzić, że działa |
 | `tasks.md` | zadania po kolei, z numerami |
 
-Numery wymagań technicznych (FR) zaczynają się od numeru modułu: FR-0xx dotyczy całości, FR-1xx modułu 01 i tak dalej. Tak samo numery zadań: T0xx, T1xx i dalsze.
+Numery wymagań technicznych (FR) zaczynają się od numeru modułu: FR-0xx dotyczy całości, FR-1xx modułu 01 i tak dalej, aż do FR-10xx dla modułu 10. Tak samo numery zadań: T0xx, T1xx i dalsze, aż do T10xx.
 
 ## Jak odtworzyć projekt od zera
 
@@ -58,3 +59,5 @@ Numery wymagań technicznych (FR) zaczynają się od numeru modułu: FR-0xx doty
 ## Dlaczego Markdown, a nie HTML
 
 Wymaganie [8.5](requirements.md#p8-5) pozwala na HTML, o ile niczego nie psuje. Psuje. Powody są w [research.md](001-biblioteka/research.md#r-8).
+
+Dokumentacja HTML z folderu `docs` to co innego: strony do czytania dla człowieka, które powstają ze spec-kit tak samo jak kod. Opisuje je [moduł 10](001-biblioteka/10-docs/spec.md).

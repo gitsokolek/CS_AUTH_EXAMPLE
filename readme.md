@@ -55,7 +55,9 @@ Więcej: [testy](specs/001-biblioteka/08-tests/quickstart.md).
 
 ## Dokumentacja
 
-Projekt jest opisany w standardzie spec-kit tak dokładnie, że z samych dokumentów da się go odtworzyć od zera.
+W folderze `docs` jest plik [index.html](docs/index.html) z wyjaśnieniami: wymagania projektu, opis plików, instrukcja kolekcji Postmana oraz uruchamianie i wyłączanie serwera. Kliknij go dwa razy na dysku, a otworzy się w przeglądarce. Programu nie trzeba do tego uruchamiać.
+
+Projekt jest też opisany w standardzie spec-kit, tak dokładnie, że z samych dokumentów da się go odtworzyć od zera.
 
 - [Mapa dokumentów](specs/README.md): od niej zacznij
 - [Wymagania](specs/requirements.md) i [gdzie każde z nich jest spełnione](specs/traceability.md)

@@ -16,7 +16,7 @@ Każde wymaganie FR ma tu jeden wiersz z testami, które go pilnują. „Ręczni
 | FR-006 | testy modułów [02-auth](08-tests/contracts/tests-auth.md) i [05-hosting](08-tests/contracts/tests-library.md) |
 | FR-007 | budowanie bez ostrzeżeń |
 | FR-008 | `EveryStatementIsExplained`, `EveryTagIsExplained`, `EveryMethodSaysWhyAndWhere` |
-| FR-009 | [testy zgodności](08-tests/contracts/tests-project.md) |
+| FR-009 | [testy zgodności](08-tests/contracts/tests-project.md), a wśród nich `EveryRequirementIsTraced` |
 
 ## [01-data](01-data/spec.md)
 
@@ -158,3 +158,20 @@ Każde wymaganie FR ma tu jeden wiersz z testami, które go pilnują. „Ręczni
 | FR-901 | `SkillsMatchTheirContract` |
 | FR-902 | `SkillsMatchTheirContract` |
 | FR-903 | `EveryLinkWorks`, `EveryDocumentCanBeReached` |
+
+## [10-docs](10-docs/spec.md)
+
+| FR | Testy |
+|---|---|
+| FR-1001 | `EveryPageIsOneClickFromTheIndex`, `EveryFileIsDescribed` |
+| FR-1002 | `EveryPageIsOneClickFromTheIndex`, `EveryTileOpensItsPage` |
+| FR-1003 | `PageMatchesItsDescription` |
+| FR-1004 | `LineNumbersAreTrue` i przegląd |
+| FR-1005 | `ManualListsEveryRequest` i przegląd |
+| FR-1006 | `DocsStylesMatchTheirContract`, `DocsFitOnSmallPhone`, ręcznie: [wydruk](10-docs/quickstart.md#sprawdzenie-ręczne) |
+| FR-1007 | `EveryTileOpensItsPage`, `IndexMatchesTheContract`, `PageMatchesItsDescription` (w opisie stron nie ma skryptów ani plików z internetu) |
+| FR-1008 | `IndexMatchesTheContract`, `PageMatchesItsDescription`, `DocsStylesMatchTheirContract` |
+| FR-1009 | `EveryStatementIsExplained`, `EveryTagIsExplained` |
+| FR-1010 | `ReadmeLeadsToTheDocs` |
+| FR-1011 | `PageMatchesItsDescription`, `EveryRequirementIsTraced` |
+| FR-1012 | `ServerPageTellsTheTruth`, ręcznie: [uruchomienie i wyłączenie serwera](10-docs/quickstart.md#sprawdzenie-ręczne) |

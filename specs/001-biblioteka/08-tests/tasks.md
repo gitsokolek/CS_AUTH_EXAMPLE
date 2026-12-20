@@ -2,7 +2,7 @@
 
 ↑ [Plan modułu](plan.md) · [Zadania całości](../tasks.md)
 
-Testy logowania, kont, książek, serwera i strony powstają razem z modułami, które sprawdzają. Tutaj są ich narzędzia i to, co dotyczy całego projektu.
+Testy logowania, kont, książek, serwera, strony i dokumentacji HTML powstają razem z modułami, które sprawdzają. Tutaj są ich narzędzia i to, co dotyczy całego projektu.
 
 ## Narzędzia (Foundational)
 

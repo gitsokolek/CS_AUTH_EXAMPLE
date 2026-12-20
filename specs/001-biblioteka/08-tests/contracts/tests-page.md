@@ -2,7 +2,16 @@
 
 ↑ [Moduł](../spec.md) · [Cała aplikacja](../../spec.md)
 
-Folder `tests/Biblioteka.E2E`. Każdy test ma własny serwer, własną bazę i własne okno.
+Folder `tests/Biblioteka.E2E`. Każdy test ma własny serwer, własną bazę i własne okno. Tylko `OfflineDocsTests` nie ma serwera ani bazy, bo dokumentacja działa bez nich.
+
+## `OfflineDocsTests.cs`
+
+Testy dokumentacji HTML z folderu `docs`. Oglądają ją tak jak człowiek: prosto z dysku, bez serwera i bez internetu (wymagania 10.1 i 10.2).
+
+| Test | Co sprawdza |
+|---|---|
+| `EveryTileOpensItsPage` | Każdy kafelek otwiera stronę o tym samym tytule, a pasek na górze i stopka prowadzą z powrotem. |
+| `DocsFitOnSmallPhone` | Na najmniejszym telefonie żadnej strony nie trzeba przesuwać w bok. |
 
 ## `RealServerTests.cs`
 

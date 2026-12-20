@@ -26,7 +26,7 @@ Folder `postman`.
 
 ## Jak zmieniać kolekcje
 
-Najprościej w Postmanie: zmień żądanie, wyeksportuj kolekcję w formacie v2.1 i podmień plik. Potem dopisz zmianę do kontraktu tej kolekcji. Testy zgodności sprawdzą, czy niczego nie brakuje.
+Najprościej w Postmanie: zmień żądanie, wyeksportuj kolekcję w formacie v2.1 i podmień plik. Potem dopisz zmianę do kontraktu tej kolekcji. Gdy zmieniły się foldery, żądania albo sposób uruchamiania, popraw też [instrukcję w HTML-u](../10-docs/contracts/kolekcje-postman.md). Testy zgodności sprawdzą, czy niczego nie brakuje.
 
 ## Zgodność z konstytucją (Constitution Check)
 

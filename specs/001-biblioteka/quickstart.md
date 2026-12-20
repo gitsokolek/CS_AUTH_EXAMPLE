@@ -47,6 +47,10 @@ Każda rola ma osobne ciasteczko, więc wszystkie trzy mogą być zalogowane nar
 
 Zaimportuj trzy pliki z folderu `postman` i uruchom kolekcję przyciskiem „Run”. Szczegóły: [07-postman](07-postman/quickstart.md).
 
+## Dokumentacja w przeglądarce
+
+Kliknij dwa razy plik `docs/index.html`. Są tam wymagania projektu, opis plików, instrukcja Postmana oraz strona o uruchamianiu i wyłączaniu serwera. Żeby je czytać, nie trzeba uruchamiać programu. Szczegóły: [10-docs](10-docs/quickstart.md).
+
 ## Testy
 
 ```powershell

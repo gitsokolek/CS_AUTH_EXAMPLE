@@ -11,7 +11,7 @@ Plik [`.claude/skills/nowe-wymaganie/SKILL.md`](../../../../.claude/skills/nowe-
 ```yaml
 ---
 name: nowe-wymaganie
-description: Dodaje albo zmienia wymaganie w kolejności spec-kit, test, kod. Użyj, gdy użytkownik prosi o nową funkcję albo o zmianę działania programu, strony, API lub kolekcji Postmana.
+description: Dodaje albo zmienia wymaganie w kolejności spec-kit, test, kod. Użyj, gdy użytkownik prosi o nową funkcję albo o zmianę programu, strony, API, kolekcji Postmana, testów lub dokumentacji.
 ---
 ```
 
@@ -20,8 +20,8 @@ Wstęp odsyła do konstytucji i mapy dokumentów oraz przypomina, żeby nie zacz
 | Krok | Co w nim jest |
 |---|---|
 | 1. Ustal, czego dotyczy zmiana | Znajdź moduł i czytaj tylko jego dokumenty. Gdy prośba kłóci się ze starszym wymaganiem albo z konstytucją, zapytaj użytkownika. |
-| 2. Zapisz prośbę użytkownika | Wpis w `requirements.md` słowami użytkownika, z nowym numerem i kotwicą, oraz wiersz w `traceability.md`. Starych punktów nie przerabiaj. |
-| 3. Popraw dokumenty modułu | Nowy punkt FR i jego wiersz w śledzeniu, plan, decyzja, model danych, kontrakty, zadanie. Przy zmianie uprawnień także dokument o bezpieczeństwie. |
+| 2. Zapisz prośbę użytkownika | Każda prośba, bez wyjątku, trafia w dwa miejsca: do `requirements.md` i na stronę z wymaganiami w folderze `docs`. To ten sam punkt, słowami użytkownika, z nowym numerem i kotwicą. Do tego wiersz w `traceability.md`. Starych punktów nie przerabiaj. |
+| 3. Popraw dokumenty modułu | Nowy punkt FR i jego wiersz w śledzeniu, plan, decyzja, model danych, kontrakty, zadanie. Przy zmianie uprawnień także dokument o bezpieczeństwie. Gdy zmienia się coś, co opisuje inna strona z folderu `docs`, także jej kontrakt i sama strona. |
 | 4. Napisz test | Opis testu w module 08 i sam test. Najpierw ma się nie udać. |
 | 5. Napisz kod | Najprostszy kod z pełnymi komentarzami. Nowy adres API trafia też do list w `AccessTests` i do kolekcji Postmana. |
 | 6. Sprawdź całość | Skill `sprawdz-projekt`, zaznaczenie zadania, krótka informacja dla użytkownika. Commit tylko na jego prośbę. |
@@ -52,7 +52,7 @@ Wstęp mówi, żeby polecenia uruchamiać w głównym folderze, a działający p
 | Część | Co w niej jest |
 |---|---|
 | tytuł i jeden akapit | czym jest projekt i że ma być prosty |
-| Zasady | Spec-kit jest święty, więc najpierw dokumenty, potem test, na końcu kod. Czytaj tylko potrzebny moduł. Każda linijka ma komentarz. Zero ostrzeżeń i żadnego wyłączania reguł. Rozmowa po polsku, a commit i push tylko na prośbę. |
+| Zasady | Spec-kit jest święty, więc najpierw dokumenty, potem test, na końcu kod. Każde wymaganie trafia i do HTML-a, i do spec-kit. Czytaj tylko potrzebny moduł. Każda linijka ma komentarz. Zero ostrzeżeń i żadnego wyłączania reguł. Rozmowa po polsku, a commit i push tylko na prośbę. |
 | Skille | kiedy użyć którego |
 | Polecenia | uruchomienie programu, wszystkie testy, adres strony, dane pierwszego admina |
 | Który folder, który moduł | tabela: folder z kodem i jego dokumenty |

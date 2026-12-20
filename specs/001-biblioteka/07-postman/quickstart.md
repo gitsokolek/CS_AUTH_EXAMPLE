@@ -2,6 +2,8 @@
 
 ↑ [Specyfikacja modułu](spec.md) · [Uruchomienie całości](../quickstart.md)
 
+Dłuższa instrukcja, do czytania w przeglądarce, jest w pliku [docs/kolekcje_postman.html](../../../docs/kolekcje_postman.html).
+
 ## Pierwszy raz
 
 1. Uruchom program.

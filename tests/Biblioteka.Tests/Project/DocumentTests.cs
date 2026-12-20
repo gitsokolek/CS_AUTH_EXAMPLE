@@ -64,12 +64,12 @@ public sealed class DocumentTests
         where !Works(link.File, link.Anchor)
         select $"{document}: zepsuty odnośnik {link.File}#{link.Anchor}");
 
-    /// <summary>Po co: do każdego dokumentu da się dojść, klikając od README.md. Nie ma zapomnianych plików.</summary>
+    /// <summary>Po co: do każdego dokumentu da się dojść, klikając od readme.md. Nie ma zapomnianych plików.</summary>
     [Fact]
     public void EveryDocumentCanBeReached()
     {
         // Dokumenty, do których już dotarliśmy.
-        var reached = new HashSet<string> { "README.md" };
+        var reached = new HashSet<string> { "readme.md" };
         // Dokumenty, w których jeszcze nie szukaliśmy odnośników.
         var waiting = new Queue<string>(reached);
 
@@ -88,14 +88,14 @@ public sealed class DocumentTests
         ProjectFiles.ExpectNone(ProjectFiles.Documents.Except(reached));
     }
 
-    /// <summary>Po co: każde wymaganie użytkownika ma wiersz w tabeli śledzenia (wymaganie 8.3).</summary>
+    /// <summary>Po co: każde wymaganie użytkownika ma wiersz w tabeli śledzenia: z odnośnikiem do opisu i ze sposobem sprawdzenia (wymagania 8.3 i 10.8).</summary>
     [Fact]
     public void EveryRequirementIsTraced()
     {
         // Kotwice przy wymaganiach, na przykład p4-3 dla punktu 4.3.
         var requirements = ProjectFiles.Find(ProjectFiles.Read("specs/requirements.md"), "<a id=\"(p\\d+-\\d+)\">");
-        // Pierwsza kolumna tabeli śledzenia.
-        var traced = ProjectFiles.Find(ProjectFiles.Read(Traceability[0]), "^\\| \\[[\\d.]+\\]\\(requirements\\.md#(p\\d+-\\d+)\\)");
+        // Wiersze tabeli śledzenia: kotwica, odnośnik do opisu i sposób sprawdzenia. Wiersz, w którym czegoś brakuje, nie pasuje do wzoru.
+        var traced = ProjectFiles.Find(ProjectFiles.Read(Traceability[0]), "^\\| \\[[\\d.]+\\]\\(requirements\\.md#(p\\d+-\\d+)\\) \\| [^|]*\\]\\([^|]+\\)[^|]* \\| [^|]+ \\|$");
 
         // Te same numery w tej samej kolejności.
         Assert.Equal(requirements, traced);
@@ -115,7 +115,7 @@ public sealed class DocumentTests
         // Tabela śledzenia ma dokładnie te same numery.
         Assert.Equal(defined.Order(), traced.Order());
         // Nikt nie powołuje się na numer, którego nie ma. Ciąg „xx” to skrót całej grupy, na przykład FR-2xx.
-        ProjectFiles.ExpectNone(ProjectFiles.Find(ProjectFiles.SpecKit, "(FR-\\d\\d\\d)").Except(defined));
+        ProjectFiles.ExpectNone(ProjectFiles.Find(ProjectFiles.SpecKit, "(FR-\\d{3,})").Except(defined));
     }
 
     /// <summary>Po co: każdy test ma opis w spec-kit, a tabela śledzenia powołuje się tylko na testy, które istnieją.</summary>

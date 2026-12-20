@@ -3,7 +3,7 @@
 ↑ [Specyfikacja](../spec.md) · [Mapa dokumentów](../../README.md)
 
 **Cel (Purpose)**: sprawdzić, czy opis jest dość dobry, żeby według niego pracować. Nie sprawdza kodu, bo to robią testy.
-**Utworzono (Created)**: 2026-12-19 | **Dotyczy (Feature)**: [spec.md](../spec.md) i dziewięciu modułów
+**Utworzono (Created)**: 2026-12-19 | **Dotyczy (Feature)**: [spec.md](../spec.md) i dziesięciu modułów
 
 ## Treść
 
@@ -25,7 +25,9 @@
 - [x] CHK010 Każda klasa i metoda jest w kontraktach, a każdy adres API w [tabeli adresów](../contracts/README.md).
 - [x] CHK011 W dokumentach są wszystkie teksty, które widzi użytkownik, wszystkie ustawienia i wersje pakietów.
 - [x] CHK012 Każdy dokument ma najwyżej 12 000 znaków.
+- [x] CHK013 Strony z folderu `docs` mają w [module 10](../10-docs/spec.md) całą treść, budowę i wygląd.
+- [x] CHK014 Każde wymaganie użytkownika jest w dwóch miejscach: na stronie z wymaganiami w folderze `docs` i w spec-kit.
 
 ## Uwagi (Notes)
 
-Punkty CHK009–CHK012 oraz CHK005 sprawdzają automatycznie testy zgodności z [modułu 08](../08-tests/contracts/tests-project.md).
+Punkty CHK009–CHK014 oraz CHK005 sprawdzają automatycznie testy zgodności z [modułu 08](../08-tests/contracts/tests-project.md).

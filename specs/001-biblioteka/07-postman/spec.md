@@ -11,7 +11,7 @@ Gotowe zestawy żądań, po jednym dla każdej roli. Widać w nich same żądani
 - **FR-701**: Są trzy kolekcje: klient, bibliotekarz i admin. Każda loguje się pod adresem swojej roli.
 - **FR-702**: Każdą kolekcję można uruchomić w całości na świeżo włączonym programie, a potem jeszcze raz. Wszystkie testy muszą przejść. Trzy kolekcje mogą też działać jednocześnie.
 - **FR-703**: Razem kolekcje wywołują każdy adres API.
-- **FR-704**: JWT dołącza się sam. Gdy straci ważność, kolekcja odświeża go przed następnym żądaniem. Dotyczy to też JWT admina, którego potrzebują kolekcje klienta i bibliotekarza, więc między żądaniami można robić dowolne przerwy. Odświeżanie można wyłączyć zmienną `autoRefresh` = `nie`, żeby zobaczyć kod 401.
+- **FR-704**: JWT dołącza się sam. Gdy straci ważność, kolekcja odświeża go przed następnym żądaniem. Dotyczy to też JWT admina, którego potrzebują kolekcje klienta i bibliotekarza, więc między żądaniami można robić przerwy, aż do końca sesji ([FR-208](../02-auth/spec.md)). Odświeżanie można wyłączyć zmienną `autoRefresh` = `nie`, żeby zobaczyć kod 401.
 - **FR-705**: Każde żądanie ma opis po polsku i co najmniej jeden test.
 - **FR-706**: Każda linijka skryptów ma komentarz, tak samo jak reszta kodu.
 - **FR-707**: Kolekcje działają także wtedy, gdy komputer nie ufa jeszcze lokalnemu certyfikatowi. Wyjątkiem jest samoczynne odświeżanie. Potrzebuje zaufanego certyfikatu albo wyłączonej opcji „SSL certificate verification”, a jeśli nie działa, samo mówi, co zrobić.

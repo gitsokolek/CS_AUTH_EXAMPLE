@@ -1,205 +1,344 @@
 <!DOCTYPE html>
+<!--
+    Po co: strona główna dokumentacji projektu (wymagania 10.1 i 10.2).
+    Gdzie i w jakim celu: otwiera się ją dwoma kliknięciami, bez uruchamiania programu. Każdy kafelek prowadzi do jednej strony z treścią.
+    Opis tej strony, znacznik po znaczniku, jest w specs/001-biblioteka/10-docs/contracts/pages.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
 <html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblioteka – dokumentacja projektu</title>
-<!-- Wspólny wygląd wszystkich stron dokumentacji. -->
-<link rel="stylesheet" href="dokumentacja.css">
-<style>
-  /* Wygląd tylko strony głównej: nagłówek powitalny i kafelki z odnośnikami. */
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Biblioteka – dokumentacja projektu</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+    <!-- Wygląd tego, co jest tylko na stronie głównej: powitania i kafelków. -->
+    <style>
+        /* Cała strona główna. */
+        .strona {
+            max-width: 62rem; /* szersza niż strony z treścią, żeby kafelki stojące obok siebie nie były za wąskie */
+            margin: 0 auto; /* na środku ekranu */
+            padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 3rem; /* miejsce przy brzegach, na telefonie mniejsze */
+        }
 
-  /* Środek strony: wszystko w jednej kolumnie o ograniczonej szerokości. */
-  .strona {
-    max-width: 62rem;
-    margin: 0 auto;
-    padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 3rem;
-  }
+        /* Powitanie na górze. */
+        .hero {
+            text-align: center; /* tekst na środku */
+        }
 
-  /* Nagłówek powitalny. */
-  .hero { text-align: center; }
-  .hero .okruszek {
-    margin: 0 0 .6rem;
-    color: var(--akcent-2);
-    font-weight: 600;
-    font-size: .85rem;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .hero h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
-  .hero .podtytul { max-width: 38rem; margin: .6rem auto 0; }
+        /* Mały napis nad tytułem. */
+        .hero .okruszek {
+            margin: 0 0 .6rem; /* odstęp tylko na dole */
+            color: var(--akcent-2); /* niebieski */
+            font-weight: 600; /* grubsze litery */
+            font-size: .85rem; /* mały rozmiar */
+            letter-spacing: .08em; /* litery dalej od siebie */
+            text-transform: uppercase; /* same wielkie litery */
+        }
 
-  /* Pasek z najważniejszymi faktami o projekcie. */
-  .fakty {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .5rem .7rem;
-    margin: 1.6rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .fakty li {
-    display: inline-flex;
-    align-items: center;
-    gap: .4rem;
-    padding: .35rem .8rem;
-    background: var(--karta);
-    border: 1px solid var(--linia);
-    border-radius: 999px;
-    font-size: .88rem;
-    box-shadow: var(--cien);
-  }
-  .fakty b { color: var(--akcent); font-weight: 600; }
-  .fakty code { background: none; padding: 0; font-size: .85em; }
+        /* Tytuł strony głównej. */
+        .hero h1 {
+            font-size: clamp(1.9rem, 5vw, 2.6rem); /* duży, a na telefonie trochę mniejszy */
+        }
 
-  /* Siatka kafelków: dopasowuje liczbę kolumn do szerokości okna. */
-  .kafelki {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 1.1rem;
-    margin-top: 2.5rem;
-  }
+        /* Zdanie o projekcie pod tytułem. */
+        .hero .podtytul {
+            max-width: 38rem; /* krótkie wiersze łatwiej się czyta */
+            margin: .6rem auto 0; /* na środku, blisko tytułu */
+        }
 
-  /* Jeden kafelek to duży odnośnik do strony z treścią. */
-  .kafelek {
-    display: flex;
-    flex-direction: column;
-    padding: 1.4rem;
-    background: var(--karta);
-    border: 1px solid var(--linia);
-    border-radius: var(--radius);
-    box-shadow: var(--cien);
-    text-decoration: none;
-    color: var(--tekst);
-    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-  }
-  /* Przy najeździe myszą kafelek lekko się unosi. */
-  .kafelek:hover {
-    transform: translateY(-3px);
-    border-color: #b9ccd7;
-    box-shadow: 0 2px 4px rgba(15, 71, 97, .08), 0 14px 30px rgba(15, 71, 97, .12);
-  }
+        /* Najważniejsze fakty o projekcie. */
+        .fakty {
+            display: flex; /* ustaw je w jednym rzędzie */
+            flex-wrap: wrap; /* gdy brakuje miejsca, przejdź do następnego rzędu */
+            justify-content: center; /* rzędy są na środku */
+            gap: .5rem .7rem; /* odstępy między faktami */
+            margin: 1.6rem 0 0; /* odstęp od zdania o projekcie */
+            padding: 0; /* bez wcięcia, które zwykle mają listy */
+            list-style: none; /* bez kropek */
+        }
 
-  /* Ikona w kolorowym kółku. */
-  .kafelek .ikona {
-    display: grid;
-    place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    border-radius: 12px;
-    background: #e7f0f5;
-    color: var(--akcent-2);
-    margin-bottom: 1rem;
-  }
-  .kafelek .ikona svg { width: 1.6rem; height: 1.6rem; }
+        /* Jeden fakt. */
+        .fakty li {
+            display: inline-flex; /* nazwa i wartość obok siebie */
+            align-items: center; /* wyrównaj je w pionie do środka */
+            gap: .4rem; /* odstęp między nazwą a wartością */
+            padding: .35rem .8rem; /* miejsce wokół tekstu */
+            background: var(--karta); /* białe tło */
+            border: 1px solid var(--linia); /* cienka ramka */
+            border-radius: 999px; /* boki całkiem okrągłe */
+            font-size: .88rem; /* trochę mniejsze litery */
+            box-shadow: var(--cien); /* delikatny cień */
+        }
 
-  /* Mała etykieta nad tytułem. */
-  .kafelek .etykieta {
-    align-self: flex-start;
-    margin-bottom: .5rem;
-    padding: .12rem .55rem;
-    background: var(--kod-tlo);
-    color: var(--akcent);
-    border-radius: 999px;
-    font-size: .76rem;
-    font-weight: 600;
-  }
-  .kafelek h2 { margin: 0 0 .4rem; font-size: 1.2rem; border: none; padding: 0; }
-  .kafelek p { margin: 0; color: var(--szary); font-size: .95rem; line-height: 1.55; }
+        /* Nazwa faktu. */
+        .fakty strong {
+            color: var(--akcent); /* ciemnoniebieska */
+            font-weight: 600; /* grubsze litery */
+        }
 
-  /* „Otwórz →” na dole kafelka. */
-  .kafelek .otworz {
-    margin-top: 1.1rem;
-    color: var(--akcent-2);
-    font-weight: 600;
-    font-size: .92rem;
-  }
-  .kafelek .otworz .strzalka { transition: transform .15s ease; display: inline-block; }
-  .kafelek:hover .otworz .strzalka { transform: translateX(3px); }
+        /* Adres programu wśród faktów. */
+        .fakty code {
+            background: none; /* tło ma już cały fakt */
+            padding: 0; /* odstępy też */
+            font-size: .85em; /* trochę mniejszy niż tekst obok */
+        }
 
-  /* Stopka strony głównej. */
-  .stopka-glowna {
-    margin-top: 3rem;
-    text-align: center;
-    color: var(--szary);
-    font-size: .85rem;
-  }
-  .stopka-glowna code { font-size: .85em; }
-</style>
+        /* Wszystkie kafelki. */
+        .kafelki {
+            display: grid; /* ustaw je w równej siatce */
+            grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); /* równe kolumny: zwykle dwie, a na telefonie jedna */
+            gap: 1.1rem; /* odstęp między kafelkami */
+            margin-top: 2.5rem; /* odstęp od faktów */
+        }
+
+        /* Jeden kafelek. Cały jest odnośnikiem do strony z treścią. */
+        .kafelek {
+            display: flex; /* ustaw jego części jedna za drugą */
+            flex-direction: column; /* z góry na dół */
+            padding: 1.4rem; /* miejsce przy brzegach */
+            background: var(--karta); /* białe tło */
+            border: 1px solid var(--linia); /* cienka ramka */
+            border-radius: var(--radius); /* zaokrąglone rogi */
+            box-shadow: var(--cien); /* delikatny cień */
+            text-decoration: none; /* bez podkreślenia */
+            color: var(--tekst); /* zwykły kolor tekstu */
+            transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; /* zmienia się płynnie, a nie skokiem */
+        }
+
+        /* Kafelek, gdy jest na nim mysz. */
+        .kafelek:hover {
+            transform: translateY(-3px); /* lekko się unosi */
+            border-color: #b9ccd7; /* ma ciemniejszą ramkę */
+            box-shadow: 0 2px 4px rgba(15, 71, 97, .08), 0 14px 30px rgba(15, 71, 97, .12); /* i większy cień */
+        }
+
+        /* Pudełko z ikoną. */
+        .kafelek .ikona {
+            display: grid; /* dzięki temu łatwo ustawić ikonę na środku */
+            place-items: center; /* na środku w obu kierunkach */
+            width: 2.9rem; /* szerokość */
+            height: 2.9rem; /* wysokość taka sama, więc to kwadrat */
+            border-radius: 12px; /* z zaokrąglonymi rogami */
+            background: #e7f0f5; /* jasnoniebieskie tło */
+            color: var(--akcent-2); /* kolor linii rysunku */
+            margin-bottom: 1rem; /* odstęp od napisu pod spodem */
+        }
+
+        /* Sam rysunek. */
+        .kafelek .ikona svg {
+            width: 1.6rem; /* szerokość */
+            height: 1.6rem; /* wysokość */
+        }
+
+        /* Mały napis nad tytułem kafelka. */
+        .kafelek .etykieta {
+            align-self: flex-start; /* tylko tak szeroki jak tekst */
+            margin-bottom: .5rem; /* odstęp od tytułu */
+            padding: .12rem .55rem; /* miejsce wokół tekstu */
+            background: var(--kod-tlo); /* jasne tło */
+            color: var(--akcent); /* ciemnoniebieskie litery */
+            border-radius: 999px; /* boki całkiem okrągłe */
+            font-size: .76rem; /* bardzo mały rozmiar */
+            font-weight: 600; /* grubsze litery */
+        }
+
+        /* Tytuł kafelka. */
+        .kafelek h2 {
+            margin: 0 0 .4rem; /* blisko opisu */
+            font-size: 1.2rem; /* litery większe niż w opisie */
+            border: none; /* bez kreski, którą mają nagłówki na innych stronach */
+            padding: 0; /* bez miejsca na tę kreskę */
+        }
+
+        /* Opis strony, do której prowadzi kafelek. */
+        .kafelek p {
+            margin: 0; /* bez dodatkowych odstępów */
+            color: var(--szary); /* szary tekst */
+            font-size: .95rem; /* trochę mniejsze litery */
+            line-height: 1.55; /* odstęp między wierszami */
+        }
+
+        /* Napis „Otwórz” na dole kafelka. */
+        .kafelek .otworz {
+            margin-top: 1.1rem; /* odstęp od opisu */
+            color: var(--akcent-2); /* niebieski jak odnośnik */
+            font-weight: 600; /* grubsze litery */
+            font-size: .92rem; /* trochę mniejsze litery */
+        }
+
+        /* Strzałka obok tego napisu. */
+        .kafelek .otworz .strzalka {
+            transition: transform .15s ease; /* przesuwa się płynnie, a nie skokiem */
+            display: inline-block; /* bez tego przeglądarka by jej nie przesunęła */
+        }
+
+        /* Ta sama strzałka, gdy mysz jest na kafelku. */
+        .kafelek:hover .otworz .strzalka {
+            transform: translateX(3px); /* przesuwa się trochę w prawo */
+        }
+
+        /* Stopka strony głównej. */
+        .stopka-glowna {
+            margin-top: 3rem; /* odstęp od kafelków */
+            text-align: center; /* tekst na środku */
+            color: var(--szary); /* szary tekst */
+            font-size: .85rem; /* mały rozmiar */
+        }
+
+        /* Polecenie w stopce. */
+        .stopka-glowna code {
+            font-size: .85em; /* trochę mniejsze niż tekst obok */
+        }
+    </style>
 </head>
+
+<!-- Widoczna część strony. -->
 <body>
 
-<div class="strona">
+    <!-- Wszystko w jednej kolumnie na środku ekranu. -->
+    <div class="strona">
 
-  <header class="hero">
-    <p class="okruszek">Dokumentacja projektu</p>
-    <h1>Biblioteka – demo JWT i refresh tokenów</h1>
-    <p class="podtytul">Mały web service w C#, który na prostym przykładzie biblioteki pokazuje logowanie, krótko żyjący token JWT i odświeżanie go refresh tokenem.</p>
+        <!-- Powitanie. -->
+        <header class="hero">
+            <!-- Co to za strona. -->
+            <p class="okruszek">Dokumentacja projektu</p>
+            <!-- Nazwa projektu. -->
+            <h1>Biblioteka – demo JWT i refresh tokenów</h1>
+            <!-- O czym jest projekt, w jednym zdaniu. -->
+            <p class="podtytul">Mały web service w C#, który na prostym przykładzie biblioteki pokazuje logowanie, krótko żyjący token JWT i odświeżanie go refresh tokenem.</p>
 
-    <ul class="fakty">
-      <li><b>Adres</b> <code>https://localhost:7443</code></li>
-      <li><b>Pierwszy admin</b> admin / admin</li>
-      <li><b>Technologia</b> C# / .NET 11</li>
-      <li><b>JWT</b> 15 sekund</li>
-    </ul>
-  </header>
+            <!-- Najważniejsze fakty. -->
+            <ul class="fakty">
+                <!-- Pod tym adresem działa uruchomiony program. -->
+                <li><strong>Adres</strong> <code>https://localhost:7443</code></li>
+                <!-- Login i hasło przykładowego konta (wymaganie 3.3). -->
+                <li><strong>Pierwszy admin</strong> admin / admin</li>
+                <!-- Język i platforma. -->
+                <li><strong>Technologia</strong> C# / .NET 11</li>
+                <!-- Jak długo ważny jest JWT (wymaganie 4.3). -->
+                <li><strong>JWT</strong> 15 sekund</li>
+            </ul>
+        </header>
 
-  <nav class="kafelki" aria-label="Spis dokumentów">
+        <!-- Kafelki, czyli spis stron z treścią. Nazwę z aria-label przeczyta czytnik ekranu. -->
+        <nav class="kafelki" aria-label="Spis dokumentów">
 
-    <a class="kafelek" href="tokeny_jwt_-wymagania_projektu.html">
-      <span class="ikona" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/>
-          <rect x="8" y="2.6" width="8" height="3.4" rx="1"/>
-          <path d="M8.5 12l1.4 1.4L12.7 10"/>
-          <path d="M8.5 17l1.4 1.4L12.7 15"/>
-          <path d="M15 12.5h2.5"/>
-          <path d="M15 17.5h2.5"/>
-        </svg>
-      </span>
-      <span class="etykieta">9 działów</span>
-      <h2>Wymagania projektu</h2>
-      <p>Pełna specyfikacja: cel, technologia, konta i uprawnienia, logowanie i tokeny, książki, interfejs, API, testy oraz zasady spec-kit.</p>
-      <span class="otworz">Otwórz <span class="strzalka">→</span></span>
-    </a>
+            <!-- Pierwszy kafelek: wymagania projektu. -->
+            <a class="kafelek" href="tokeny_jwt_-wymagania_projektu.html">
+                <!-- Ikona. Czytnik ekranu ją pomija, bo to tylko ozdoba. -->
+                <span class="ikona" aria-hidden="true">
+                    <!-- Rysunek z samych linii: podkładka z listą zadań. -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Podkładka. -->
+                        <path d="M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/>
+                        <!-- Klips, który trzyma kartki. -->
+                        <rect x="8" y="2.6" width="8" height="3.4" rx="1"/>
+                        <!-- Znak „zrobione” przy pierwszym zadaniu. -->
+                        <path d="M8.5 12l1.4 1.4L12.7 10"/>
+                        <!-- Znak „zrobione” przy drugim zadaniu. -->
+                        <path d="M8.5 17l1.4 1.4L12.7 15"/>
+                        <!-- Pierwsze zadanie. -->
+                        <path d="M15 12.5h2.5"/>
+                        <!-- Drugie zadanie. -->
+                        <path d="M15 17.5h2.5"/>
+                    </svg>
+                </span>
+                <!-- Ile działów ma strona. Gdy dojdzie nowy dział, popraw tę liczbę. -->
+                <span class="etykieta">10 działów</span>
+                <!-- Tytuł. -->
+                <h2>Wymagania projektu</h2>
+                <!-- Co tam jest. -->
+                <p>Pełna specyfikacja: cel, technologia, konta i uprawnienia, logowanie i tokeny, książki, interfejs, API, testy, zasady spec-kit oraz ta dokumentacja.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
 
-    <a class="kafelek" href="opis_plików.html">
-      <span class="ikona" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 3H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7z"/>
-          <path d="M14 3v4h4"/>
-          <path d="M9.5 12.5h5"/>
-          <path d="M9.5 15.5h5"/>
-          <path d="M9.5 9.5h2"/>
-        </svg>
-      </span>
-      <span class="etykieta">mapa kodu</span>
-      <h2>Opis plików</h2>
-      <p>Który plik za co odpowiada: konfiguracja tokenów, działanie po stronie serwera i klienta, na co uważać oraz czy w projekcie jest sesja.</p>
-      <span class="otworz">Otwórz <span class="strzalka">→</span></span>
-    </a>
+            <!-- Drugi kafelek: opis plików. -->
+            <a class="kafelek" href="opis_plików.html">
+                <!-- Ikona. -->
+                <span class="ikona" aria-hidden="true">
+                    <!-- Rysunek: kartka z tekstem. -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Kartka bez jednego rogu. -->
+                        <path d="M14 3H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7z"/>
+                        <!-- Zagięty róg. -->
+                        <path d="M14 3v4h4"/>
+                        <!-- Linijka tekstu. -->
+                        <path d="M9.5 12.5h5"/>
+                        <!-- Linijka pod nią. -->
+                        <path d="M9.5 15.5h5"/>
+                        <!-- Krótka linijka na górze, czyli tytuł. -->
+                        <path d="M9.5 9.5h2"/>
+                    </svg>
+                </span>
+                <!-- Krótko, co to jest. -->
+                <span class="etykieta">mapa kodu</span>
+                <!-- Tytuł. -->
+                <h2>Opis plików</h2>
+                <!-- Co tam jest. -->
+                <p>Który plik za co odpowiada: konfiguracja tokenów, działanie po stronie serwera i klienta, na co uważać oraz czy w projekcie jest sesja.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
 
-    <a class="kafelek" href="kolekcje_postman.html">
-      <span class="ikona" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21.5 3.5 11 14"/>
-          <path d="M21.5 3.5 15 21l-3.5-7L4.5 10.5z"/>
-        </svg>
-      </span>
-      <span class="etykieta">3 kolekcje</span>
-      <h2>Kolekcje Postmana</h2>
-      <p>Instrukcja obsługi: gdzie leżą kolekcje, jak je zaimportować i uruchomić, jak działa samoczynne odświeżanie JWT i co zawiera każda z nich.</p>
-      <span class="otworz">Otwórz <span class="strzalka">→</span></span>
-    </a>
+            <!-- Trzeci kafelek: kolekcje Postmana. -->
+            <a class="kafelek" href="kolekcje_postman.html">
+                <!-- Ikona. -->
+                <span class="ikona" aria-hidden="true">
+                    <!-- Rysunek: papierowy samolot, bo Postman wysyła żądania. -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Zgięcie papieru. -->
+                        <path d="M21.5 3.5 11 14"/>
+                        <!-- Brzegi samolotu. -->
+                        <path d="M21.5 3.5 15 21l-3.5-7L4.5 10.5z"/>
+                    </svg>
+                </span>
+                <!-- Ile jest kolekcji. -->
+                <span class="etykieta">3 kolekcje</span>
+                <!-- Tytuł. -->
+                <h2>Kolekcje Postmana</h2>
+                <!-- Co tam jest. -->
+                <p>Instrukcja obsługi: gdzie leżą kolekcje, jak je zaimportować i uruchomić, jak działa samoczynne odświeżanie JWT i co zawiera każda z nich.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
 
-  </nav>
+            <!-- Czwarty kafelek: uruchamianie i wyłączanie serwera. -->
+            <a class="kafelek" href="uruchamianie_i_wyłączanie.html">
+                <!-- Ikona. -->
+                <span class="ikona" aria-hidden="true">
+                    <!-- Rysunek: przycisk zasilania, taki jak na komputerze. -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Kreska na górze. -->
+                        <path d="M12 3v9"/>
+                        <!-- Kółko z przerwą na tę kreskę. -->
+                        <path d="M7 6.6a8 8 0 1 0 10 0"/>
+                    </svg>
+                </span>
+                <!-- Krótko, co to jest. -->
+                <span class="etykieta">krok po kroku</span>
+                <!-- Tytuł. -->
+                <h2>Uruchamianie i wyłączanie</h2>
+                <!-- Co tam jest. -->
+                <p>Jak uruchomić serwer w oknie CMD, pod jakim adresem i na jakim porcie jest strona oraz jak wyłączyć serwer.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
 
-  <footer class="stopka-glowna">
-    <p>Projekt dydaktyczny. Uruchomienie: <code>dotnet run --project src/Biblioteka.Api</code></p>
-  </footer>
+        </nav>
 
-</div>
+        <!-- Stopka. -->
+        <footer class="stopka-glowna">
+            <!-- Jak uruchomić program. -->
+            <p>Projekt dydaktyczny. Uruchomienie: <code>dotnet run --project src/Biblioteka.Api</code></p>
+        </footer>
+
+    </div>
 
 </body>
 </html>

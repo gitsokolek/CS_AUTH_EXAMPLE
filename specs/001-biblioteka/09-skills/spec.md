@@ -8,7 +8,7 @@ Skill to przepis na powtarzalną pracę, który AI otwiera, gdy jest potrzebny. 
 
 ## Wymagania (Requirements)
 
-- **FR-901**: Skill `nowe-wymaganie` prowadzi przez dodanie albo zmianę funkcji w kolejności: wymaganie, dokumenty, test, kod, sprawdzenie.
+- **FR-901**: Skill `nowe-wymaganie` prowadzi przez dodanie albo zmianę wymagania w kolejności: wymaganie, dokumenty, test, kod, sprawdzenie. Każde wymaganie każe zapisać i w HTML-u, i w spec-kit ([FR-1011](../10-docs/spec.md)).
 - **FR-902**: Skill `sprawdz-projekt` mówi, jak sprawdzić cały projekt i jak uczciwie opisać wynik.
 - **FR-903**: Plik `CLAUDE.md` podaje w kilku zdaniach zasady, polecenia i to, który moduł opisuje który folder. Claude czyta go na początku każdej rozmowy, więc jest krótki.
 

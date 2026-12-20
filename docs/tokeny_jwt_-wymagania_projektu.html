@@ -1,190 +1,270 @@
 <!DOCTYPE html>
+<!--
+    Po co: wymagania projektu. Na ich podstawie powstało wszystko: spec-kit, kod, testy i ta dokumentacja (wymaganie 10.3).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej. Nowe wymaganie dopisz z kolejnym numerem tutaj i w specs/requirements.md.
+    Numerów, które już są, nie zmieniaj, bo powołują się na nie inne dokumenty i testy.
+-->
 <html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wymagania projektu – Biblioteka</title>
-<!-- Wspólny wygląd wszystkich stron dokumentacji. -->
-<link rel="stylesheet" href="dokumentacja.css">
-<style>
-  /* Strona „Wymagania”: numery punktów stoją w osobnej kolumnie po lewej,
-     ale są zwykłym tekstem, więc kopiują się razem z treścią. */
-  :root { --kolumna: 3.25rem; }
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Wymagania projektu – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+    <!-- Wygląd potrzebny tylko na tej stronie: numery punktów w osobnej kolumnie. -->
+    <style>
+        /* Miara używana w kilku miejscach. */
+        :root {
+            --kolumna: 3.25rem; /* szerokość kolumny z numerami */
+        }
 
-  ol { margin: 0; padding: 0; list-style: none; }
-  h2, li { position: relative; padding-left: var(--kolumna); }
-  h3 { margin-left: var(--kolumna); }
-  li { margin-bottom: .4rem; }
-  .nr { position: absolute; left: 0; color: var(--akcent); white-space: pre; }
+        /* Listy z wymaganiami. */
+        ol {
+            margin: 0; /* bez odstępów, bo mają je same punkty */
+            padding: 0; /* bez wcięcia, bo miejsce na numer robimy sami */
+            list-style: none; /* bez numerów z przeglądarki, bo prawdziwe są zapisane w tekście */
+        }
 
-  /* Podpunkty a) b) są wcięte trochę mniej. */
-  .podpunkty { margin-top: .4rem; }
-  .podpunkty li { padding-left: 1.75rem; }
+        /* Nagłówki działów i punkty. */
+        h2, li {
+            position: relative; /* od ich lewego brzegu liczy się miejsce numeru */
+            padding-left: var(--kolumna); /* miejsce na kolumnę z numerami */
+        }
 
-  /* Odnośniki wewnątrz strony mają zatrzymać punkt pod paskiem, nie pod nim. */
-  h2, h3, li { scroll-margin-top: 4.5rem; }
+        /* Nagłówki mniejszych części. */
+        h3 {
+            margin-left: var(--kolumna); /* zaczynają się tam, gdzie tekst punktów */
+        }
 
-  /* Pierwszy nagłówek nie potrzebuje dużego odstępu u góry. */
-  main > section:first-child h2 { margin-top: 1.4rem; }
+        /* Każdy punkt. */
+        li {
+            margin-bottom: .4rem; /* odstęp od następnego */
+        }
 
-  /* Punkt, do którego prowadzi kliknięty odsyłacz, podświetla się na żółto. */
-  li:target { background: #fff4cc; box-shadow: 0 0 0 .35rem #fff4cc; border-radius: 2px; }
+        /* Numer działu albo punktu. To zwykły tekst, więc kopiuje się razem z treścią. */
+        .nr {
+            position: absolute; /* stoi w swojej kolumnie, a nie w środku zdania */
+            left: 0; /* przy lewym brzegu */
+            color: var(--akcent); /* ciemnoniebieski */
+            white-space: pre; /* zostaje w jednym wierszu razem ze spacją na końcu */
+        }
 
-  /* W tabeli statusów druga kolumna (liczba) jest wyśrodkowana. */
-  td + td, th + th { text-align: center; }
-</style>
+        /* Lista podpunktów a) i b). */
+        .podpunkty {
+            margin-top: .4rem; /* odstęp od zdania nad nią */
+        }
+
+        /* Jeden podpunkt. */
+        .podpunkty li {
+            padding-left: 1.75rem; /* węższa kolumna, bo litera jest krótsza niż numer */
+        }
+
+        /* Miejsca, do których mogą prowadzić odnośniki. */
+        h2, h3, li {
+            scroll-margin-top: 4.5rem; /* po kliknięciu zatrzymują się niżej, żeby nie zasłonił ich pasek */
+        }
+
+        /* Nagłówek pierwszego działu. */
+        main > section:first-child h2 {
+            margin-top: 1.4rem; /* mniejszy odstęp, bo nad nim nie ma innego działu */
+        }
+
+        /* Punkt, do którego prowadzi kliknięty odnośnik. */
+        li:target {
+            background: #fff4cc; /* żółte tło */
+            box-shadow: 0 0 0 .35rem #fff4cc; /* żółty jest też pasek dookoła */
+            border-radius: 2px; /* prawie proste rogi */
+        }
+
+        /* Druga kolumna tabeli. Są w niej liczby. */
+        td + td, th + th {
+            text-align: center; /* na środku */
+        }
+    </style>
 </head>
+
+<!-- Widoczna część strony. -->
 <body>
 
-<!-- Pasek z powrotem do strony głównej dokumentacji. -->
-<nav class="pasek">
-  <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
-  <span class="marka">Biblioteka – demo JWT</span>
-</nav>
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
 
-<main class="tresc">
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
 
-<header>
-  <h1>Wymagania projektu</h1>
-  <p class="podtytul">Specyfikacja projektu</p>
-</header>
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Wymagania projektu</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Specyfikacja projektu</p>
+        </header>
 
-<section id="dzial-1">
-  <h2><span class="nr">1. </span>Cel projektu</h2>
-  <ol>
-    <li id="p1-1"><span class="nr">1.1 </span>Chcę stworzyć przykładowy web service w C#, który pokazuje uwierzytelnianie i autoryzację przy użyciu JWT.</li>
-    <li id="p1-2"><span class="nr">1.2 </span>To ma być demo JWT i refresh tokenów: jak działa uwierzytelnianie i autoryzacja oraz jak odświeża się JWT za pomocą refresh tokenów.</li>
-    <li id="p1-3"><span class="nr">1.3 </span>Przykładem jest bardzo prosta biblioteka, w której zwykli użytkownicy (klienci) mogą wypożyczać książki i je oddawać.</li>
-    <li id="p1-4"><span class="nr">1.4 </span>To projekt dydaktyczny, nie komercyjny, i ma być minimalistyczny.</li>
-  </ol>
-</section>
+        <!-- Wymagania. Każdy punkt ma własny adres, na przykład #p5-3, żeby mógł do niego prowadzić odnośnik. -->
+        <section id="dzial-1">
+            <h2><span class="nr">1. </span>Cel projektu</h2>
+            <ol>
+                <li id="p1-1"><span class="nr">1.1 </span>Chcę stworzyć przykładowy web service w C#, który pokazuje uwierzytelnianie i autoryzację przy użyciu JWT.</li>
+                <li id="p1-2"><span class="nr">1.2 </span>To ma być demo JWT i refresh tokenów: jak działa uwierzytelnianie i autoryzacja oraz jak odświeża się JWT za pomocą refresh tokenów.</li>
+                <li id="p1-3"><span class="nr">1.3 </span>Przykładem jest bardzo prosta biblioteka, w której zwykli użytkownicy (klienci) mogą wypożyczać książki i je oddawać.</li>
+                <li id="p1-4"><span class="nr">1.4 </span>To projekt dydaktyczny, nie komercyjny, i ma być minimalistyczny.</li>
+            </ol>
+        </section>
 
-<section id="dzial-2">
-  <h2><span class="nr">2. </span>Technologia</h2>
-  <ol>
-    <li id="p2-1"><span class="nr">2.1 </span>Web service: C#, Visual Studio Community.</li>
-    <li id="p2-2"><span class="nr">2.2 </span>Baza danych: prosta baza SQL typu in-memory, coś w rodzaju H2 w Spring Boot.</li>
-    <li id="p2-3"><span class="nr">2.3 </span>Front end: framework najprostszy do implementacji. Może to być Node.js albo coś lepszego i prostszego.</li>
-  </ol>
-</section>
+        <section id="dzial-2">
+            <h2><span class="nr">2. </span>Technologia</h2>
+            <ol>
+                <li id="p2-1"><span class="nr">2.1 </span>Web service: C#, Visual Studio Community.</li>
+                <li id="p2-2"><span class="nr">2.2 </span>Baza danych: prosta baza SQL typu in-memory, coś w rodzaju H2 w Spring Boot.</li>
+                <li id="p2-3"><span class="nr">2.3 </span>Front end: framework najprostszy do implementacji. Może to być Node.js albo coś lepszego i prostszego.</li>
+            </ol>
+        </section>
 
-<section id="dzial-3">
-  <h2><span class="nr">3. </span>Konta i uprawnienia</h2>
-  <ol>
-    <li id="p3-1"><span class="nr">3.1 </span>Są trzy podstawowe typy kont: admin, bibliotekarz i klient.</li>
-    <li id="p3-2"><span class="nr">3.2 </span>Dla uproszczenia nigdzie nie ma weryfikacji e-mail.</li>
-  </ol>
+        <section id="dzial-3">
+            <h2><span class="nr">3. </span>Konta i uprawnienia</h2>
+            <ol>
+                <li id="p3-1"><span class="nr">3.1 </span>Są trzy podstawowe typy kont: admin, bibliotekarz i klient.</li>
+                <li id="p3-2"><span class="nr">3.2 </span>Dla uproszczenia nigdzie nie ma weryfikacji e-mail.</li>
+            </ol>
 
-  <h3>Admin</h3>
-  <ol>
-    <li id="p3-3"><span class="nr">3.3 </span>Admin nie może sam założyć sobie konta. Dlatego w konfiguracji projektu i w bazie musi już być przykładowy pierwszy admin (np. user: admin, password: admin).</li>
-    <li id="p3-4"><span class="nr">3.4 </span>Admin może dodawać i kasować adminów oraz zmieniać im hasła.</li>
-    <li id="p3-5"><span class="nr">3.5 </span>Admin może dodawać i kasować bibliotekarzy.</li>
-    <li id="p3-6"><span class="nr">3.6 </span>Admin może zmieniać hasło dowolnemu klientowi i bibliotekarzowi.</li>
-    <li id="p3-7"><span class="nr">3.7 </span>Admin może zmieniać status klientom (<a href="#p5-3">pkt&nbsp;5.3</a>).</li>
-  </ol>
+            <h3>Admin</h3>
+            <ol>
+                <li id="p3-3"><span class="nr">3.3 </span>Admin nie może sam założyć sobie konta. Dlatego w konfiguracji projektu i w bazie musi już być przykładowy pierwszy admin (np. user: admin, password: admin).</li>
+                <li id="p3-4"><span class="nr">3.4 </span>Admin może dodawać i kasować adminów oraz zmieniać im hasła.</li>
+                <li id="p3-5"><span class="nr">3.5 </span>Admin może dodawać i kasować bibliotekarzy.</li>
+                <li id="p3-6"><span class="nr">3.6 </span>Admin może zmieniać hasło dowolnemu klientowi i bibliotekarzowi.</li>
+                <li id="p3-7"><span class="nr">3.7 </span>Admin może zmieniać status klientom (<a href="#p5-3">pkt&nbsp;5.3</a>).</li>
+            </ol>
 
-  <h3>Bibliotekarz</h3>
-  <ol>
-    <li id="p3-8"><span class="nr">3.8 </span>Bibliotekarz nie może sam siebie dodać. Robi to admin (<a href="#p3-5">pkt&nbsp;3.5</a>).</li>
-    <li id="p3-9"><span class="nr">3.9 </span>Bibliotekarz może też sam zmienić sobie hasło.</li>
-    <li id="p3-10"><span class="nr">3.10 </span>Bibliotekarz widzi listę klientów i to, jakie książki każdy z nich ma wypożyczone.</li>
-    <li id="p3-11"><span class="nr">3.11 </span>Bibliotekarz też może zmieniać status klientom (<a href="#p5-3">pkt&nbsp;5.3</a>).</li>
-    <li id="p3-12"><span class="nr">3.12 </span>Bibliotekarz może dodawać książki do kolekcji (<a href="#p5-2">pkt&nbsp;5.2</a>).</li>
-  </ol>
+            <h3>Bibliotekarz</h3>
+            <ol>
+                <li id="p3-8"><span class="nr">3.8 </span>Bibliotekarz nie może sam siebie dodać. Robi to admin (<a href="#p3-5">pkt&nbsp;3.5</a>).</li>
+                <li id="p3-9"><span class="nr">3.9 </span>Bibliotekarz może też sam zmienić sobie hasło.</li>
+                <li id="p3-10"><span class="nr">3.10 </span>Bibliotekarz widzi listę klientów i to, jakie książki każdy z nich ma wypożyczone.</li>
+                <li id="p3-11"><span class="nr">3.11 </span>Bibliotekarz też może zmieniać status klientom (<a href="#p5-3">pkt&nbsp;5.3</a>).</li>
+                <li id="p3-12"><span class="nr">3.12 </span>Bibliotekarz może dodawać książki do kolekcji (<a href="#p5-2">pkt&nbsp;5.2</a>).</li>
+            </ol>
 
-  <h3>Klient</h3>
-  <ol>
-    <li id="p3-13"><span class="nr">3.13 </span>Klient może sam założyć sobie konto: zwykłe „załóż konto” z hasłem (<a href="#p4-2">pkt&nbsp;4.2</a>).</li>
-    <li id="p3-14"><span class="nr">3.14 </span>Klient widzi listę książek do wypożyczenia i listę książek, które ma wypożyczone.</li>
-    <li id="p3-15"><span class="nr">3.15 </span>Klient sam wypożycza książki z listy i je oddaje, bez udziału bibliotekarza.</li>
-    <li id="p3-16"><span class="nr">3.16 </span>Klient ma status, od którego zależy, ile książek może mieć wypożyczonych (<a href="#p5-3">pkt&nbsp;5.3</a>).</li>
-  </ol>
-</section>
+            <h3>Klient</h3>
+            <ol>
+                <li id="p3-13"><span class="nr">3.13 </span>Klient może sam założyć sobie konto: zwykłe „załóż konto” z hasłem (<a href="#p4-2">pkt&nbsp;4.2</a>).</li>
+                <li id="p3-14"><span class="nr">3.14 </span>Klient widzi listę książek do wypożyczenia i listę książek, które ma wypożyczone.</li>
+                <li id="p3-15"><span class="nr">3.15 </span>Klient sam wypożycza książki z listy i je oddaje, bez udziału bibliotekarza.</li>
+                <li id="p3-16"><span class="nr">3.16 </span>Klient ma status, od którego zależy, ile książek może mieć wypożyczonych (<a href="#p5-3">pkt&nbsp;5.3</a>).</li>
+            </ol>
+        </section>
 
-<section id="dzial-4">
-  <h2><span class="nr">4. </span>Logowanie i tokeny</h2>
-  <ol>
-    <li id="p4-1"><span class="nr">4.1 </span>Są trzy oddzielne endpointy logowania: dla klienta, dla admina i dla bibliotekarza.</li>
-    <li id="p4-2"><span class="nr">4.2 </span>Endpoint logowania klientów daje też możliwość założenia sobie konta.</li>
-    <li id="p4-3"><span class="nr">4.3 </span>Tokeny JWT mają być ważne 15&nbsp;sekund. Jeśli ważność nie może być krótsza niż minuta, niech wynosi minutę.</li>
-    <li id="p4-4"><span class="nr">4.4 </span>Po upływie ważności tokeny mają się odświeżać za pomocą refresh tokenów, jeśli mogą.</li>
-    <li id="p4-5"><span class="nr">4.5 </span>Chodzi o to, by można było się tym bawić: jako admin zmieniać uprawnienia zwykłych użytkowników, a jako zwykły użytkownik widzieć efekty.</li>
-  </ol>
-</section>
+        <section id="dzial-4">
+            <h2><span class="nr">4. </span>Logowanie i tokeny</h2>
+            <ol>
+                <li id="p4-1"><span class="nr">4.1 </span>Są trzy oddzielne endpointy logowania: dla klienta, dla admina i dla bibliotekarza.</li>
+                <li id="p4-2"><span class="nr">4.2 </span>Endpoint logowania klientów daje też możliwość założenia sobie konta.</li>
+                <li id="p4-3"><span class="nr">4.3 </span>Tokeny JWT mają być ważne 15&nbsp;sekund. Jeśli ważność nie może być krótsza niż minuta, niech wynosi minutę.</li>
+                <li id="p4-4"><span class="nr">4.4 </span>Po upływie ważności tokeny mają się odświeżać za pomocą refresh tokenów, jeśli mogą.</li>
+                <li id="p4-5"><span class="nr">4.5 </span>Chodzi o to, by można było się tym bawić: jako admin zmieniać uprawnienia zwykłych użytkowników, a jako zwykły użytkownik widzieć efekty.</li>
+            </ol>
+        </section>
 
-<section id="dzial-5">
-  <h2><span class="nr">5. </span>Książki i wypożyczenia</h2>
-  <ol>
-    <li id="p5-1"><span class="nr">5.1 </span>Baza ma domyślnie zawierać na start około 20&nbsp;książek.</li>
-    <li id="p5-2"><span class="nr">5.2 </span>Dla uproszczenia bibliotekarz, dodając książkę, nie musi podawać liczby egzemplarzy, a system nie musi sprawdzać, czy pula danej książki się wyczerpała.</li>
-    <li id="p5-3"><span class="nr">5.3 </span>Status klienta określa, ile książek może on mieć wypożyczonych:
-      <table>
-        <thead>
-          <tr><th scope="col">Status klienta</th><th scope="col">Maks. liczba wypożyczonych książek</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>bronze</td><td>3</td></tr>
-          <tr><td>silver</td><td>5</td></tr>
-          <tr><td>gold</td><td>10</td></tr>
-          <tr><td>platinum</td><td>15</td></tr>
-        </tbody>
-      </table>
-    </li>
-  </ol>
-</section>
+        <section id="dzial-5">
+            <h2><span class="nr">5. </span>Książki i wypożyczenia</h2>
+            <ol>
+                <li id="p5-1"><span class="nr">5.1 </span>Baza ma domyślnie zawierać na start około 20&nbsp;książek.</li>
+                <li id="p5-2"><span class="nr">5.2 </span>Dla uproszczenia bibliotekarz, dodając książkę, nie musi podawać liczby egzemplarzy, a system nie musi sprawdzać, czy pula danej książki się wyczerpała.</li>
+                <li id="p5-3"><span class="nr">5.3 </span>Status klienta określa, ile książek może on mieć wypożyczonych:
+                    <table aria-label="Książki i wypożyczenia">
+                        <thead>
+                            <tr><th scope="col">Status klienta</th><th scope="col">Maks. liczba wypożyczonych książek</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>bronze</td><td>3</td></tr>
+                            <tr><td>silver</td><td>5</td></tr>
+                            <tr><td>gold</td><td>10</td></tr>
+                            <tr><td>platinum</td><td>15</td></tr>
+                        </tbody>
+                    </table>
+                </li>
+            </ol>
+        </section>
 
-<section id="dzial-6">
-  <h2><span class="nr">6. </span>Interfejs użytkownika i API</h2>
-  <ol>
-    <li id="p6-1"><span class="nr">6.1 </span>Całe UI ma być dostępne w przeglądarce, pod adresem URL.</li>
-    <li id="p6-2"><span class="nr">6.2 </span>Status użytkownika (<a href="#p5-3">pkt&nbsp;5.3</a>) ma być wyświetlany w lewym górnym rogu.</li>
-    <li id="p6-3"><span class="nr">6.3 </span>Endpointy mają być zrobione tak, by można było je wywoływać z Postmana.</li>
-    <li id="p6-4"><span class="nr">6.4 </span>Stwórz do projektu w pełni funkcjonalne kolekcje Postmana, tak by można było się logować na dowolnym endpoincie logowania (<a href="#p4-1">pkt&nbsp;4.1</a>).</li>
-  </ol>
-</section>
+        <section id="dzial-6">
+            <h2><span class="nr">6. </span>Interfejs użytkownika i API</h2>
+            <ol>
+                <li id="p6-1"><span class="nr">6.1 </span>Całe UI ma być dostępne w przeglądarce, pod adresem URL.</li>
+                <li id="p6-2"><span class="nr">6.2 </span>Status użytkownika (<a href="#p5-3">pkt&nbsp;5.3</a>) ma być wyświetlany w lewym górnym rogu.</li>
+                <li id="p6-3"><span class="nr">6.3 </span>Endpointy mają być zrobione tak, by można było je wywoływać z Postmana.</li>
+                <li id="p6-4"><span class="nr">6.4 </span>Stwórz do projektu w pełni funkcjonalne kolekcje Postmana, tak by można było się logować na dowolnym endpoincie logowania (<a href="#p4-1">pkt&nbsp;4.1</a>).</li>
+            </ol>
+        </section>
 
-<section id="dzial-7">
-  <h2><span class="nr">7. </span>Kod i testy</h2>
-  <ol>
-    <li id="p7-1"><span class="nr">7.1 </span>Kod ma być prosty, elegancki i zgodny z najnowszymi standardami OWASP.</li>
-    <li id="p7-2"><span class="nr">7.2 </span>Kod ma być zgodny z SonarQube i napisany tak, żeby SonarQube nie zgłaszał zastrzeżeń.</li>
-    <li id="p7-3"><span class="nr">7.3 </span>Cały kod ma być dokładnie opisany i obkomentowany, bo ma cele edukacyjne. Komentarze mają wyjaśniać:
-      <ol class="podpunkty">
-        <li id="p7-3a"><span class="nr">a) </span>przy każdej klasie, metodzie i funkcji: po co jest oraz gdzie i w jakim celu jest używana;</li>
-        <li id="p7-3b"><span class="nr">b) </span>przy każdej sekcji i linijce kodu, także wewnątrz metod i funkcji: po co jest, co robi i w jakim celu.</li>
-      </ol>
-    </li>
-    <li id="p7-4"><span class="nr">7.4 </span>Wszystko ma być wyjaśnione tak, by bez trudności zrozumiał to zdolny uczeń szkoły podstawowej.</li>
-    <li id="p7-5"><span class="nr">7.5 </span>Napisz testy do wszystkiego, co powinno podlegać testowaniu w profesjonalnym projekcie.</li>
-  </ol>
-</section>
+        <section id="dzial-7">
+            <h2><span class="nr">7. </span>Kod i testy</h2>
+            <ol>
+                <li id="p7-1"><span class="nr">7.1 </span>Kod ma być prosty, elegancki i zgodny z najnowszymi standardami OWASP.</li>
+                <li id="p7-2"><span class="nr">7.2 </span>Kod ma być zgodny z SonarQube i napisany tak, żeby SonarQube nie zgłaszał zastrzeżeń.</li>
+                <li id="p7-3"><span class="nr">7.3 </span>Cały kod ma być dokładnie opisany i obkomentowany, bo ma cele edukacyjne. Komentarze mają wyjaśniać:
+                    <ol class="podpunkty">
+                        <li id="p7-3a"><span class="nr">a) </span>przy każdej klasie, metodzie i funkcji: po co jest oraz gdzie i w jakim celu jest używana;</li>
+                        <li id="p7-3b"><span class="nr">b) </span>przy każdej sekcji i linijce kodu, także wewnątrz metod i funkcji: po co jest, co robi i w jakim celu.</li>
+                    </ol>
+                </li>
+                <li id="p7-4"><span class="nr">7.4 </span>Wszystko ma być wyjaśnione tak, by bez trudności zrozumiał to zdolny uczeń szkoły podstawowej.</li>
+                <li id="p7-5"><span class="nr">7.5 </span>Napisz testy do wszystkiego, co powinno podlegać testowaniu w profesjonalnym projekcie.</li>
+            </ol>
+        </section>
 
-<section id="dzial-8">
-  <h2><span class="nr">8. </span>Dokumentacja spec-kit</h2>
-  <ol>
-    <li id="p8-1"><span class="nr">8.1 </span>Projekt ma być zgodny ze standardem spec-kit. Musi więc mieć konstytucję, specyfikacje, plany, research, data-model, kontrakty, quickstart, tasks itp.</li>
-    <li id="p8-2"><span class="nr">8.2 </span>Pliki spec-kit mają być ułożone hierarchicznie: nadrzędne bardziej ogólne, a w każdym podfolderze czy module projektu bardziej szczegółowe. Dzięki temu nie urosną zbyt wielkie i zmieszczą się w kontekście nawet skromnego AI.</li>
-    <li id="p8-3"><span class="nr">8.3 </span>Jako całość pliki spec-kit mają zawierać absolutnie wszystko, co ma zawierać ta aplikacja&nbsp;/ usługa. Opis ma być tak dokładny, by z samych tych plików dało się dokładnie odtworzyć projekt od zera, z zachowaniem wszystkich jego wymagań.</li>
-    <li id="p8-4"><span class="nr">8.4 </span>Gdy dochodzą nowe wymagania, uzupełniaj pliki spec-kit. Dopasowuj pliki spec-kit do projektu, a projekt do plików spec-kit. Pamiętaj, że spec-kit to świętość: to z niego ma się dać odtworzyć cały projekt (<a href="#p8-3">pkt&nbsp;8.3</a>).</li>
-    <li id="p8-5"><span class="nr">8.5 </span>Pliki spec-kit mogą być plikami *.html, nie muszą być plikami *.md. Może nawet lepiej, jeśli będą plikami *.html, chyba że pliki *.html coś popsują.</li>
-    <li id="p8-6"><span class="nr">8.6 </span>Twórz pliki spec-kit dla wszystkiego, dla czego się da, także dla skilli (<a href="#p9-2">pkt&nbsp;9.2</a>).</li>
-  </ol>
-</section>
+        <section id="dzial-8">
+            <h2><span class="nr">8. </span>Dokumentacja spec-kit</h2>
+            <ol>
+                <li id="p8-1"><span class="nr">8.1 </span>Projekt ma być zgodny ze standardem spec-kit. Musi więc mieć konstytucję, specyfikacje, plany, research, data-model, kontrakty, quickstart, tasks itp.</li>
+                <li id="p8-2"><span class="nr">8.2 </span>Pliki spec-kit mają być ułożone hierarchicznie: nadrzędne bardziej ogólne, a w każdym podfolderze czy module projektu bardziej szczegółowe. Dzięki temu nie urosną zbyt wielkie i zmieszczą się w kontekście nawet skromnego AI.</li>
+                <li id="p8-3"><span class="nr">8.3 </span>Jako całość pliki spec-kit mają zawierać absolutnie wszystko, co ma zawierać ta aplikacja&nbsp;/ usługa. Opis ma być tak dokładny, by z samych tych plików dało się dokładnie odtworzyć projekt od zera, z zachowaniem wszystkich jego wymagań.</li>
+                <li id="p8-4"><span class="nr">8.4 </span>Gdy dochodzą nowe wymagania, uzupełniaj pliki spec-kit. Dopasowuj pliki spec-kit do projektu, a projekt do plików spec-kit. Pamiętaj, że spec-kit to świętość: to z niego ma się dać odtworzyć cały projekt (<a href="#p8-3">pkt&nbsp;8.3</a>).</li>
+                <li id="p8-5"><span class="nr">8.5 </span>Pliki spec-kit mogą być plikami *.html, nie muszą być plikami *.md. Może nawet lepiej, jeśli będą plikami *.html, chyba że pliki *.html coś popsują.</li>
+                <li id="p8-6"><span class="nr">8.6 </span>Twórz pliki spec-kit dla wszystkiego, dla czego się da, także dla skilli (<a href="#p9-2">pkt&nbsp;9.2</a>).</li>
+            </ol>
+        </section>
 
-<section id="dzial-9">
-  <h2><span class="nr">9. </span>Sposób pracy</h2>
-  <ol>
-    <li id="p9-1"><span class="nr">9.1 </span>Projekt możesz robić etapami&nbsp;/ fazami.</li>
-    <li id="p9-2"><span class="nr">9.2 </span>Jeśli trzeba, stwórz w tym projekcie skille, które będą dla ciebie przydatne.</li>
-  </ol>
-</section>
+        <section id="dzial-9">
+            <h2><span class="nr">9. </span>Sposób pracy</h2>
+            <ol>
+                <li id="p9-1"><span class="nr">9.1 </span>Projekt możesz robić etapami&nbsp;/ fazami.</li>
+                <li id="p9-2"><span class="nr">9.2 </span>Jeśli trzeba, stwórz w tym projekcie skille, które będą dla ciebie przydatne.</li>
+            </ol>
+        </section>
 
-</main>
+        <section id="dzial-10">
+            <h2><span class="nr">10. </span>Dokumentacja HTML</h2>
+            <ol>
+                <li id="p10-1"><span class="nr">10.1 </span>W folderze docs ma powstać dokumentacja HTML: ładna stronka do przeglądania dokumentacji projektu, odpalana plikiem index.html.</li>
+                <li id="p10-2"><span class="nr">10.2 </span>W index.html mają być odnośniki do trzech stron: wymagań projektu, opisu plików i kolekcji Postmana. Na każdej z nich ma być strzałeczka powrotu do index.html.</li>
+                <li id="p10-3"><span class="nr">10.3 </span>Wymagania projektu to oryginalny dokument, na podstawie którego powstało dosłownie wszystko, nawet specyfikacja spec-kit. Nowe wymagania trzeba więc dopisywać i do niego, i do plików spec-kit (<a href="#p8-4">pkt&nbsp;8.4</a>).</li>
+                <li id="p10-4"><span class="nr">10.4 </span>Opis plików ma mówić, który plik za co odpowiada, i ma być zgodny z faktami.</li>
+                <li id="p10-5"><span class="nr">10.5 </span>Strona o kolekcjach Postmana ma być instrukcją obsługi: gdzie leżą kolekcje i jak działają.</li>
+                <li id="p10-6"><span class="nr">10.6 </span>Dokumentacja HTML ma być właśnie taka, jaką już zrobiliśmy. Na podstawie plików spec-kit ma się dać ją odtworzyć tak samo jak cały projekt (<a href="#p8-3">pkt&nbsp;8.3</a>).</li>
+                <li id="p10-7"><span class="nr">10.7 </span>W pliku readme.md ma być informacja, że w folderze docs jest index.html z wyjaśnieniami.</li>
+                <li id="p10-8"><span class="nr">10.8 </span>Każde dodane wymaganie musi trafić do odpowiedniego pliku HTML i do odpowiednich plików spec-kit. To wymaganie też ma być opisane i w HTML, i w spec-kit (<a href="#p10-3">pkt&nbsp;10.3</a>).</li>
+                <li id="p10-9"><span class="nr">10.9 </span>Nazwa pliku readme.md ma być zapisana małymi literami, chyba że to zaprzecza jakiejś rygorystycznej konwencji.</li>
+                <li id="p10-10"><span class="nr">10.10 </span>Tylko w instrukcji kolekcji Postmana (<a href="#p10-5">pkt&nbsp;10.5</a>) ma być opisane, jak uruchomić serwer z palca z CMD i jak go wyłączyć. Ma tam też być informacja, pod jakim adresem i na jakim porcie usługa jest w przeglądarce.</li>
+                <li id="p10-11"><span class="nr">10.11 </span>Ma być też oddzielny plik HTML zatytułowany „Uruchamianie i wyłączanie”, dostępny z index.html. Ma w nim być napisane, jak uruchomić i wyłączyć serwer oraz pod jakim adresem i na jakim porcie jest strona. Ten punkt zastępuje <a href="#p10-10">pkt&nbsp;10.10</a>.</li>
+            </ol>
+        </section>
+    </main>
 
-<footer class="stopka">
-  <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
-</footer>
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
 
 </body>
 </html>

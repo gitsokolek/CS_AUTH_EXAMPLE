@@ -59,11 +59,12 @@ Tu są decyzje dotyczące całości. Decyzje o szczegółach są w plikach `rese
   2. GitHub pokazuje Markdown jako gotową stronę, a z HTML-a pokazałby sam kod.
   3. SonarQube sprawdzałby dokumenty HTML tak jak kod strony.
   4. Znaczniki HTML zajmują więcej miejsca, więc skromne AI zmieściłoby mniej treści (wymaganie 8.2).
+- **Czego to nie dotyczy**: stron z folderu `docs`. Nie są częścią spec-kit, tylko powstają z niego ([decyzja R-1001](10-docs/research.md)).
 
 <a id="r-9"></a>
 ## R-9 Spec-kit w podfolderach
 
-- **Decyzja**: główna specyfikacja `001-biblioteka` ma dziewięć podfolderów z modułami, a w każdym jest komplet dokumentów.
+- **Decyzja**: główna specyfikacja `001-biblioteka` ma dziesięć podfolderów z modułami, a w każdym jest komplet dokumentów.
 - **Dlaczego**: wymaganie 8.2 chce hierarchii i małych plików. Oficjalne skrypty przyjmują dowolny folder podany w zmiennej `SPECIFY_FEATURE_DIRECTORY` albo w pliku `.specify/feature.json`, więc działają i dla całości, i dla każdego modułu.
 - **Odrzucone**: osobny folder `002-…`, `003-…` dla każdego modułu (płaska lista, w której nie widać, co jest ogólne, a co szczegółowe).
 

@@ -36,7 +36,7 @@ Testy zgodności rozpoznają dane w dokumentach po zapisie. Kto zmienia dokument
 | Co | Gdzie | Zapis |
 |---|---|---|
 | wymaganie użytkownika | [requirements.md](../../requirements.md) | kotwica `<a id="p4-3"></a>` przed punktem 4.3 |
-| jego wiersz | [traceability.md](../../traceability.md) | pierwsza kolumna to odnośnik do tej kotwicy, a wiersze są w kolejności wymagań |
+| jego wiersz | [traceability.md](../../traceability.md) | pierwsza kolumna to odnośnik do tej kotwicy, w drugiej jest odnośnik do opisu, trzecia mówi, jak sprawdzić, a wiersze są w kolejności wymagań |
 | wymaganie szczegółowe | `spec.md` modułu | lista z pogrubionym numerem: `- **FR-203**: treść` |
 | jego wiersz | [traceability.md](../traceability.md) całej aplikacji | pierwsza kolumna to ten numer |
 | plik projektu | `plan.md` modułu | nazwa w odwróconych apostrofach |
@@ -50,3 +50,7 @@ Testy zgodności rozpoznają dane w dokumentach po zapisie. Kto zmienia dokument
 | wiadomość dla użytkownika | dowolny dokument | dokładnie ten sam tekst |
 | żądanie Postmana | [07-postman](../07-postman/spec.md), folder `contracts` | nazwa jako nagłówek, a pod nim opis, adres i testy |
 | skill | [contracts/skills.md](../09-skills/contracts/skills.md) | nagłówek pliku skilla przepisany słowo w słowo |
+| strona z folderu `docs` | [contracts/pages.md](../10-docs/contracts/pages.md) | wiersz z plikiem, tytułem, podtytułem i dokumentem, a pod nagłówkami szkielet i strona główna w blokach `html` |
+| treść takiej strony | [requirements.md](../../requirements.md) i pliki z [tabeli stron](../10-docs/contracts/pages.md#strony) | wszystko pod poziomą kreską, każdy akapit w jednej linijce |
+| jej wygląd | [contracts/styles.md](../10-docs/contracts/styles.md) | nagłówek z nazwą pliku, a pod nim blok `css` |
+| numer linii w kodzie | [contracts/opis-plikow.md](../10-docs/contracts/opis-plikow.md#numery-linii) | plik, numer i początek linii |

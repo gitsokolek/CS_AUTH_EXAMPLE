@@ -2,7 +2,9 @@
 
 ↑ [Mapa dokumentów](README.md) · Gdzie co zrobiono: [śledzenie wymagań](traceability.md)
 
-To oryginalna specyfikacja „Biblioteka – demo JWT i refresh tokenów”, przepisana bez żadnych zmian. Wszystkie inne dokumenty tylko ją uszczegóławiają. Gdy dochodzi nowe wymaganie, dopisz je tutaj z kolejnym numerem, a istniejących numerów nie zmieniaj.
+To oryginalna specyfikacja „Biblioteka – demo JWT i refresh tokenów”, przepisana bez żadnych zmian ze strony [docs/tokeny_jwt_-wymagania_projektu.html](../docs/tokeny_jwt_-wymagania_projektu.html). Wszystkie inne dokumenty tylko ją uszczegóławiają. Gdy dochodzi nowe wymaganie, dopisz je w obu miejscach z kolejnym numerem, a istniejących numerów nie zmieniaj. Wszystko, co jest pod kreską, musi być takie samo jak na stronie. Pilnuje tego test.
+
+---
 
 ## 1. Cel projektu
 
@@ -133,3 +135,27 @@ To oryginalna specyfikacja „Biblioteka – demo JWT i refresh tokenów”, prz
 <a id="p9-1"></a>**9.1** Projekt możesz robić etapami / fazami.
 
 <a id="p9-2"></a>**9.2** Jeśli trzeba, stwórz w tym projekcie skille, które będą dla ciebie przydatne.
+
+## 10. Dokumentacja HTML
+
+<a id="p10-1"></a>**10.1** W folderze docs ma powstać dokumentacja HTML: ładna stronka do przeglądania dokumentacji projektu, odpalana plikiem index.html.
+
+<a id="p10-2"></a>**10.2** W index.html mają być odnośniki do trzech stron: wymagań projektu, opisu plików i kolekcji Postmana. Na każdej z nich ma być strzałeczka powrotu do index.html.
+
+<a id="p10-3"></a>**10.3** Wymagania projektu to oryginalny dokument, na podstawie którego powstało dosłownie wszystko, nawet specyfikacja spec-kit. Nowe wymagania trzeba więc dopisywać i do niego, i do plików spec-kit ([pkt 8.4](#p8-4)).
+
+<a id="p10-4"></a>**10.4** Opis plików ma mówić, który plik za co odpowiada, i ma być zgodny z faktami.
+
+<a id="p10-5"></a>**10.5** Strona o kolekcjach Postmana ma być instrukcją obsługi: gdzie leżą kolekcje i jak działają.
+
+<a id="p10-6"></a>**10.6** Dokumentacja HTML ma być właśnie taka, jaką już zrobiliśmy. Na podstawie plików spec-kit ma się dać ją odtworzyć tak samo jak cały projekt ([pkt 8.3](#p8-3)).
+
+<a id="p10-7"></a>**10.7** W pliku readme.md ma być informacja, że w folderze docs jest index.html z wyjaśnieniami.
+
+<a id="p10-8"></a>**10.8** Każde dodane wymaganie musi trafić do odpowiedniego pliku HTML i do odpowiednich plików spec-kit. To wymaganie też ma być opisane i w HTML, i w spec-kit ([pkt 10.3](#p10-3)).
+
+<a id="p10-9"></a>**10.9** Nazwa pliku readme.md ma być zapisana małymi literami, chyba że to zaprzecza jakiejś rygorystycznej konwencji.
+
+<a id="p10-10"></a>**10.10** Tylko w instrukcji kolekcji Postmana ([pkt 10.5](#p10-5)) ma być opisane, jak uruchomić serwer z palca z CMD i jak go wyłączyć. Ma tam też być informacja, pod jakim adresem i na jakim porcie usługa jest w przeglądarce.
+
+<a id="p10-11"></a>**10.11** Ma być też oddzielny plik HTML zatytułowany „Uruchamianie i wyłączanie”, dostępny z index.html. Ma w nim być napisane, jak uruchomić i wyłączyć serwer oraz pod jakim adresem i na jakim porcie jest strona. Ten punkt zastępuje [pkt 10.10](#p10-10).

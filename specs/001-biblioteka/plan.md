@@ -19,7 +19,7 @@ Jeden program w C# wydaje i stronę, i API, pod jednym adresem `https://localhos
 - **Rodzaj projektu (Project Type)**: web service razem ze stroną.
 - **Wydajność (Performance Goals)**: wystarczy jeden użytkownik. Najwolniejsza czynność, czyli liczenie skrótu hasła, trwa celowo ułamek sekundy.
 - **Ograniczenia (Constraints)**: żadnych osobnych instalacji, żadnych zewnętrznych adresów w czasie działania, zero ostrzeżeń przy budowaniu.
-- **Wielkość (Scale/Scope)**: 3 role, 23 adresy API, 1 strona, 3 kolekcje Postmana.
+- **Wielkość (Scale/Scope)**: 3 role, 23 adresy API, 1 strona programu, 3 kolekcje Postmana, 5 stron dokumentacji HTML.
 
 ### Pakiety i ich wersje
 
@@ -69,6 +69,7 @@ CS_AUTH_EXAMPLE/
 ├── postman/                  → 07-postman
 ├── tests/                    → 08-tests
 ├── .claude/skills/, CLAUDE.md → 09-skills
+├── docs/                     → 10-docs
 ├── .specify/                 konstytucja i wskazanie głównej specyfikacji
 └── specs/                    ten opis
 ```
@@ -86,7 +87,7 @@ Przestrzenie nazw odpowiadają folderom: `Biblioteka.Api.Data`, `Biblioteka.Api.
 | `.editorconfig` | UTF-8, wcięcia 4 spacje (2 w plikach json, props, csproj, slnx i md), pusta linia na końcu, przestrzeń nazw w jednej linii. |
 | `.gitignore` | Pomija `.vs/`, `*.user`, `bin/`, `obj/`, `TestResults/` i `.claude/settings.local.json`. |
 | `.gitattributes` | Git pilnuje końców linii (`text=auto`), a cudzej biblioteki z `wwwroot/lib` nie zmienia. |
-| `README.md` | Krótko dla człowieka: co to jest, czego potrzeba, jak uruchomić, adresy stron trzech ról, trzy pierwsze zabawy, Postman, testy i odnośniki do dokumentów. |
+| `readme.md` | Krótko dla człowieka: co to jest, czego potrzeba, jak uruchomić, adresy stron trzech ról, trzy pierwsze zabawy, Postman, testy, informacja, że w folderze `docs` jest `index.html` z wyjaśnieniami, i odnośniki do dokumentów. Nazwa małymi literami ([decyzja R-1006](10-docs/research.md)). |
 | `CLAUDE.md` | Krótko dla AI: zasady, polecenia, mapa. Opis w [module 09](09-skills/contracts/skills.md). |
 | `.specify/memory/constitution.md` | Konstytucja. |
 | `.specify/feature.json` | Mówi narzędziom spec-kit, że główna specyfikacja jest w `specs/001-biblioteka`. |
@@ -106,6 +107,7 @@ Moduł korzysta tylko z tych, które stoją przed nim. Wyjątki są dwa: `Data` 
 7. 06-web-page, 07-postman.
 8. 08-tests powstaje razem z każdym modułem.
 9. 09-skills.
+10. 10-docs na końcu, bo opisuje gotowy kod i gotowe kolekcje.
 
 ## Wspólne zasady kodu
 
@@ -118,4 +120,4 @@ Moduł korzysta tylko z tych, które stoją przed nim. Wyjątki są dwa: `Data` 
 
 ## Odstępstwa (Complexity Tracking)
 
-Nie ma odstępstw od konstytucji.
+Jest jedno odstępstwo, od zasady IV: treść stron z folderu `docs` nie ma komentarzy. Wyjaśnia je [plan modułu 10](10-docs/plan.md#odstępstwa-complexity-tracking).

@@ -1,170 +1,189 @@
 <!DOCTYPE html>
+<!--
+    Po co: instrukcja obsługi kolekcji Postmana: gdzie leżą i jak działają (wymaganie 10.5).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej. Te same słowa są w specs/001-biblioteka/10-docs/contracts/kolekcje-postman.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
 <html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kolekcje Postmana – Biblioteka</title>
-<!-- Wspólny wygląd wszystkich stron dokumentacji. -->
-<link rel="stylesheet" href="dokumentacja.css">
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Kolekcje Postmana – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
 </head>
+
+<!-- Widoczna część strony. -->
 <body>
 
-<!-- Pasek z powrotem do strony głównej dokumentacji. -->
-<nav class="pasek">
-  <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
-  <span class="marka">Biblioteka – demo JWT</span>
-</nav>
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
 
-<main class="tresc">
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
 
-<header>
-  <h1>Kolekcje Postmana</h1>
-  <p class="podtytul">Instrukcja obsługi</p>
-</header>
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Kolekcje Postmana</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Instrukcja obsługi</p>
+        </header>
 
-<p>Do projektu dołączone są trzy gotowe kolekcje Postmana — po jednej dla każdej roli. Widać w nich same żądania i odpowiedzi API, bez strony w przeglądarce. Każde żądanie ma opis po polsku i co najmniej jeden test, a całą kolekcję można uruchomić naraz przyciskiem <strong>Run</strong>.</p>
+        <!-- Instrukcja. Nazwy folderów i żądań są takie same jak w kolekcjach. Pilnuje tego test ManualListsEveryRequest. -->
+        <p>Do projektu dołączone są trzy gotowe kolekcje Postmana — po jednej dla każdej roli. Widać w nich same żądania i odpowiedzi API, bez strony w przeglądarce. Każde żądanie ma opis po polsku i co najmniej jeden test, a całą kolekcję można uruchomić naraz przyciskiem <strong>Run</strong>.</p>
 
-<p>Wystarczy darmowy Postman — bez konta i bez osobnego środowiska. Wszystkie zmienne są zapisane w kolekcji.</p>
+        <p>Wystarczy darmowy Postman — bez konta i bez osobnego środowiska. Wszystkie zmienne są zapisane w kolekcji.</p>
 
-<h2>Gdzie leżą pliki</h2>
+        <h2>Gdzie leżą pliki</h2>
 
-<p>Kolekcje są w folderze <code>postman</code> w głównym katalogu projektu:</p>
+        <p>Kolekcje są w folderze <code>postman</code> w głównym katalogu projektu:</p>
 
-<table>
-  <thead>
-    <tr><th scope="col">Plik</th><th scope="col">Rola</th><th scope="col">Żądań</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>postman/Klient.postman_collection.json</code></td><td>Klient</td><td>14</td></tr>
-    <tr><td><code>postman/Bibliotekarz.postman_collection.json</code></td><td>Bibliotekarz</td><td>14</td></tr>
-    <tr><td><code>postman/Admin.postman_collection.json</code></td><td>Admin</td><td>16</td></tr>
-  </tbody>
-</table>
+        <table aria-label="Gdzie leżą pliki">
+            <thead>
+                <tr><th scope="col">Plik</th><th scope="col">Rola</th><th scope="col">Żądań</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>postman/Klient.postman_collection.json</code></td><td>Klient</td><td>14</td></tr>
+                <tr><td><code>postman/Bibliotekarz.postman_collection.json</code></td><td>Bibliotekarz</td><td>14</td></tr>
+                <tr><td><code>postman/Admin.postman_collection.json</code></td><td>Admin</td><td>16</td></tr>
+            </tbody>
+        </table>
 
-<p>Razem kolekcje wywołują każdy adres API. Format to Postman Collection v2.1.0.</p>
+        <p>Razem kolekcje wywołują każdy adres API. Format to Postman Collection v2.1.0.</p>
 
-<h2>Pierwsze uruchomienie</h2>
+        <h2>Pierwsze uruchomienie</h2>
 
-<ol>
-  <li>Uruchom web service: <code>dotnet run --project src/Biblioteka.Api</code>. API jest pod adresem <code>https://localhost:7443</code>.</li>
-  <li>W Postmanie kliknij <strong>Import</strong> i wskaż trzy pliki z folderu <code>postman</code>.</li>
-  <li>Wejdź w ustawienia Postmana (<strong>Settings</strong>) i wyłącz opcję <strong>„SSL certificate verification”</strong>. Bez tego nie zadziała tylko samoczynne odświeżanie JWT. Po zabawie włącz tę opcję z powrotem.</li>
-  <li>Wybierz kolekcję i kliknij <strong>Run</strong>. Wszystkie testy powinny być zielone.</li>
-</ol>
+        <ol>
+            <li>Uruchom serwer. Jak to zrobić, mówi strona <a href="uruchamianie_i_wyłączanie.html">Uruchamianie i wyłączanie</a>.</li>
+            <li>W Postmanie kliknij <strong>Import</strong> i wskaż trzy pliki z folderu <code>postman</code>.</li>
+            <li>Wejdź w ustawienia Postmana (<strong>Settings</strong>) i wyłącz opcję <strong>„SSL certificate verification”</strong>. Bez tego nie zadziała tylko samoczynne odświeżanie JWT. Po zabawie włącz tę opcję z powrotem.</li>
+            <li>Wybierz kolekcję i kliknij <strong>Run</strong>. Wszystkie testy powinny być zielone.</li>
+        </ol>
 
-<div class="notka">
-  <p>Każdą kolekcję można uruchomić na świeżo włączonym programie, a potem jeszcze raz — i znowu wszystko przechodzi. Trzy kolekcje mogą też działać jednocześnie. Jest to możliwe, bo każdy zakładany login kończy się numerem sekundy i losową liczbą, więc nigdy się nie powtarza.</p>
-</div>
+        <div class="notka">
+            <p>Każdą kolekcję można uruchomić na świeżo włączonym programie, a potem jeszcze raz — i znowu wszystko przechodzi. Trzy kolekcje mogą też działać jednocześnie. Jest to możliwe, bo każdy zakładany login kończy się numerem sekundy i losową liczbą, więc praktycznie nigdy się nie powtarza.</p>
+        </div>
 
-<h2>Jak działa JWT w kolekcjach</h2>
+        <h2>Jak działa JWT w kolekcjach</h2>
 
-<p>JWT jest ważny tylko <strong>15 sekund</strong>, ale nie trzeba pilnować zegarka:</p>
+        <p>JWT jest ważny tylko <strong>15 sekund</strong>, ale nie trzeba pilnować zegarka:</p>
 
-<ul>
-  <li><strong>JWT dołącza się sam.</strong> Cała kolekcja ma ustawione uwierzytelnianie typu <em>bearer</em> z tokenem <code>{{accessToken}}</code>. Skrypty wpisują tam JWT po zalogowaniu i po każdym odświeżeniu.</li>
-  <li><strong>Wygasły JWT odświeża się przed następnym żądaniem.</strong> Każda kolekcja ma ten sam skrypt <code>prerequest</code>: sprawdza napis <code>exp</code> w bilecie i gdy zostało mniej niż sekunda, po cichu wymienia refresh token na nowy JWT. Dlatego między żądaniami można robić dowolne przerwy.</li>
-  <li><strong>Odświeżanie można wyłączyć</strong> zmienną <code>autoRefresh</code> = <code>nie</code>, żeby na własne oczy zobaczyć kod 401 po 15 sekundach.</li>
-  <li><strong>Ślad w konsoli.</strong> Gdy skrypt odświeży JWT, pisze o tym w konsoli Postmana (menu <strong>View → Show Postman Console</strong>).</li>
-</ul>
+        <ul>
+            <li><strong>JWT dołącza się sam.</strong> Cała kolekcja ma ustawione uwierzytelnianie typu <em>bearer</em> z tokenem <code>{{accessToken}}</code>. Skrypty wpisują tam JWT po zalogowaniu i po każdym odświeżeniu.</li>
+            <li><strong>Wygasły JWT odświeża się przed następnym żądaniem.</strong> Każda kolekcja ma ten sam skrypt <code>prerequest</code>: sprawdza napis <code>exp</code> w bilecie i gdy zostało mniej niż sekunda, po cichu wymienia refresh token na nowy JWT. Dlatego między żądaniami można robić przerwy, aż do końca sesji, czyli do 30 minut od zalogowania.</li>
+            <li><strong>Odświeżanie można wyłączyć</strong> zmienną <code>autoRefresh</code> = <code>nie</code>, żeby na własne oczy zobaczyć kod 401 po 15 sekundach.</li>
+            <li><strong>Ślad w konsoli.</strong> Gdy skrypt odświeży JWT, pisze o tym w konsoli Postmana (menu <strong>View → Show Postman Console</strong>).</li>
+        </ul>
 
-<p>Przy każdym żądaniu widać, jakiego biletu używa:</p>
+        <p>Jakiego biletu używa żądanie, widać w jego zakładce <strong>Authorization</strong>:</p>
 
-<ul>
-  <li><strong>JWT: własny</strong> — zwykłe żądanie z tokenem <code>{{accessToken}}</code> zalogowanej roli.</li>
-  <li><strong>JWT: admina</strong> — żądanie, które w kolekcji klienta lub bibliotekarza wykonuje admin (np. zmiana statusu). Używa osobnego tokena <code>{{adminToken}}</code>, który też się sam odświeża.</li>
-  <li><strong>JWT: bez</strong> — adresy pod <code>/api/auth/</code> (logowanie, odświeżanie, wylogowanie). Wchodzi się na nie bez biletu.</li>
-</ul>
+        <ul>
+            <li><strong>Inherit auth from parent</strong> — zwykłe żądanie. Bierze z ustawień kolekcji token <code>{{accessToken}}</code> zalogowanej roli.</li>
+            <li><strong>Bearer Token</strong> z napisem <code>{{adminToken}}</code> — żądanie, które w kolekcji klienta lub bibliotekarza wykonuje admin (np. zmiana statusu). Ten osobny token też się sam odświeża.</li>
+            <li><strong>No Auth</strong> — adresy pod <code>/api/auth/</code> (zakładanie konta, logowanie, odświeżanie, wylogowanie). Wchodzi się na nie bez biletu.</li>
+        </ul>
 
-<h2>Zabawa z tokenami</h2>
+        <h2>Zabawa z tokenami</h2>
 
-<p>Najlepiej widać to w kolekcji klienta:</p>
+        <p>Najlepiej widać to w kolekcji klienta:</p>
 
-<ol>
-  <li>Wyślij po kolei żądania z folderu <strong>„1. Konto i tokeny”</strong>.</li>
-  <li>W zakładce <strong>Variables</strong> kolekcji ustaw <code>autoRefresh</code> na <code>nie</code>.</li>
-  <li>Poczekaj 15 sekund i wyślij <strong>„Lista książek”</strong>. Dostaniesz <strong>401</strong>: JWT stracił ważność.</li>
-  <li>Wyślij <strong>„Odśwież JWT”</strong>, a potem znowu <strong>„Lista książek”</strong>. Teraz działa — bez podawania hasła.</li>
-  <li>Ustaw <code>autoRefresh</code> z powrotem na <code>tak</code>.</li>
-</ol>
+        <ol>
+            <li>Wyślij po kolei żądania z folderu <strong>„1. Konto i tokeny”</strong>.</li>
+            <li>W zakładce <strong>Variables</strong> kolekcji ustaw <code>autoRefresh</code> na <code>nie</code>.</li>
+            <li>Poczekaj 15 sekund i wyślij <strong>„Lista książek”</strong>. Dostaniesz <strong>401</strong>: JWT stracił ważność.</li>
+            <li>Wyślij <strong>„Odśwież JWT”</strong>, a potem znowu <strong>„Lista książek”</strong>. Teraz działa — bez podawania hasła.</li>
+            <li>Ustaw <code>autoRefresh</code> z powrotem na <code>tak</code>.</li>
+        </ol>
 
-<p>W folderze <strong>„3. Zmiana statusu”</strong> widać też sedno dema: admin daje klientowi status <em>gold</em>, a klient po samym odświeżeniu JWT (bez logowania) widzi nowy limit 10 książek. Nowy status trafia na bilet, bo przy odświeżaniu dane konta czytane są z bazy od nowa.</p>
+        <p>W folderze <strong>„3. Zmiana statusu”</strong> widać też sedno dema: admin daje klientowi status <em>gold</em>, a klient po samym odświeżeniu JWT (bez logowania) widzi nowy limit 10 książek. Nowy status trafia na bilet, bo przy odświeżaniu dane konta czytane są z bazy od nowa.</p>
 
-<h2>Najważniejsze zmienne</h2>
+        <h2>Najważniejsze zmienne</h2>
 
-<p>Każda kolekcja ma własny komplet zmiennych w zakładce <strong>Variables</strong>. Te powtarzają się w każdej:</p>
+        <p>Każda kolekcja ma własny komplet zmiennych w zakładce <strong>Variables</strong>. Najważniejsze to:</p>
 
-<table>
-  <thead>
-    <tr><th scope="col">Zmienna</th><th scope="col">Domyślnie</th><th scope="col">Do czego</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>baseUrl</code></td><td><code>https://localhost:7443</code></td><td>Adres web service.</td></tr>
-    <tr><td><code>autoRefresh</code></td><td><code>tak</code></td><td><code>tak</code>: kolekcja sama odświeża JWT. <code>nie</code>: po 15 sekundach zobaczysz 401.</td></tr>
-    <tr><td><code>login</code>, <code>password</code></td><td>różnie</td><td>Login i hasło roli. Login zakładanych kont wpisują skrypty.</td></tr>
-    <tr><td><code>adminLogin</code>, <code>adminPassword</code></td><td><code>admin</code> / <code>admin</code></td><td>Pierwszy admin. Działa tylko w trybie Development. Kolekcje klienta i bibliotekarza używają go do zmiany statusu lub dodania konta.</td></tr>
-    <tr><td><code>accessToken</code></td><td>pusta</td><td>JWT. Wpisują go tu skrypty po zalogowaniu i po odświeżeniu.</td></tr>
-    <tr><td><code>adminToken</code></td><td>pusta</td><td>JWT admina (w kolekcjach klienta i bibliotekarza).</td></tr>
-  </tbody>
-</table>
+        <table aria-label="Najważniejsze zmienne">
+            <thead>
+                <tr><th scope="col">Zmienna</th><th scope="col">Domyślnie</th><th scope="col">Do czego</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>baseUrl</code></td><td><code>https://localhost:7443</code></td><td>Adres web service.</td></tr>
+                <tr><td><code>autoRefresh</code></td><td><code>tak</code></td><td><code>tak</code>: kolekcja sama odświeża JWT. <code>nie</code>: po 15 sekundach zobaczysz 401.</td></tr>
+                <tr><td><code>login</code>, <code>password</code></td><td>różnie</td><td>Login i hasło roli. Login zakładanych kont wpisują skrypty.</td></tr>
+                <tr><td><code>accessToken</code></td><td>pusta</td><td>JWT. Wpisują go tu skrypty po zalogowaniu i po odświeżeniu.</td></tr>
+                <tr><td><code>adminLogin</code>, <code>adminPassword</code></td><td><code>admin</code> / <code>admin</code></td><td>Pierwszy admin. Działa tylko w trybie Development. Te zmienne mają tylko kolekcje klienta i bibliotekarza, bo w nich admin zmienia status albo dodaje konto.</td></tr>
+                <tr><td><code>adminToken</code></td><td>pusta</td><td>JWT admina. Też tylko w kolekcjach klienta i bibliotekarza.</td></tr>
+            </tbody>
+        </table>
 
-<div class="notka">
-  <p>W pliku kolekcji jest hasło <code>admin</code>, bo to publiczny przykład pierwszego admina z wymagań. Żadnych innych tajemnic w kolekcjach nie ma.</p>
-</div>
+        <div class="notka">
+            <p>W pliku kolekcji jest hasło <code>admin</code>, bo to publiczny przykład pierwszego admina z wymagań. Żadnych innych tajemnic w kolekcjach nie ma.</p>
+        </div>
 
-<h2>Co jest w każdej kolekcji</h2>
+        <h2>Co jest w każdej kolekcji</h2>
 
-<h3>Klient — 14 żądań</h3>
-<p>Żądania klienta biblioteki: zakładanie konta, logowanie, wypożyczanie i oddawanie książek.</p>
-<ul>
-  <li><strong>1. Konto i tokeny</strong> — Załóż konto, Zaloguj się, Odśwież JWT</li>
-  <li><strong>2. Książki</strong> — Lista książek, Wypożycz książkę, Moje książki, Oddaj książkę</li>
-  <li><strong>3. Zmiana statusu</strong> — Admin loguje się, Admin daje klientowi status gold, Klient odświeża JWT i widzi nowy status, Nowy limit książek</li>
-  <li><strong>4. Czego klientowi nie wolno i wylogowanie</strong> — Klient próbuje obejrzeć konta (403), Wyloguj się, Po wylogowaniu (401)</li>
-</ul>
+        <h3>Klient — 14 żądań</h3>
+        <p>Żądania klienta biblioteki: zakładanie konta, logowanie, wypożyczanie i oddawanie książek.</p>
+        <ul>
+            <li><strong>1. Konto i tokeny</strong> — Załóż konto, Zaloguj się, Odśwież JWT</li>
+            <li><strong>2. Książki</strong> — Lista książek, Wypożycz książkę, Moje książki, Oddaj książkę</li>
+            <li><strong>3. Zmiana statusu</strong> — Admin loguje się, Admin daje klientowi status gold, Klient odświeża JWT i widzi nowy status, Nowy limit książek</li>
+            <li><strong>4. Czego klientowi nie wolno i wylogowanie</strong> — Klient próbuje obejrzeć konta (403), Wyloguj się, Po wylogowaniu (401)</li>
+        </ul>
 
-<h3>Bibliotekarz — 14 żądań</h3>
-<p>Żądania bibliotekarza: logowanie, lista klientów, zmiana statusu, dodawanie książek i zmiana własnego hasła.</p>
-<ul>
-  <li><strong>1. Przygotowanie</strong> — Admin loguje się, Admin dodaje bibliotekarza, Klient zakłada konto</li>
-  <li><strong>2. Logowanie i tokeny</strong> — Zaloguj się, Odśwież JWT</li>
-  <li><strong>3. Klienci</strong> — Zmień status klienta, Lista klientów i ich książek</li>
-  <li><strong>4. Książki</strong> — Dodaj książkę, Lista książek</li>
-  <li><strong>5. Hasło i wylogowanie</strong> — Bibliotekarz próbuje obejrzeć konta (403), Zmień swoje hasło, Zaloguj się nowym hasłem, Wyloguj się, Po wylogowaniu (401)</li>
-</ul>
+        <h3>Bibliotekarz — 14 żądań</h3>
+        <p>Żądania bibliotekarza: logowanie, lista klientów, zmiana statusu, dodawanie książek i zmiana własnego hasła.</p>
+        <ul>
+            <li><strong>1. Przygotowanie</strong> — Admin loguje się, Admin dodaje bibliotekarza, Klient zakłada konto</li>
+            <li><strong>2. Logowanie i tokeny</strong> — Zaloguj się, Odśwież JWT</li>
+            <li><strong>3. Klienci</strong> — Zmień status klienta, Lista klientów i ich książek</li>
+            <li><strong>4. Książki</strong> — Dodaj książkę, Lista książek</li>
+            <li><strong>5. Hasło i wylogowanie</strong> — Bibliotekarz próbuje obejrzeć konta (403), Zmień swoje hasło, Zaloguj się nowym hasłem, Wyloguj się, Po wylogowaniu (401)</li>
+        </ul>
 
-<h3>Admin — 16 żądań</h3>
-<p>Żądania admina: logowanie, dodawanie i kasowanie pracowników, hasła i statusy.</p>
-<ul>
-  <li><strong>1. Logowanie i tokeny</strong> — Zaloguj się, Odśwież JWT</li>
-  <li><strong>2. Bibliotekarze</strong> — Dodaj bibliotekarza, Ustaw nowe hasło, Skasuj bibliotekarza</li>
-  <li><strong>3. Admini</strong> — Dodaj admina, Ustaw nowe hasło, Skasuj admina</li>
-  <li><strong>4. Klienci</strong> — Klient zakłada konto, Zmień status, Ustaw nowe hasło, Lista kont, Próba skasowania klienta (409)</li>
-  <li><strong>5. Czego adminowi nie wolno i wylogowanie</strong> — Admin próbuje wypożyczać (403), Wyloguj się, Po wylogowaniu (401)</li>
-</ul>
+        <h3>Admin — 16 żądań</h3>
+        <p>Żądania admina: logowanie, dodawanie i kasowanie pracowników, hasła i statusy.</p>
+        <ul>
+            <li><strong>1. Logowanie i tokeny</strong> — Zaloguj się, Odśwież JWT</li>
+            <li><strong>2. Bibliotekarze</strong> — Dodaj bibliotekarza, Ustaw bibliotekarzowi nowe hasło, Skasuj bibliotekarza</li>
+            <li><strong>3. Admini</strong> — Dodaj admina, Ustaw adminowi nowe hasło, Skasuj admina</li>
+            <li><strong>4. Klienci</strong> — Klient zakłada konto, Zmień status klienta, Ustaw klientowi nowe hasło, Lista kont, Próba skasowania klienta (409)</li>
+            <li><strong>5. Czego adminowi nie wolno i wylogowanie</strong> — Admin próbuje wypożyczać (403), Wyloguj się, Po wylogowaniu (401)</li>
+        </ul>
 
-<h2>Gdy coś nie działa</h2>
+        <h2>Gdy coś nie działa</h2>
 
-<ul>
-  <li><strong>401 zaraz po starcie.</strong> Program uruchomiono od nowa, więc po stronie serwera nie ma już refresh tokena. Konsola Postmana pokaże wyjaśnienie z serwera. Zaloguj się jeszcze raz.</li>
-  <li><strong>Samoczynne odświeżanie nie działa.</strong> Skrypty słuchają tylko globalnego ustawienia Postmana, dlatego potrzebują wyłączonej opcji „SSL certificate verification” (albo zaufanego certyfikatu). Gdy się nie da, skrypt sam podpowie w konsoli, co zrobić.</li>
-  <li><strong>429 (za dużo prób).</strong> Przekroczono limit prób logowania na minutę. Poczekaj chwilę i spróbuj ponownie.</li>
-</ul>
+        <ul>
+            <li><strong>401 mimo odświeżania.</strong> Program uruchomiono od nowa albo od zalogowania minęło 30 minut, więc refresh token już nie działa. Konsola Postmana pokaże wyjaśnienie z serwera. Zaloguj się jeszcze raz.</li>
+            <li><strong>Samoczynne odświeżanie nie działa.</strong> Skrypty słuchają tylko globalnego ustawienia Postmana, dlatego potrzebują wyłączonej opcji „SSL certificate verification” (albo zaufanego certyfikatu). Gdy się nie da, skrypt sam podpowie w konsoli, co zrobić.</li>
+            <li><strong>429 (za dużo prób).</strong> Przekroczono limit prób logowania na minutę. Poczekaj chwilę i spróbuj ponownie.</li>
+        </ul>
 
-<h2>Dlaczego trzeba wyłączyć sprawdzanie certyfikatu</h2>
+        <h2>Dlaczego trzeba wyłączyć sprawdzanie certyfikatu</h2>
 
-<p>Adres <code>https://localhost:7443</code> ma certyfikat, który komputer wystawił sam sobie. Zwykłe żądania z kolekcji to uwzględniają — każde ma ustawienie <code>strictSSL</code> = <code>false</code>. Nie dotyczy to jednak skryptu odświeżającego, bo skrypty słuchają tylko ustawień całego Postmana. Dlatego raz, na czas zabawy z tym projektem, wyłącz w ustawieniach „SSL certificate verification”, a potem włącz ją z powrotem.</p>
+        <p>Adres <code>https://localhost:7443</code> ma certyfikat, który komputer wystawił sam sobie. Zwykłe żądania z kolekcji to uwzględniają — każde ma ustawienie <code>strictSSL</code> = <code>false</code>. Nie dotyczy to jednak skryptu odświeżającego, bo skrypty słuchają tylko ustawień całego Postmana. Dlatego raz, na czas zabawy z tym projektem, wyłącz w ustawieniach „SSL certificate verification”, a potem włącz ją z powrotem.</p>
 
-<h2>Sprawdzenie bez okna Postmana</h2>
+        <h2>Sprawdzenie bez okna Postmana</h2>
 
-<p>Newman to wersja Postmana do konsoli. Wymaga Node.js, więc projekt go nie używa, ale można nim szybko sprawdzić kolekcję (<code>--insecure</code> z powodu lokalnego certyfikatu):</p>
+        <p>Newman to wersja Postmana do konsoli. Wymaga Node.js, więc projekt go nie używa, ale można nim szybko sprawdzić kolekcję (<code>--insecure</code> z powodu lokalnego certyfikatu):</p>
 
-<pre><code>npx newman run "postman/Klient.postman_collection.json" --insecure</code></pre>
+        <pre><code>npx newman run "postman/Klient.postman_collection.json" --insecure</code></pre>
+    </main>
 
-</main>
-
-<footer class="stopka">
-  <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
-</footer>
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
 
 </body>
 </html>

@@ -40,10 +40,16 @@ Każde zadanie kończy się dopiero wtedy, gdy kod ma komentarze, testy przechod
 
 - [x] T012 [US8] Zrób resztę modułu [08-tests](08-tests/tasks.md): testy strony i testy zgodności ze spec-kit
 - [x] T013 [P] [US8] Zrób moduł [09-skills](09-skills/tasks.md)
-- [x] T014 [P] Napisz `README.md`: jak uruchomić, czym się pobawić, gdzie czytać dalej
+- [x] T014 [P] Napisz `readme.md`: jak uruchomić, czym się pobawić, gdzie czytać dalej
 - [x] T015 Porównaj wynik z [wymaganiami](../requirements.md) punkt po punkcie i uzupełnij [śledzenie wymagań](../traceability.md)
 - [x] T016 Uruchom wszystkie testy i przejdź [quickstart.md](quickstart.md) ręcznie
 
+## Etap 7: historia 9, czyli dokumentacja HTML (User Story 9)
+
+- [x] T017 [US9] Zrób moduł [10-docs](10-docs/tasks.md)
+
+**Punkt kontrolny**: z `docs/index.html` można wejść na każdą stronę i wrócić, a wszystkie testy przechodzą.
+
 ## Kolejność i zależności (Dependencies)
 
-T001 → T002 → T003 → T004 → T005 → T006 → T007 → (T008, T009) → T010 → T011 → T012 → T013, T014 → T015 → T016.
+T001 → T002 → T003 → T004 → T005 → T006 → T007 → (T008, T009) → T010 → T011 → T012 → T013, T014 → T015 → T016 → T017.

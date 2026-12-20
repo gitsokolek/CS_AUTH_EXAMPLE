@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+    Po co: instrukcja uruchamiania i wyłączania serwera, razem z adresem i portem strony (wymaganie 10.11).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośnik z instrukcji Postmana. Te same słowa są w specs/001-biblioteka/10-docs/contracts/uruchamianie.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Uruchamianie i wyłączanie – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Uruchamianie i wyłączanie</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Serwer krok po kroku</p>
+        </header>
+
+        <!-- Instrukcja. Polecenie, adres i port są takie same jak w ustawieniach programu. Pilnuje tego test ServerPageTellsTheTruth. -->
+        <p>Serwer, czyli web service z tego projektu, wydaje stronę Biblioteki i odpowiada na żądania. Uruchamia się go ręcznie w oknie CMD, czyli w wierszu polecenia Windows.</p>
+
+        <h2>Uruchamianie</h2>
+
+        <ol>
+            <li>Otwórz w Eksploratorze plików główny folder projektu, czyli ten z plikiem <code>CS_AUTH_EXAMPLE.slnx</code>. Kliknij pasek adresu, wpisz <code>cmd</code> i naciśnij <strong>Enter</strong>. Okno CMD otworzy się od razu w tym folderze. Jeśli masz już otwarte okno CMD, przejdź w nim do tego folderu poleceniem <code>cd /d "ścieżka do folderu"</code>.</li>
+            <li>Wpisz <code>dotnet run --project src/Biblioteka.Api</code> i naciśnij <strong>Enter</strong>.</li>
+            <li>Poczekaj na napis <code>Now listening on: https://localhost:7443</code>. Od tej chwili serwer działa. Nie zamykaj tego okna, bo serwer wyłączy się razem z nim.</li>
+        </ol>
+
+        <h2>Adres i port</h2>
+
+        <p>Strona jest w przeglądarce pod adresem <code>https://localhost:7443</code>, czyli na porcie <strong>7443</strong>. Adres musi zaczynać się od <code>https</code>, bo zwykłe <code>http</code> nie działa.</p>
+
+        <p>Za pierwszym razem przeglądarka ostrzeże, że nie zna certyfikatu. Żeby mu zaufała, wpisz raz w drugim oknie CMD <code>dotnet dev-certs https --trust</code> i potwierdź w okienku Windows.</p>
+
+        <h2>Wyłączanie</h2>
+
+        <p>Przejdź do okna CMD z serwerem i naciśnij <strong>Ctrl + C</strong>. Serwer wyłączy się od razu. Jeśli nie, naciśnij te klawisze jeszcze raz, bo za pierwszym razem mogły tylko skopiować tekst zaznaczony w oknie.</p>
+
+        <p>Skrót <strong>Ctrl + Z</strong> nie wyłącza serwera.</p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

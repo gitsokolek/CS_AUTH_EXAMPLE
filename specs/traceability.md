@@ -52,5 +52,16 @@ Każde wymaganie użytkownika ma tu jeden wiersz: gdzie jest opisane dokładniej
 | [8.4](requirements.md#p8-4) | [sposób pracy](../.specify/memory/constitution.md#sposób-pracy-development-workflow) | testy z folderu `Project` przy każdej zmianie |
 | [8.5](requirements.md#p8-5) | [decyzja R-8](001-biblioteka/research.md#r-8) | oficjalny skrypt spec-kit znajduje wszystkie dokumenty |
 | [8.6](requirements.md#p8-6) | [09-skills](001-biblioteka/09-skills/spec.md) | `SkillsMatchTheirContract`, `EveryRequestIsDescribed` |
-| [9.1](requirements.md#p9-1) | [zadania](001-biblioteka/tasks.md) | sześć etapów z punktami kontrolnymi |
+| [9.1](requirements.md#p9-1) | [zadania](001-biblioteka/tasks.md) | siedem etapów z punktami kontrolnymi |
 | [9.2](requirements.md#p9-2) | [09-skills](001-biblioteka/09-skills/spec.md) | `SkillsMatchTheirContract` |
+| [10.1](requirements.md#p10-1) | [10-docs](001-biblioteka/10-docs/spec.md) | `IndexMatchesTheContract`, `DocsStylesMatchTheirContract`, `DocsFitOnSmallPhone` |
+| [10.2](requirements.md#p10-2) | [10-docs](001-biblioteka/10-docs/spec.md) | `EveryPageIsOneClickFromTheIndex`, `EveryTileOpensItsPage` |
+| [10.3](requirements.md#p10-3) | [10-docs](001-biblioteka/10-docs/spec.md) | `PageMatchesItsDescription` porównuje stronę z [listą wymagań](requirements.md) |
+| [10.4](requirements.md#p10-4) | [treść opisu plików](001-biblioteka/10-docs/contracts/opis-plikow.md) | `LineNumbersAreTrue` i przegląd |
+| [10.5](requirements.md#p10-5) | [treść instrukcji](001-biblioteka/10-docs/contracts/kolekcje-postman.md) | `ManualListsEveryRequest` |
+| [10.6](requirements.md#p10-6) | [budowa stron](001-biblioteka/10-docs/contracts/pages.md) | `IndexMatchesTheContract`, `PageMatchesItsDescription`, `DocsStylesMatchTheirContract`, `EveryFileIsDescribed` |
+| [10.7](requirements.md#p10-7) | [10-docs](001-biblioteka/10-docs/spec.md) | `ReadmeLeadsToTheDocs` |
+| [10.8](requirements.md#p10-8) | [jak zmieniać strony](001-biblioteka/10-docs/plan.md#jak-zmieniać-strony), [skill `nowe-wymaganie`](001-biblioteka/09-skills/contracts/skills.md#nowe-wymaganie) | `PageMatchesItsDescription` i `EveryRequirementIsTraced`: wymaganie zapisane tylko w jednym miejscu zatrzymuje testy |
+| [10.9](requirements.md#p10-9) | [decyzja R-1006](001-biblioteka/10-docs/research.md) | `ReadmeLeadsToTheDocs` |
+| [10.10](requirements.md#p10-10) | zastąpione przez [10.11](requirements.md#p10-11) | `PageMatchesItsDescription`: w instrukcji Postmana jest już tylko odnośnik |
+| [10.11](requirements.md#p10-11) | [treść strony o serwerze](001-biblioteka/10-docs/contracts/uruchamianie.md) | `ServerPageTellsTheTruth`, `EveryPageIsOneClickFromTheIndex` i ręcznie: [uruchomienie i wyłączenie serwera](001-biblioteka/10-docs/quickstart.md#sprawdzenie-ręczne) |

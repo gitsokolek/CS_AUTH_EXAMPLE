@@ -185,20 +185,20 @@ public sealed class ContractTests
     /// <summary>
     /// Po co: czyta kod i usuwa z niego komentarze.
     /// </summary>
-    /// <remarks>Gdzie i w jakim celu: w testach, które szukają czegoś w samym kodzie.</remarks>
+    /// <remarks>Gdzie i w jakim celu: w testach, które szukają czegoś w samym kodzie. Używa jej też test wyglądu stron z folderu docs.</remarks>
     /// <param name="path">Ścieżka pliku.</param>
     /// <returns>Kod bez komentarzy.</returns>
-    private static string ReadCode(string path) =>
+    public static string ReadCode(string path) =>
         // Najpierw komentarze, które mogą zajmować wiele linijek, a potem te od dwóch ukośników do końca linijki.
         Regex.Replace(Regex.Replace(ProjectFiles.Read(path), "/\\*.*?\\*/|<!--.*?-->", "", RegexOptions.Singleline), "(?<=^|\\s)//.*", "", RegexOptions.Multiline);
 
     /// <summary>
     /// Po co: zamienia końce linii i wiele spacji na jedną spację.
     /// </summary>
-    /// <remarks>Gdzie i w jakim celu: przy porównywaniu tekstów, które w jednym miejscu są w jednej linijce, a w innym w kilku.</remarks>
+    /// <remarks>Gdzie i w jakim celu: przy porównywaniu tekstów, które w jednym miejscu są w jednej linijce, a w innym w kilku. Używają jej też testy stron z folderu docs.</remarks>
     /// <param name="text">Dowolny tekst.</param>
     /// <returns>Ten sam tekst w jednej linijce.</returns>
-    private static string Squeeze(string text) =>
+    public static string Squeeze(string text) =>
         // Po otwartym nawiasie spacja też jest zbędna.
         Regex.Replace(text, "\\s+", " ").Replace("( ", "(");
 

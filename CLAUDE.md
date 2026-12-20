@@ -5,6 +5,7 @@ Mały web service w C# (.NET 11) ze stroną w przeglądarce. Uczy, jak działa l
 ## Zasady
 
 - **Spec-kit jest święty.** Z samych dokumentów da się odtworzyć projekt. Najpierw zmieniaj dokumenty, potem test, a na końcu kod. Nad wszystkim stoi [konstytucja](.specify/memory/constitution.md).
+- **Każde wymaganie trafia w dwa miejsca:** na [stronę z wymaganiami](docs/tokeny_jwt_-wymagania_projektu.html) i do spec-kit. Gdy dotyczy też innej strony z folderu `docs`, to także na nią.
 - **Czytaj tylko to, czego potrzebujesz.** Zacznij od [mapy dokumentów](specs/README.md) i otwórz jeden moduł.
 - **Każda linijka kodu ma komentarz** po polsku, zrozumiały dla zdolnego ucznia szkoły podstawowej. Klasy i metody mają opis „Po co: …” oraz „Gdzie i w jakim celu: …”. Nazwy w kodzie są po angielsku.
 - **Zero ostrzeżeń.** Reguł SonarQube, testów i zabezpieczeń nie wyłączamy, tylko poprawiamy kod.
@@ -40,3 +41,4 @@ Strona jest pod adresem `https://localhost:7443`, a pierwszy admin to `admin` z 
 | `postman` | `07-postman` |
 | `tests` | `08-tests` |
 | `.claude`, `CLAUDE.md` | `09-skills` |
+| `docs` | `10-docs` |
