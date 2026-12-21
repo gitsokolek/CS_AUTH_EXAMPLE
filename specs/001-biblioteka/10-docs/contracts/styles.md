@@ -2,11 +2,11 @@
 
 ↑ [Specyfikacja modułu](../spec.md) · [Budowa stron](pages.md)
 
-Każda reguła CSS w tej samej kolejności co w pliku. W plikach każda linijka ma jeszcze komentarz i stoi osobno, a tutaj podział na linijki nie ma znaczenia. Strony `kolekcje_postman.html` i `uruchamianie_i_wyłączanie.html` nie mają własnych reguł.
+Każda reguła CSS w tej samej kolejności co w pliku. W plikach każda linijka ma jeszcze komentarz i stoi osobno, a tutaj podział na linijki nie ma znaczenia. Strony `kolekcje_postman.html`, `uruchamianie_i_wyłączanie.html` i lekcje nie mają własnych reguł.
 
 ## `dokumentacja.css`
 
-Wspólny wygląd wszystkich stron. Na wąskim ekranie tabele mają mniejsze odstępy, a długą nazwę pliku wolno przełamać. Ostatnia część, od `@media print`, dotyczy tylko wydruku na papierze.
+Wspólny wygląd wszystkich stron. Rysunek w lekcji nie jest szerszy niż kartka, a nagłówek, do którego prowadzi spis treści lekcji, nie chowa się pod paskiem na górze. Na wąskim ekranie tabele mają mniejsze odstępy, a długą nazwę pliku wolno przełamać. Ostatnia część, od `@media print`, dotyczy tylko wydruku na papierze.
 
 ```css
 :root {
@@ -55,6 +55,8 @@ td code { background: none; padding: 0; }
 .notka p:first-child { margin-top: 0; }
 .notka p:last-child { margin-bottom: 0; }
 .stopka { max-width: var(--max); margin: 0 auto 3rem; padding: 0 clamp(1rem, 4vw, 2rem); color: var(--szary); font-size: .85rem; text-align: center; }
+.tresc a[id] { scroll-margin-top: 4.5rem; }
+.tresc img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--linia); border-radius: 10px; background: #fff; }
 @media (max-width: 40rem) {
   th, td { padding: .5rem .45rem; }
   code { overflow-wrap: anywhere; }
@@ -76,7 +78,7 @@ td code { background: none; padding: 0; }
 
 ## `index.html`
 
-Tylko strona główna: powitanie, pasek z faktami i kafelki. Kafelki stoją po dwa obok siebie, a na wąskim ekranie jeden pod drugim. Kafelek lekko się unosi, gdy najedzie na niego mysz.
+Tylko strona główna: powitanie, pasek z faktami i kafelki. Kafelki stoją po dwa obok siebie, a na wąskim ekranie jeden pod drugim. Kafelek lekko się unosi, gdy najedzie na niego mysz. Pod kafelkami stron o projekcie stoi nagłówek lekcji z krótkim wstępem, a kafelki lekcji mają zamiast ikony numer.
 
 ```css
 .strona { max-width: 62rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 3rem; }
@@ -101,6 +103,10 @@ Tylko strona główna: powitanie, pasek z faktami i kafelki. Kafelki stoją po d
 .kafelek:hover .otworz .strzalka { transform: translateX(3px); }
 .stopka-glowna { margin-top: 3rem; text-align: center; color: var(--szary); font-size: .85rem; }
 .stopka-glowna code { font-size: .85em; }
+.dzial { margin: 3.5rem 0 0; font-size: 1.5rem; text-align: center; border: none; padding: 0; }
+.wstep { max-width: 38rem; margin: .5rem auto 0; text-align: center; text-wrap: balance; color: var(--szary); }
+.wstep + .kafelki { margin-top: 1.6rem; }
+.kafelek .numer { font-size: 1.3rem; font-weight: 700; }
 ```
 
 ## `opis_plików.html`

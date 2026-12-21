@@ -32,7 +32,7 @@ Te dokumenty opisują cały projekt. Z nich samych da się go odtworzyć od zera
 | [07-postman](001-biblioteka/07-postman/spec.md) | kolekcje Postmana |
 | [08-tests](001-biblioteka/08-tests/spec.md) | testy szybkie, testy strony, testy zgodności ze spec-kit |
 | [09-skills](001-biblioteka/09-skills/spec.md) | instrukcje i skille dla Claude |
-| [10-docs](001-biblioteka/10-docs/spec.md) | dokumentacja HTML z folderu `docs` |
+| [10-docs](001-biblioteka/10-docs/spec.md) | dokumentacja HTML z folderu `docs`, w tym lekcje o tokenach |
 
 ## Co jest w każdym folderze
 

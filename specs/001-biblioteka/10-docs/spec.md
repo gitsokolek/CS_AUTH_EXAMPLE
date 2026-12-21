@@ -2,13 +2,13 @@
 
 ↑ [Cała aplikacja](../spec.md) · Pliki: `docs`
 
-W tym module: [plan](plan.md) · [decyzje](research.md) · [model danych](data-model.md) · [szybki start](quickstart.md) · [zadania](tasks.md) · kontrakty: [budowa stron](contracts/pages.md), [wygląd](contracts/styles.md), [treść opisu plików](contracts/opis-plikow.md), [treść instrukcji Postmana](contracts/kolekcje-postman.md), [treść strony o serwerze](contracts/uruchamianie.md)
+W tym module: [plan](plan.md) · [decyzje](research.md) · [model danych](data-model.md) · [szybki start](quickstart.md) · [zadania](tasks.md) · kontrakty: [budowa stron](contracts/pages.md), [zamiana Markdownu na HTML](contracts/zamiana.md), [wygląd](contracts/styles.md), [treść opisu plików](contracts/opis-plikow.md), [treść instrukcji Postmana](contracts/kolekcje-postman.md), [treść strony o serwerze](contracts/uruchamianie.md), [treść lekcji](contracts/lekcja-1.md), [rysunki](contracts/rysunki.md)
 
-Pięć stron do czytania o projekcie. Otwiera się je prosto z dysku, bez uruchamiania programu. Spełniają [historię 9](../spec.md#historie-użytkowników-i-testy-user-scenarios--testing).
+Strona główna, cztery strony o projekcie i osiem lekcji o tokenach. Otwiera się je prosto z dysku, bez uruchamiania programu. Spełniają [historię 9](../spec.md#historie-użytkowników-i-testy-user-scenarios--testing).
 
 ## Wymagania (Requirements)
 
-- **FR-1001**: W folderze `docs` jest strona główna `index.html` i cztery strony z treścią: wymagania projektu, opis plików, kolekcje Postmana oraz uruchamianie i wyłączanie.
+- **FR-1001**: W folderze `docs` jest strona główna `index.html` i strony z treścią: cztery o projekcie (wymagania projektu, opis plików, kolekcje Postmana oraz uruchamianie i wyłączanie) i osiem lekcji o tokenach (FR-1013).
 - **FR-1002**: Na stronie głównej każda strona z treścią ma kafelek, który do niej prowadzi. Z każdej strony z treścią wraca się strzałką: w pasku na górze albo w stopce.
 - **FR-1003**: Strona z wymaganiami jest źródłem całego projektu. Ma te same punkty, numery i słowa co [requirements.md](../../requirements.md).
 - **FR-1004**: Opis plików mówi, który plik za co odpowiada przy logowaniu i tokenach. Numery linii, które podaje, są prawdziwe.
@@ -20,6 +20,10 @@ Pięć stron do czytania o projekcie. Otwiera się je prosto z dysku, bez urucha
 - **FR-1010**: Plik [readme.md](../../../readme.md) w głównym folderze mówi, że w folderze `docs` jest `index.html` z wyjaśnieniami, i prowadzi do niego odnośnikiem. Jego nazwa jest zapisana małymi literami ([decyzja R-1006](research.md)).
 - **FR-1011**: Każde nowe wymaganie trafia w dwa miejsca: do HTML-a i do spec-kit. W HTML-u zawsze na stronę z wymaganiami, a gdy zmienia coś, co opisuje inna strona, to także na nią. W spec-kit do [listy wymagań](../../requirements.md), do [śledzenia wymagań](../../traceability.md) i do dokumentów modułu, którego dotyczy.
 - **FR-1012**: Strona „Uruchamianie i wyłączanie” mówi krok po kroku, jak uruchomić serwer w oknie CMD i jak go wyłączyć. Podaje też adres i port, pod którym strona programu jest w przeglądarce. Instrukcja Postmana tylko do niej odsyła. Polecenie, adres i port są takie same jak w [ustawieniach uruchamiania](../05-hosting/contracts/configuration.md#uruchamianie-propertieslaunchsettingsjson).
+- **FR-1013**: Osiem lekcji wyjaśnia tokeny JWT i refresh tokeny od zera, po stronie przeglądarki i serwera (wymaganie [10.12](../../requirements.md#p10-12)). Lekcje od 1 do 3 to teoria: rozmowa przeglądarki z serwerem, po co są tokeny oraz jak są wydawane, odświeżane i unieważniane. Lekcje od 4 do 6 mówią, co dzieje się w tej aplikacji: przy wejściu na stronę, przy udanym i nieudanym logowaniu, gdy JWT wygasa i jest odświeżany oraz gdy ktoś podrabia albo kradnie tokeny. Lekcja 7 to przepis na podobną aplikację, a lekcja 8 zbiera częste błędy i pytania z odpowiedziami. Każda lekcja ma kafelek na stronie głównej, spis treści na początku i odnośniki do poprzedniej i następnej lekcji na końcu.
+- **FR-1014**: Przy każdym kroku lekcja podaje plik, klasę i metodę, które go wykonują, i mówi, po co się to robi. Ścieżka do pliku jest odnośnikiem, który otwiera kod w przeglądarce ([decyzja R-1010](research.md#r-1010-odnośniki-do-kodu)). Lekcje odsyłają też do dokumentacji w internecie: standardów RFC, OWASP, Microsoft Learn i MDN. Przy stronie po angielsku jest to napisane.
+- **FR-1015**: Lekcje mają dziesięć rysunków w plikach SVG w folderze `docs/rysunki`: schematy blokowe, diagramy UML (przypadków użycia, stanów i sekwencji) i diagram BPMN. Każdy rysunek ma opis dla czytnika ekranu i podpis pod spodem, a kliknięty otwiera się w pełnym rozmiarze ([decyzja R-1009](research.md#r-1009-rysunki-w-plikach-svg)).
+- **FR-1016**: Lekcje i rysunki nie mają własnych testów kodowych (wymaganie [7.6](../../requirements.md#p7-6)). Pilnują ich testy dokumentacji, które już są, i [przegląd oczami ucznia](quickstart.md#przegląd-lekcji).
 
 ## Przypadki brzegowe (Edge Cases)
 
@@ -30,12 +34,16 @@ Pięć stron do czytania o projekcie. Otwiera się je prosto z dysku, bez urucha
 - W kolekcji Postmana doszło żądanie albo zmieniła się jego nazwa: test pokazuje, czego brakuje w instrukcji.
 - Zmienił się adres, port albo folder programu: test pokazuje, czego brakuje na stronie o serwerze.
 - Doszła nowa strona, ale bez kafelka na stronie głównej albo bez opisu w spec-kit: test się nie udaje.
+- Plik z kodem, do którego prowadzi lekcja, zmienił nazwę albo folder: test odnośników pokazuje zepsuty odnośnik w treści lekcji.
+- W kodzie zmieniła się nazwa klasy albo metody, o której mówi lekcja: testy tego nie zauważą. Wychwyci to [przegląd lekcji](quickstart.md#przegląd-lekcji).
+- W rysunku brakuje komentarza nad znacznikiem: test komentarzy się nie udaje.
 
 ## Po czym poznać sukces (Success Criteria)
 
 - **SC-1001**: Ze strony głównej do każdej innej i z powrotem prowadzi jedno kliknięcie.
 - **SC-1002**: Po zmianie jednego słowa na dowolnej stronie albo w jej opisie co najmniej jeden test się nie udaje.
 - **SC-1003**: Na ekranie szerokości 320 pikseli, czyli na najmniejszym telefonie, żadnej strony nie trzeba przesuwać w bok.
+- **SC-1004**: Uczeń, który przeczytał lekcje po kolei, odpowiada na pytania z lekcji 8 i wie, które pliki Biblioteki otworzyć, żeby napisać podobną aplikację.
 
 ## Założenia (Assumptions)
 

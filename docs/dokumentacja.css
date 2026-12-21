@@ -256,6 +256,22 @@ td code {
     text-align: center; /* tekst na środku */
 }
 
+/* Miejsce, do którego prowadzi spis treści lekcji. */
+.tresc a[id] {
+    scroll-margin-top: 4.5rem; /* nagłówek nie chowa się pod paskiem na górze */
+}
+
+/* Rysunek w lekcji. */
+.tresc img {
+    display: block; /* osobno, a nie w linijce tekstu */
+    max-width: 100%; /* nigdy szerszy niż kartka */
+    height: auto; /* wysokość zmienia się razem z szerokością */
+    margin: 0 auto; /* na środku */
+    border: 1px solid var(--linia); /* cienka ramka */
+    border-radius: 10px; /* zaokrąglone rogi */
+    background: #fff; /* białe tło */
+}
+
 /* Wąski ekran, na przykład telefon. */
 @media (max-width: 40rem) {
     /* Komórki tabeli. */

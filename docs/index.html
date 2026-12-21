@@ -194,6 +194,35 @@
         .stopka-glowna code {
             font-size: .85em; /* trochę mniejsze niż tekst obok */
         }
+
+        /* Nagłówek nad kafelkami lekcji. */
+        .dzial {
+            margin: 3.5rem 0 0; /* duży odstęp od kafelków nad nim */
+            font-size: 1.5rem; /* litery jak w tytule działu */
+            text-align: center; /* na środku */
+            border: none; /* bez kreski, którą mają nagłówki na innych stronach */
+            padding: 0; /* bez miejsca na tę kreskę */
+        }
+
+        /* Krótki wstęp pod nagłówkiem lekcji. */
+        .wstep {
+            max-width: 38rem; /* krótkie linijki łatwiej przeczytać */
+            margin: .5rem auto 0; /* na środku, blisko nagłówka */
+            text-align: center; /* tekst na środku */
+            text-wrap: balance; /* linijki podobnej długości, żeby żadne słowo nie zostało samo */
+            color: var(--szary); /* szary, bo to tylko podpowiedź */
+        }
+
+        /* Kafelki zaraz pod wstępem. */
+        .wstep + .kafelki {
+            margin-top: 1.6rem; /* bliżej niż kafelki pod powitaniem */
+        }
+
+        /* Numer lekcji w miejscu ikony. */
+        .kafelek .numer {
+            font-size: 1.3rem; /* duża cyfra */
+            font-weight: 700; /* gruba */
+        }
     </style>
 </head>
 
@@ -326,6 +355,128 @@
                 <h2>Uruchamianie i wyłączanie</h2>
                 <!-- Co tam jest. -->
                 <p>Jak uruchomić serwer w oknie CMD, pod jakim adresem i na jakim porcie jest strona oraz jak wyłączyć serwer.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+        </nav>
+
+        <!-- Nagłówek nad kafelkami lekcji. -->
+        <h2 class="dzial">Lekcje o tokenach</h2>
+        <!-- Krótki wstęp: co dają lekcje. -->
+        <p class="wstep">Osiem lekcji po kolei: od rozmowy przeglądarki z serwerem do własnej aplikacji z logowaniem.</p>
+
+        <!-- Kafelki lekcji, po jednym na lekcję (wymaganie 10.12). Nazwę z aria-label przeczyta czytnik ekranu. -->
+        <nav class="kafelki" aria-label="Lekcje o tokenach">
+
+            <!-- Kafelek lekcji 1. -->
+            <a class="kafelek" href="lekcja_1_podstawy.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">1</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">teoria</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 1. Przeglądarka, serwer i rozmowa między nimi</h2>
+                <!-- Co tam jest. -->
+                <p>Żądanie i odpowiedź, kody, nagłówki, ciasteczka, HTTPS oraz różnica między uwierzytelnianiem a autoryzacją.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 2. -->
+            <a class="kafelek" href="lekcja_2_po_co_tokeny.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">2</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">teoria</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 2. Po co są JWT i refresh tokeny</h2>
+                <!-- Co tam jest. -->
+                <p>Z czego składa się JWT, jak działa podpis i dlaczego potrzebne są dwa tokeny.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 3. -->
+            <a class="kafelek" href="lekcja_3_życie_tokenów.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">3</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">teoria</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 3. Wydawanie, odświeżanie i unieważnianie</h2>
+                <!-- Co tam jest. -->
+                <p>Całe życie tokenów krok po kroku, z klasami i metodami, które za nie odpowiadają.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 4. -->
+            <a class="kafelek" href="lekcja_4_logowanie.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">4</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">w aplikacji</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 4. Wejście na stronę i logowanie</h2>
+                <!-- Co tam jest. -->
+                <p>Co dzieje się z tokenami po otwarciu strony oraz po udanym i nieudanym logowaniu.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 5. -->
+            <a class="kafelek" href="lekcja_5_odświeżanie.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">5</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">w aplikacji</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 5. Gdy JWT wygasa: odświeżanie</h2>
+                <!-- Co tam jest. -->
+                <p>Jak strona i serwer zauważają koniec JWT oraz gdzie i jak powstaje nowy.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 6. -->
+            <a class="kafelek" href="lekcja_6_podróbki.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">6</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">w aplikacji</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 6. Podróbki, kradzieże i unieważnianie</h2>
+                <!-- Co tam jest. -->
+                <p>Jak serwer wykrywa fałszywe i skradzione tokeny i jak tokeny przestają działać.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 7. -->
+            <a class="kafelek" href="lekcja_7_zbuduj_sam.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">7</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">praktyka</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 7. Zbuduj podobną aplikację</h2>
+                <!-- Co tam jest. -->
+                <p>Przepis na wypożyczalnię kaset albo sklep internetowy z logowaniem przez JWT.</p>
+                <!-- Podpowiedź, że kafelek można kliknąć. -->
+                <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+            </a>
+
+            <!-- Kafelek lekcji 8. -->
+            <a class="kafelek" href="lekcja_8_sprawdzian.html">
+                <!-- Numer lekcji w miejscu ikony. Czytnik ekranu go pomija, bo ten sam numer jest w tytule. -->
+                <span class="ikona numer" aria-hidden="true">8</span>
+                <!-- Rodzaj lekcji: teoria, w aplikacji, praktyka albo sprawdzian. -->
+                <span class="etykieta">sprawdzian</span>
+                <!-- Tytuł, taki sam jak na stronie lekcji. -->
+                <h2>Lekcja 8. Częste błędy i sprawdzian</h2>
+                <!-- Co tam jest. -->
+                <p>Błędy, których trzeba unikać, i pytania z odpowiedziami.</p>
                 <!-- Podpowiedź, że kafelek można kliknąć. -->
                 <span class="otworz">Otwórz <span class="strzalka">→</span></span>
             </a>

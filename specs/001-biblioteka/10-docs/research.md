@@ -42,3 +42,33 @@
 - **Decyzja**: strona „Uruchamianie i wyłączanie” każe wyłączać serwer skrótem Ctrl + C i mówi wprost, że Ctrl + Z tego nie robi.
 - **Dlaczego**: w prośbie, z której powstało wymaganie [10.10](../../requirements.md#p10-10), przy Ctrl + Z stał znak zapytania. Sprawdziliśmy to w prawdziwym oknie CMD. Po Ctrl + Z serwer dalej odpowiada, bo w CMD to tylko znak końca danych. Po Ctrl + C kończy pracę od razu i zwalnia port.
 - **Odrzucone**: zamykanie okna krzyżykiem jako główny sposób. Też wyłącza serwer, ale razem z oknem znika wszystko, co program w nim napisał.
+
+## R-1008 Lekcje jako osobne strony z kafelkami
+
+- **Decyzja**: każda z ośmiu lekcji to osobna strona w folderze `docs`, obok pozostałych, z własnym kafelkiem na stronie głównej.
+- **Dlaczego**: wymaganie [10.12](../../requirements.md#p10-12) chce podziału na podstrony, gdy treść jest długa. Treść jednej lekcji mieści się w jednym dokumencie spec-kit, który ma najwyżej 12 000 znaków. Wszystkie lekcje mają ten sam [szkielet](contracts/pages.md#szkielet-strony-z-treścią) co pozostałe strony, a szkielet prowadzi do `index.html` i `dokumentacja.css` w tym samym folderze.
+- **Odrzucone**: jedna długa strona (jej dokument w spec-kit byłby za długi), podfolder na lekcje (w podfolderze odnośniki ze szkieletu prowadziłyby donikąd).
+
+## R-1009 Rysunki w plikach SVG
+
+- **Decyzja**: rysunki to pliki SVG w folderze `docs/rysunki`, bez elementu `<style>`. Strona pokazuje rysunek znacznikiem `<img>` w odnośniku, który otwiera go w pełnym rozmiarze. Kod każdego rysunku stoi w spec-kit, w [kontrakcie rysunków](contracts/rysunki.md).
+- **Dlaczego**: SVG to tekst, więc da się go zapisać w spec-kit i odtworzyć słowo w słowo. Nie rozmazuje się przy powiększeniu i działa bez internetu i JavaScriptu (FR-1007). Kolory i czcionki są w atrybutach, więc rysunek nie dokłada reguł, które opisuje [kontrakt wyglądu](contracts/styles.md).
+- **Odrzucone**: Mermaid i podobne biblioteki (potrzebują JavaScriptu i internetu), obrazki PNG (nie da się ich zapisać w spec-kit jako tekstu i rozmazują się), SVG wklejony w treść strony (nie pasuje do [tabeli zamian](contracts/zamiana.md)).
+
+## R-1010 Odnośniki do kodu
+
+- **Decyzja**: ścieżka do pliku z kodem jest odnośnikiem względnym, na przykład `../src/Biblioteka.Api/Auth/SessionService.cs`. W kontrakcie ten sam odnośnik zaczyna się od `../../../../docs/../`.
+- **Dlaczego**: przeglądarka otwiera plik z kodem prosto z dysku i pokazuje go jako tekst, więc uczeń od razu widzi kod z komentarzami. Początek `../../../../docs/` test odcina tak samo jak przy odnośnikach do innych stron, a test odnośników sprawdza, czy plik istnieje. W spec-kit ten sam odnośnik też prowadzi do pliku.
+- **Odrzucone**: kopia kodu w lekcji (zestarzałaby się przy pierwszej zmianie i łamałaby zasadę „jeden fakt w jednym miejscu”), numery linii (każda zmiana kodu by je przesunęła, a lekcje nie mają własnego testu, który by to zauważył).
+
+## R-1011 Lekcje bez nowych testów
+
+- **Decyzja**: lekcje i rysunki nie mają własnych testów. Pilnują ich testy dokumentacji, które już są, bez żadnych zmian, a resztę sprawdza [przegląd lekcji](quickstart.md#przegląd-lekcji).
+- **Dlaczego**: wymaganie [7.6](../../requirements.md#p7-6) mówi, że testy mają testować aplikację, a nie dokumentację. Stare testy i tak obejmują nowe strony, bo biorą je z tabeli stron i z folderu `docs`: sprawdzają zgodność z treścią w spec-kit, kafelki, odnośniki, komentarze w rysunkach i szerokość na telefonie. Nie sprawdzą, czy lekcja dobrze tłumaczy i czy nazwy klas i metod są prawdziwe. To robi człowiek.
+- **Uwaga**: zasada V konstytucji mówi, że każde wymaganie ma test. Wymaganie 7.6 to wyjątek, zapisany w [odstępstwach planu](plan.md#odstępstwa-complexity-tracking). Konstytucję zmienia tylko właściciel projektu.
+
+## R-1012 Źródła w internecie
+
+- **Decyzja**: lekcje odsyłają do stron, które piszą twórcy standardów i narzędzi: RFC, OWASP, Microsoft Learn, MDN i jwt.io. Strony Microsoft Learn są po polsku, a przy pozostałych jest napisane, że są po angielsku.
+- **Dlaczego**: wymaganie [10.12](../../requirements.md#p10-12) chce odnośników do profesjonalnej dokumentacji. Wszystkie adresy otworzyliśmy w grudniu 2026.
+- **Uwaga**: test odnośników pomija adresy internetowe, bo ma działać bez internetu. Zepsuty adres wychwyci przegląd.

@@ -116,6 +116,8 @@ To oryginalna specyfikacja „Biblioteka – demo JWT i refresh tokenów”, prz
 
 <a id="p7-5"></a>**7.5** Napisz testy do wszystkiego, co powinno podlegać testowaniu w profesjonalnym projekcie.
 
+<a id="p7-6"></a>**7.6** Do rysunków i lekcji z [pkt 10.12](#p10-12) nie trzeba pisać testów kodowych. Testy mają tylko testować aplikację, a nie dokumentację. Testy dokumentacji, które już są, zostają.
+
 ## 8. Dokumentacja spec-kit
 
 <a id="p8-1"></a>**8.1** Projekt ma być zgodny ze standardem spec-kit. Musi więc mieć konstytucję, specyfikacje, plany, research, data-model, kontrakty, quickstart, tasks itp.
@@ -159,3 +161,12 @@ To oryginalna specyfikacja „Biblioteka – demo JWT i refresh tokenów”, prz
 <a id="p10-10"></a>**10.10** Tylko w instrukcji kolekcji Postmana ([pkt 10.5](#p10-5)) ma być opisane, jak uruchomić serwer z palca z CMD i jak go wyłączyć. Ma tam też być informacja, pod jakim adresem i na jakim porcie usługa jest w przeglądarce.
 
 <a id="p10-11"></a>**10.11** Ma być też oddzielny plik HTML zatytułowany „Uruchamianie i wyłączanie”, dostępny z index.html. Ma w nim być napisane, jak uruchomić i wyłączyć serwer oraz pod jakim adresem i na jakim porcie jest strona. Ten punkt zastępuje [pkt 10.10](#p10-10).
+
+<a id="p10-12"></a>**10.12** Do instrukcji HTML mają dojść lekcje, które wyjaśniają działanie tokenów JWT i refresh tokenów ze wskazaniem na kod. Mają być przejrzystym kompendium wiedzy o JWT po stronie front endu i back endu, dostępnym z index.html, a gdy będą długie, podzielonym na podstrony ze spisem treści i odnośnikami do rozdziałów. Lekcje mają:
+
+- a) zaczynać się od wstępu teoretycznego: co to są tokeny JWT i refresh tokeny, po co są, jak są wydawane, jak są odświeżane i jak są unieważniane, z odnośnikami do profesjonalnej dokumentacji w internecie, do miejsc w kodzie i do innych stron dokumentacji HTML;
+- b) wyjaśniać, co dzieje się z tokenami podczas używania tej aplikacji: gdy użytkownik wchodzi na stronę usługi, gdy nie uda mu się zalogować, gdy token wygaśnie, gdy token jest odświeżany (gdzie i w jaki sposób) oraz jak, kiedy i w jaki sposób wykrywane są fałszywe tokeny i jak tokeny są unieważniane;
+- c) przy każdym kroku podawać folder, klasę i metodę, które za niego odpowiadają, oraz ideę teoretyczną, czyli po co się to robi;
+- d) pokazywać cały mechanizm po kolei, co najpierw, a co później, także na diagramach przepływów, przypadków użycia, UML i BPMN umieszczonych w HTML;
+- e) być napisane profesjonalnie i dydaktycznie, dla zdolnego ucznia szkoły podstawowej, z analogiami z życia, na przykład dlaczego ktoś mógłby chcieć użyć fałszywego tokena, i bez enigmatycznych skrótów myślowych. Wszystkie zdania i diagramy mają być kompletne, spójne i jednoznaczne;
+- f) zostać sprawdzone oczami zdolnego ucznia, który nic nie wie o JWT: czy wystarczą do napisania podobnej aplikacji, na przykład wypożyczalni kaset wideo albo sklepu internetowego. Luki trzeba poprawić. Sprawdza się i tekst, i diagramy.

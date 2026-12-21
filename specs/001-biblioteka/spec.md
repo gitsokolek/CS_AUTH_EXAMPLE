@@ -108,14 +108,14 @@ Uczeń czyta kod i rozumie każdą linijkę. Programista albo AI odtwarza projek
 
 ### Historia 9 (User Story 9): dokumentacja w przeglądarce (Priority: P3)
 
-Czytelnik wie z pliku `readme.md`, że w folderze `docs` jest `index.html` z wyjaśnieniami. Otwiera go i przegląda wymagania, opis plików, instrukcję Postmana i opis uruchamiania serwera jak małą stronę internetową. Programu nie musi uruchamiać.
+Czytelnik wie z pliku `readme.md`, że w folderze `docs` jest `index.html` z wyjaśnieniami. Otwiera go i przegląda wymagania, opis plików, instrukcję Postmana, opis uruchamiania serwera i lekcje o tokenach jak małą stronę internetową. Programu nie musi uruchamiać.
 
 **Dlaczego tak ważne (Why this priority)**: program działa i bez niej, ale strona z wymaganiami to źródło całego projektu, więc musi być wygodna w czytaniu i zgodna ze spec-kit.
 **Jak sprawdzić osobno (Independent Test)**: otwórz `docs/index.html`, wejdź na każdą stronę i wróć strzałką.
 
 **Kiedy działa (Acceptance Scenarios)**:
 
-1. **Gdy** otworzę `docs/index.html`, **to** zobaczę cztery kafelki, a każdy prowadzi do jednej strony.
+1. **Gdy** otworzę `docs/index.html`, **to** zobaczę kafelki czterech stron o projekcie i ośmiu lekcji, a każdy prowadzi do jednej strony.
 2. **Mając** otwartą jedną z tych stron, **gdy** kliknę strzałkę powrotu, **to** wrócę na stronę główną.
 3. **Mając** same pliki spec-kit, **gdy** odtworzę z nich projekt, **to** powstanie też taka sama dokumentacja.
 

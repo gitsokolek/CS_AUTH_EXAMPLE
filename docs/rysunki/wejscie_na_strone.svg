@@ -1,0 +1,53 @@
+<!-- Po co: rysunek „Wejście na stronę i logowanie” do lekcji 4. Gdzie i w jakim celu: pokazuje go strona docs/lekcja_4_logowanie.html. Opis jest w specs/001-biblioteka/10-docs/contracts/rysunki/wejscie-na-strone.md. Zmieniaj najpierw tam, a potem tutaj. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2328">
+    <!-- Nazwa rysunku. Czytnik ekranu przeczyta ją, gdy ktoś otworzy sam plik. -->
+    <title>Wejście na stronę i logowanie</title>
+    <!-- Groty strzałek: pełny dla wywołań i żądań, pusty dla odpowiedzi, czerwone dla oszusta i odmowy. -->
+    <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f4761"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#0f4761" stroke-width="1.5"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b3261e"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#b3261e" stroke-width="1.5"/></marker></defs>
+    <!-- Białe tło całego rysunku. -->
+    <rect x="0" y="0" width="760" height="820" rx="0" fill="#fff" stroke="none"/>
+    <!-- Trzy tory, czyli trzech uczestników: użytkownik, strona i serwer. -->
+    <rect x="10" y="10" width="170" height="800" rx="0" fill="#fff" stroke="#d7dee4" stroke-width="1.5"/><rect x="180" y="10" width="285" height="800" rx="0" fill="#f6f9fb" stroke="#d7dee4" stroke-width="1.5"/><rect x="465" y="10" width="285" height="800" rx="0" fill="#fff" stroke="#d7dee4" stroke-width="1.5"/>
+    <!-- Nazwy torów na górze. -->
+    <rect x="10" y="10" width="740" height="34" rx="0" fill="#e7f0f5" stroke="#d7dee4" stroke-width="1.5"/><text x="95" y="32" font-weight="700" text-anchor="middle">Użytkownik</text><text x="322" y="32" font-weight="700" text-anchor="middle">Strona w przeglądarce</text><text x="607" y="32" font-weight="700" text-anchor="middle">Serwer</text>
+    <!-- Początek: cienkie kółko. -->
+    <circle cx="95" cy="72" r="12" fill="#fff" stroke="#1e7b34" stroke-width="1.5"/><text x="115" y="76" font-size="11.5" fill="#5b6670">start</text>
+    <!-- Czynność użytkownika: otwiera stronę. -->
+    <path d="M95 84V103" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="30" y="105" width="130" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="95" y="121.7" text-anchor="middle" font-size="12"><tspan x="95" dy="0">Otwiera adres</tspan><tspan x="95" dy="15">strony</tspan></text>
+    <!-- Czynność strony: prosi o pliki. -->
+    <path d="M95 145V185H210" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="217" y="165" width="210" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="322" y="189.2" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Prosi o stronę: GET /</tspan></text>
+    <!-- Czynność serwera: wysyła pliki strony. -->
+    <path d="M427 185H495" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="497" y="165" width="220" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="607" y="181.7" text-anchor="middle" font-size="12"><tspan x="607" dy="0">Wysyła index.html, style</tspan><tspan x="607" dy="15">i skrypty bez sprawdzania JWT</tspan></text>
+    <!-- Czynność strony: uruchamia skrypt. -->
+    <path d="M607 205V245H429" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="217" y="225" width="210" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="322" y="241.7" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Uruchamia skrypt:</tspan><tspan x="322" dy="15">rola z adresu i zegar</tspan></text>
+    <!-- Czynność strony: prosi o nowy JWT. -->
+    <path d="M322 265V283" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="217" y="285" width="210" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="322" y="301.7" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Prosi o nowy JWT:</tspan><tspan x="322" dy="15">POST …/refresh</tspan></text>
+    <!-- Czynność serwera: szuka sesji. -->
+    <path d="M427 305H495" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="497" y="285" width="220" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="607" y="301.7" text-anchor="middle" font-size="12"><tspan x="607" dy="0">Szuka sesji kwitu</tspan><tspan x="607" dy="15">z ciasteczka</tspan></text>
+    <!-- Pytanie serwera: czy sesja trwa? -->
+    <path d="M607 325V349" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><polygon points="607,351 631,375 607,399 583,375" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="575" y="362" font-size="12" text-anchor="end" font-weight="700">Sesja trwa?</text>
+    <!-- Odpowiedź „nie”: serwer odmawia. -->
+    <path d="M607 399V423" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="615" y="416" font-size="11.5" fill="#b3261e">nie</text><rect x="497" y="425" width="220" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="607" y="441.7" text-anchor="middle" font-size="12"><tspan x="607" dy="0">Odsyła 401</tspan><tspan x="607" dy="15">i kasuje ciasteczko</tspan></text>
+    <!-- Czynność strony: pokazuje formularz. -->
+    <path d="M497 445H429" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="217" y="425" width="210" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="322" y="441.7" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Pokazuje formularz</tspan><tspan x="322" dy="15">logowania</tspan></text>
+    <!-- Czynność użytkownika: wpisuje dane. -->
+    <path d="M217 445H95V483" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="30" y="485" width="130" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="95" y="501.7" text-anchor="middle" font-size="12"><tspan x="95" dy="0">Wpisuje login</tspan><tspan x="95" dy="15">i hasło</tspan></text>
+    <!-- Czynność strony: wysyła login i hasło. -->
+    <path d="M95 525V565H215" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="217" y="545" width="210" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="322" y="561.7" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Wysyła login i hasło:</tspan><tspan x="322" dy="15">POST …/login</tspan></text>
+    <!-- Czynność serwera: sprawdza dane. -->
+    <path d="M427 565H495" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="497" y="545" width="220" height="40" rx="8" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="607" y="561.7" text-anchor="middle" font-size="12"><tspan x="607" dy="0">Sprawdza login,</tspan><tspan x="607" dy="15">hasło i rolę</tspan></text>
+    <!-- Pytanie serwera: czy dane się zgadzają? -->
+    <path d="M607 585V609" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><polygon points="607,611 631,635 607,659 583,635" fill="#fff" stroke="#0f4761" stroke-width="1.5"/><text x="639" y="622" font-size="12" font-weight="700">Zgadzają się?</text>
+    <!-- Odpowiedź „nie”: strona pokazuje błąd. -->
+    <path d="M583 635H429" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="575" y="628" font-size="11.5" text-anchor="end" fill="#b3261e">nie: 401</text><rect x="217" y="615" width="210" height="40" rx="8" fill="#fbeaea" stroke="#b3261e" stroke-width="1.5"/><text x="322" y="631.7" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Pokazuje na czerwono:</tspan><tspan x="322" dy="15">Zły login lub hasło.</tspan></text>
+    <!-- Powrót do wpisywania: użytkownik może spróbować jeszcze raz. -->
+    <path d="M217 635H22V505H28" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- Odpowiedź „tak” po logowaniu: serwer zaczyna sesję. -->
+    <path d="M607 659V683" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="615" y="676" font-size="11.5" fill="#1e7b34">tak</text><rect x="497" y="685" width="220" height="40" rx="8" fill="#e8f5ec" stroke="#1e7b34" stroke-width="1.5"/><text x="607" y="701.7" text-anchor="middle" font-size="12"><tspan x="607" dy="0">Odsyła 200: JWT w treści</tspan><tspan x="607" dy="15">i kwit w ciasteczku</tspan></text>
+    <!-- Odpowiedź „tak” przy odświeżeniu prowadzi do tej samej czynności. -->
+    <path d="M631 375H738V705H719" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="640" y="368" font-size="11.5" fill="#1e7b34">tak</text>
+    <!-- Czynność strony: chowa JWT i pokazuje dane. -->
+    <path d="M497 705H429" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><rect x="217" y="685" width="210" height="40" rx="8" fill="#e8f5ec" stroke="#1e7b34" stroke-width="1.5"/><text x="322" y="701.7" text-anchor="middle" font-size="12"><tspan x="322" dy="0">Chowa JWT w pamięci</tspan><tspan x="322" dy="15">i pokazuje dane</tspan></text>
+    <!-- Koniec: grube kółko. -->
+    <path d="M322 725V749" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><circle cx="322" cy="762" r="12" fill="#fff" stroke="#1e7b34" stroke-width="4"/><text x="322" y="795" font-size="11.5" text-anchor="middle" fill="#5b6670">użytkownik zalogowany</text>
+</svg>

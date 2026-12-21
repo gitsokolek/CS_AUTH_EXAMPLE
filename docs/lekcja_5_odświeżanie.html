@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 5 o tokenach JWT i refresh tokenach: gdy JWT wygasa: odświeżanie (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-5.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 5. Gdy JWT wygasa: odświeżanie – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 5. Gdy JWT wygasa: odświeżanie</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">W aplikacji: co 15 sekund</p>
+        </header>
+
+        <p>Jesteś zalogowany, a JWT działa 15 sekund. Ta lekcja pokazuje, co dzieje się, gdy ten czas mija: jak strona i serwer zauważają koniec biletu i gdzie, kiedy i jak powstaje nowy.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#strona">Wygasanie JWT na stronie</a></li>
+            <li><a href="#serwer">Wygasanie JWT na serwerze</a></li>
+            <li><a href="#kiedy">Kiedy strona prosi o nowy JWT</a></li>
+            <li><a href="#przegladarka">Odświeżanie w przeglądarce</a></li>
+            <li><a href="#odswiezanie">Odświeżanie na serwerze</a></li>
+            <li><a href="#sprobuj">Wypróbuj sam</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="strona"></a>
+
+        <h2>Wygasanie JWT na stronie</h2>
+
+        <p>Gdy strona dostaje JWT, metoda <code>receive</code> w pliku <a href="../src/Biblioteka.Api/wwwroot/js/app.js"><code>js/app.js</code></a> zapisuje, o której godzinie bilet się skończy: teraz plus tyle sekund, ile podał serwer w polu <code>expiresInSeconds</code>. Strona liczy czas od chwili, w której dostała bilet, a nie z napisu <code>exp</code>. Zegar w komputerze użytkownika może się trochę spieszyć albo spóźniać względem zegara serwera, a tak ta różnica nie ma znaczenia.</p>
+
+        <p>Zegar ustawiony w metodzie <code>init</code> woła cztery razy na sekundę metodę <code>tick</code>. Ta liczy, ile sekund zostało, zaokrąglając w górę, i pokazuje je w ramce „Twój JWT” razem z paskiem postępu. Gdy zostaje zero sekund, zapisuje w dzienniku „JWT stracił ważność.”. Jeśli zaznaczone jest pole „Odświeżaj sam, gdy straci ważność”, woła metodę <code>renew</code>.</p>
+
+        <a id="serwer"></a>
+
+        <h2>Wygasanie JWT na serwerze</h2>
+
+        <p>Strona tylko pomaga. Naprawdę o ważności biletu decyduje serwer, przy każdym żądaniu. Strażnik porównuje czas z napisami <code>nbf</code> i <code>exp</code> w metodzie <code>IsWithin</code> z pliku <a href="../src/Biblioteka.Api/Auth/TokensSetup.cs"><code>Auth/TokensSetup.cs</code></a>. Bilet jest ważny, gdy <code>nbf</code> ≤ teraz &lt; <code>exp</code>. Brak któregoś z tych napisów też oznacza odmowę.</p>
+
+        <p>Gotowy strażnik ASP.NET Core dodaje 5 minut tolerancji na różnice zegarów. Bilet na 15 sekund działałby wtedy 5 minut i 15 sekund. Dlatego <code>TokensSetup</code>, metoda <code>ConfigureJwt</code>, podmienia gotowe sprawdzanie czasu na własne (<code>LifetimeValidator</code>). Czas w JWT jest zapisany w pełnych sekundach, zaokrąglony w dół, więc bilet żyje naprawdę od 14 do 15 sekund. Test <code>JwtWorksForFifteenSeconds</code> z pliku <a href="../tests/Biblioteka.Tests/Auth/JwtTests.cs"><code>JwtTests.cs</code></a> sprawdza, że w 14. sekundzie bilet działa, a w 15. już nie.</p>
+
+        <p>Po czasie serwer odpowiada kodem 401, wyjaśnieniem „Brakuje ważnego JWT. Zaloguj się albo odśwież token.” i nagłówkiem <code>WWW-Authenticate</code>, który zaczyna się od <code>Bearer error="invalid_token"</code>, a dalej po angielsku podaje powód. To koniec tylko biletu. Sesja trwa dalej, więc kwit nadal działa.</p>
+
+        <a id="kiedy"></a>
+
+        <h2>Kiedy strona prosi o nowy JWT</h2>
+
+        <table aria-label="Kiedy strona prosi o nowy JWT">
+            <thead>
+                <tr><th scope="col">Kiedy</th><th scope="col">Co woła</th><th scope="col">Gdzie</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>po otwarciu strony</td><td><code>refresh</code></td><td><code>init</code> w <code>js/app.js</code></td></tr>
+                <tr><td>gdy minie 15 sekund, a pole „Odświeżaj sam” jest zaznaczone</td><td><code>renew</code>, a ona <code>refresh</code></td><td><code>tick</code> w <code>js/app.js</code></td></tr>
+                <tr><td>po kliknięciu „Odśwież teraz”</td><td><code>renew</code>, a ona <code>refresh</code></td><td><code>js/app.js</code></td></tr>
+                <tr><td>gdy serwer odpowie kodem 401 na zwykłe żądanie</td><td><code>refresh</code>, a potem to samo żądanie jeszcze raz</td><td><code>call</code> w <code>js/session.js</code></td></tr>
+            </tbody>
+        </table>
+
+        <p>Ostatni wiersz jest siatką bezpieczeństwa. Żądanie wysłane w ostatniej chwili życia biletu może dotrzeć do serwera, gdy bilet już nie działa. Wtedy metoda <code>call</code> zapisuje w dzienniku „Serwer nie przyjął JWT. Proszę o nowy i spróbuję jeszcze raz.”, odświeża bilet i powtarza żądanie jeden raz. Gdy odświeżenie się nie uda, zgłasza błąd „Sesja się skończyła. Zaloguj się ponownie.”.</p>
+
+        <a id="przegladarka"></a>
+
+        <h2>Odświeżanie w przeglądarce</h2>
+
+        <p>Wymianą kwitu zajmuje się klasa <code>Session</code> z pliku <a href="../src/Biblioteka.Api/wwwroot/js/session.js"><code>js/session.js</code></a>, metoda <code>refresh</code>:</p>
+
+        <ol>
+            <li><strong>Kolejka.</strong> Metoda zajmuje zamek o nazwie <code>refresh-client</code> (albo innej roli) przez <code>navigator.locks</code>, czyli przez wbudowany w przeglądarkę mechanizm, który pozwala tylko jednej karcie naraz zrobić daną rzecz. Kwit działa tylko raz. Gdyby dwie karty oddały ten sam kwit w tej samej chwili, serwer uznałby drugą za złodzieja i zakończył sesję. Z zamkiem druga karta czeka, a potem oddaje już nowy kwit, bo ciasteczko jest wspólne dla wszystkich kart.</li>
+            <li><strong>Sprawdzenie.</strong> Po wejściu do kolejki metoda patrzy, czy w tej karcie bilet nie zmienił się w czasie czekania. Jeśli zmienił, nie wymienia kwitu drugi raz.</li>
+            <li><strong>Żądanie.</strong> Strona wysyła <code>POST /api/auth/client/refresh</code> bez treści i bez JWT. Kwit w ciasteczku dołącza sama przeglądarka. Skrypt strony nie może go nawet przeczytać, bo ciasteczko ma cechę <code>HttpOnly</code>.</li>
+            <li><strong>Sukces.</strong> Dziennik dostaje wpis „Refresh token wymieniony na nowy JWT i nowy refresh token.”, a metoda <code>#remember</code> chowa nowy JWT. Metoda <code>receive</code> w <code>js/app.js</code> porównuje stary i nowy status. Gdy się różnią, pokazuje na przykład „Nowy JWT przyniósł zmianę statusu: bronze → gold.”. Gdy odświeżenie uruchomił zegar, przycisk albo otwarcie strony, strona pobiera potem listy od nowa (metoda <code>load</code>), bo z nowym statusem może się zmienić limit książek.</li>
+            <li><strong>Porażka.</strong> Dziennik dostaje wpis „Nie ma ważnego refresh tokena, więc trzeba podać hasło.”, metoda <code>#forget</code> zapomina JWT, a strona pokazuje formularz logowania.</li>
+        </ol>
+
+        <a id="odswiezanie"></a>
+
+        <h2>Odświeżanie na serwerze</h2>
+
+        <p><a href="rysunki/odswiezanie.svg"><img src="rysunki/odswiezanie.svg" alt="Diagram sekwencji UML odświeżania: strona wysyła kwit w ciasteczku, SameOriginFilter sprawdza pochodzenie żądania, SessionService szuka sesji i jednym poleceniem podmienia skrót kwitu. Gdy kwit był aktualny, powstaje nowy JWT i nowy kwit. Gdy był już zużyty, sesja się kończy." /></a></p>
+
+        <p><em>Rysunek 1.</em> Odświeżanie w języku UML. Ramka „alt” pokazuje dwie możliwości: górna część dzieje się, gdy warunek w nawiasie jest spełniony, a dolna w przeciwnym razie. Kliknij rysunek, żeby zobaczyć go w pełnym rozmiarze.</p>
+
+        <ol>
+            <li><strong>Pochodzenie żądania.</strong> <a href="../src/Biblioteka.Api/Auth/SameOriginFilter.cs"><code>Auth/SameOriginFilter.cs</code></a>, klasa <code>SameOriginFilter</code>, sprawdza, czy żądanie przyszło z naszej strony. Żądanie z cudzej strony dostaje kod 403. Dlaczego, wyjaśnia lekcja 6.</li>
+            <li><strong>Odczytanie kwitu.</strong> <a href="../src/Biblioteka.Api/Auth/AuthEndpoints.cs"><code>Auth/AuthEndpoints.cs</code></a>, metoda <code>RefreshAsync</code>, czyta kwit z ciasteczka (<code>RefreshCookie</code>, metoda <code>Read</code>) i przekazuje go do <a href="../src/Biblioteka.Api/Auth/SessionService.cs"><code>Auth/SessionService.cs</code></a>, metody <code>RefreshAsync</code>.</li>
+            <li><strong>Numer sesji.</strong> Metoda <code>TryReadSessionId</code> bierze z kwitu to, co stoi przed kropką, i sprawdza, czy wygląda jak numer sesji.</li>
+            <li><strong>Sesja w bazie.</strong> <code>RefreshAsync</code> szuka w tabeli <code>Sessions</code> sesji o tym numerze, należącej do konta tej roli. Od razu dołącza dane konta, bo z nich powstanie nowy bilet. Gdy sesji nie ma, odmawia. Gdy minęło 30 minut, kasuje ją i też odmawia.</li>
+            <li><strong>Podmiana kwitu.</strong> Robi nowy kwit, liczy skróty starego i nowego, a potem jednym poleceniem bazy danych (<code>ExecuteUpdateAsync</code>) wpisuje nowy skrót, ale tylko tam, gdzie wciąż stoi skrót starego kwitu. Baza mówi, ile wierszy zmieniła.</li>
+            <li><strong>Zero zmienionych wierszy.</strong> Kwit był już zużyty, więc ktoś ma jego kopię. Serwer zapisuje w dzienniku ostrzeżenie „Refresh token użyty drugi raz. Kończę sesję konta …” i kończy sesję.</li>
+            <li><strong>Jeden zmieniony wiersz.</strong> Metoda <code>Issue</code> woła <code>JwtIssuer.Create</code> z danymi konta świeżo przeczytanymi z bazy. Nowy bilet ma ten sam <code>sid</code>, <code>sub</code> i <code>name</code>, nowy <code>jti</code>, nowy czas i aktualną rolę oraz status. Koniec sesji zostaje ten sam.</li>
+            <li><strong>Odpowiedź.</strong> Przy sukcesie metoda <code>Send</code> odsyła kod 200, nowy JWT w treści i nowy kwit w ciasteczku z tą samą datą końca. Przy porażce <code>RefreshCookie.Delete</code> każe wyrzucić ciasteczko, a odpowiedź ma kod 401.</li>
+        </ol>
+
+        <a id="sprobuj"></a>
+
+        <h2>Wypróbuj sam</h2>
+
+        <ol>
+            <li>Zaloguj się jako klient i patrz na dziennik. Co 15 sekund pojawiają się po kolei: „JWT stracił ważność.”, <code>POST /api/auth/client/refresh → 200</code>, „Refresh token wymieniony na nowy JWT i nowy refresh token.” i pobranie list.</li>
+            <li>Odznacz „Odświeżaj sam, gdy straci ważność”, poczekaj do zera i kliknij na przykład „Wypożycz”. W dzienniku zobaczysz kod 401, prośbę o nowy JWT i powtórzone żądanie.</li>
+            <li>W drugiej karcie otwórz <code>https://localhost:7443/?rola=admin</code>, zaloguj się jako admin i zmień klientowi status. W karcie klienta nowy status pojawi się w lewym górnym rogu najpóźniej po 15 sekundach, bez ponownego logowania.</li>
+            <li>Kolekcje Postmana robią to samo skryptem, który odświeża przeterminowany JWT przed każdym żądaniem. Opisuje to strona <a href="kolekcje_postman.html">Kolekcje Postmana</a>.</li>
+        </ol>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <p>Strony są po angielsku, chyba że przy odnośniku jest napisane inaczej.</p>
+
+        <ul>
+            <li><a href="https://learn.microsoft.com/pl-pl/dotnet/api/microsoft.identitymodel.tokens.tokenvalidationparameters">TokenValidationParameters</a>, czyli ustawienia strażnika, w dokumentacji Microsoftu, po polsku.</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Locks_API">Web Locks API</a>, czyli zamki w przeglądarce, i <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">Fetch API</a>, czyli wysyłanie żądań ze skryptu, w MDN.</li>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc6750.html">RFC 6750</a>: jak pokazuje się bilet na okaziciela w nagłówku <code>Authorization</code> i co znaczy <code>WWW-Authenticate</code>.</li>
+        </ul>
+
+        <p><a href="lekcja_4_logowanie.html">← Lekcja 4</a> · Dalej: <a href="lekcja_6_podróbki.html">Lekcja 6. Podróbki, kradzieże i unieważnianie →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

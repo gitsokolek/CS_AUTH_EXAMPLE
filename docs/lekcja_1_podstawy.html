@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 1 o tokenach JWT i refresh tokenach: przeglądarka, serwer i rozmowa między nimi (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-1.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 1. Przeglądarka, serwer i rozmowa między nimi – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 1. Przeglądarka, serwer i rozmowa między nimi</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Teoria: jak strona rozmawia z serwerem</p>
+        </header>
+
+        <p>To pierwsza z ośmiu lekcji o tokenach JWT i refresh tokenach. Token to cyfrowa przepustka, którą serwer daje po zalogowaniu. Oba rodzaje tokenów dokładnie wyjaśnia lekcja 2. Lekcje od 1 do 3 to teoria. Lekcje od 4 do 6 pokazują krok po kroku, co dzieje się w tej aplikacji. Lekcja 7 mówi, jak zbudować podobną aplikację, a lekcja 8 zbiera częste błędy i pytania sprawdzające. Czytaj je po kolei, bo każda korzysta z poprzednich. Każde nowe słowo jest wyjaśnione przy pierwszym użyciu.</p>
+
+        <p>Ścieżki do plików z kodem zaczynają się od folderu programu, czyli od <code>src/Biblioteka.Api</code>. Każda ścieżka jest odnośnikiem: kliknij ją, a przeglądarka pokaże plik. Przy ścieżce stoi zwykle klasa i metoda. Klasa to część programu z jednym zadaniem, na przykład „sprawdzaj hasła”. Metoda to jedna czynność tej klasy, na przykład „porównaj hasło z zapisanym”. Obiekt to jedna sztuka zrobiona według klasy, z którą program pracuje. Pole to schowek, w którym obiekt coś pamięta. Rekord to klasa, która tylko przechowuje dane.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#dwa-programy">Dwa programy: przeglądarka i serwer</a></li>
+            <li><a href="#zadanie">Żądanie i odpowiedź</a></li>
+            <li><a href="#bez-pamieci">Serwer nie ma pamięci</a></li>
+            <li><a href="#json">JSON, czyli zapis danych</a></li>
+            <li><a href="#naglowki">Nagłówki, które przenoszą tokeny</a></li>
+            <li><a href="#ciasteczko">Ciasteczko</a></li>
+            <li><a href="#https">HTTPS, czyli szyfrowane połączenie</a></li>
+            <li><a href="#kto-co">Kim jesteś i co ci wolno</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="dwa-programy"></a>
+
+        <h2>Dwa programy: przeglądarka i serwer</h2>
+
+        <p>Biblioteka to nie jeden program, tylko dwa, które ze sobą rozmawiają.</p>
+
+        <ul>
+            <li><strong>Front end</strong>, czyli strona w przeglądarce. To pliki z folderu <a href="../src/Biblioteka.Api/wwwroot"><code>wwwroot</code></a>. Plik <code>index.html</code> mówi, co widać na ekranie. Pliki z folderu <code>js</code> to programy w języku JavaScript, który rozumie każda przeglądarka. Takie programy nazywa się skryptami. Plik <a href="../src/Biblioteka.Api/wwwroot/js/app.js"><code>js/app.js</code></a> mówi, co strona robi po kliknięciu. Plik <a href="../src/Biblioteka.Api/wwwroot/js/session.js"><code>js/session.js</code></a> rozmawia z serwerem i pilnuje tokenów. Plik <a href="../src/Biblioteka.Api/wwwroot/js/jwt.js"><code>js/jwt.js</code></a> odczytuje napisy z JWT. Przeglądarka pobiera te pliki z serwera i uruchamia je na komputerze użytkownika.</li>
+            <li><strong>Back end</strong>, czyli serwer. To program w języku C# z folderu <code>src/Biblioteka.Api</code>, zbudowany z ASP.NET Core, czyli z części platformy .NET do pisania serwerów. Gotowe części, które dokłada się do programu z internetu, na przykład część do sprawdzania JWT, nazywa się pakietami. Serwer pilnuje bazy danych, czyli tabel z kontami i książkami, sprawdza hasła i wydaje tokeny. Logowaniem i tokenami zajmuje się folder <a href="../src/Biblioteka.Api/Auth"><code>Auth</code></a>, kontami <a href="../src/Biblioteka.Api/Accounts"><code>Accounts</code></a>, książkami <a href="../src/Biblioteka.Api/Books"><code>Books</code></a>, bazą danych <a href="../src/Biblioteka.Api/Data"><code>Data</code></a>, a ustawieniami serwera <a href="../src/Biblioteka.Api/Hosting"><code>Hosting</code></a>. Wszystko uruchamia plik <a href="../src/Biblioteka.Api/Program.cs"><code>Program.cs</code></a>. Jak włączyć serwer, mówi strona <a href="uruchamianie_i_wyłączanie.html">Uruchamianie i wyłączanie</a>.</li>
+        </ul>
+
+        <p>Serwer jest jak biblioteka z wieloma okienkami. Przeglądarka to czytelnik, który podchodzi do okienka, podaje karteczkę z prośbą i czeka na odpowiedź. Okienko to w programie adres API. API to zbiór adresów, pod które programy wysyłają żądania. Na przykład pod adresem <code>/api/books</code> dostaje się listę książek.</p>
+
+        <div class="notka">
+            <p>Kod strony każdy może podejrzeć, a nawet zmienić u siebie w przeglądarce. Dlatego strona niczego nie pilnuje naprawdę. O tym, co komu wolno, zawsze decyduje serwer. Strona tylko ułatwia życie, na przykład chowa przyciski, których i tak nie wolno użyć.</p>
+        </div>
+
+        <a id="zadanie"></a>
+
+        <h2>Żądanie i odpowiedź</h2>
+
+        <p>Przeglądarka i serwer rozmawiają w języku HTTP. Każda rozmowa ma dwie części: przeglądarka wysyła <strong>żądanie</strong>, a serwer odsyła <strong>odpowiedź</strong>. Serwer nigdy nie zaczyna rozmowy sam.</p>
+
+        <h3>Części żądania</h3>
+
+        <table aria-label="Części żądania">
+            <thead>
+                <tr><th scope="col">Część</th><th scope="col">Co mówi</th><th scope="col">Przykład z tej aplikacji</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>metoda</td><td>co chcesz zrobić: <code>GET</code> oglądać, <code>POST</code> wysłać coś nowego, <code>PUT</code> zmienić, <code>DELETE</code> skasować</td><td><code>POST</code></td></tr>
+                <tr><td>adres</td><td>do którego okienka idziesz</td><td><code>/api/auth/client/login</code>, czyli logowanie klienta</td></tr>
+                <tr><td>nagłówki</td><td>dodatkowe informacje o żądaniu</td><td><code>Content-Type: application/json</code>, czyli „w treści jest JSON”</td></tr>
+                <tr><td>treść</td><td>dane, które niesiesz</td><td>login i hasło</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Kody odpowiedzi</h3>
+
+        <p>Odpowiedź ma trzy części: kod, nagłówki i treść. Kod to liczba, która mówi, jak poszło. W lekcjach spotkasz takie kody:</p>
+
+        <table aria-label="Kody odpowiedzi">
+            <thead>
+                <tr><th scope="col">Kod</th><th scope="col">Co znaczy</th><th scope="col">Kiedy go zobaczysz</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>200</td><td>udało się, w treści są dane</td><td>po udanym logowaniu i odświeżeniu</td></tr>
+                <tr><td>204</td><td>udało się, nie ma nic do pokazania</td><td>po wylogowaniu</td></tr>
+                <tr><td>401</td><td>nie wiem, kim jesteś</td><td>po złym haśle albo bez ważnego JWT lub refresh tokena</td></tr>
+                <tr><td>403</td><td>nie wolno ci tego zrobić</td><td>gdy klient idzie pod adres admina albo gdy żądanie przyszło z cudzej strony</td></tr>
+                <tr><td>429</td><td>za dużo prób, poczekaj</td><td>po zbyt wielu logowaniach w ciągu minuty</td></tr>
+            </tbody>
+        </table>
+
+        <a id="bez-pamieci"></a>
+
+        <h2>Serwer nie ma pamięci</h2>
+
+        <p>HTTP nie pamięta poprzednich rozmów. Każde żądanie przychodzi do serwera jak list od nieznajomego, nawet jeśli ten sam człowiek przysłał sekundę wcześniej sto innych. Serwer nie rozpoznaje nikogo po twarzy ani po głosie. Wie tylko to, co jest w samym żądaniu.</p>
+
+        <p>Dlatego każde żądanie, które wymaga zalogowania, musi samo udowodnić, kto je wysyła. Najprościej byłoby dołączać do każdego żądania login i hasło, ale to zły pomysł:</p>
+
+        <ul>
+            <li>hasło podróżowałoby tysiące razy, więc łatwiej byłoby je podsłuchać albo podejrzeć;</li>
+            <li>strona musiałaby cały czas pamiętać hasło, a cudzy skrypt mógłby je stamtąd wynieść;</li>
+            <li>dobre sprawdzanie hasła celowo trwa długo, żeby utrudnić zgadywanie, więc każde żądanie byłoby wolne;</li>
+            <li>nie dałoby się nikogo wylogować bez zmiany jego hasła.</li>
+        </ul>
+
+        <p>Rozwiązaniem są tokeny. Hasło podajesz raz, a w zamian dostajesz od serwera dowód, który pokazujesz przy następnych żądaniach. Tym zajmuje się lekcja 2.</p>
+
+        <a id="json"></a>
+
+        <h2>JSON, czyli zapis danych</h2>
+
+        <p>Dane w treści żądań i odpowiedzi są zapisane w formacie JSON. To pary „nazwa: wartość” w nawiasach klamrowych, na przykład <code>{"login": "ola", "password": "moje-tajne-haslo"}</code>. Czytają go i ludzie, i programy. Po udanym logowaniu serwer odsyła taki JSON: <code>{"accessToken": "eyJhbGciOi…", "expiresInSeconds": 15}</code>, czyli JWT i liczbę sekund, przez które będzie działał. W JSON-ie zapisana jest też środkowa część samego JWT.</p>
+
+        <a id="naglowki"></a>
+
+        <h2>Nagłówki, które przenoszą tokeny</h2>
+
+        <p>Tokeny podróżują w nagłówkach. Ważne są trzy:</p>
+
+        <ul>
+            <li><code>Authorization: Bearer eyJ…</code> – tak strona pokazuje serwerowi JWT. Słowo <em>Bearer</em> znaczy „okaziciel”: kto ma bilet, ten wchodzi. Ten nagłówek dopisuje plik <code>js/session.js</code>, klasa <code>Session</code>, metoda <code>#send</code>. Znak <code>#</code> przed nazwą oznacza w JavaScripcie, że metoda jest prywatna, czyli używa jej tylko ta klasa.</li>
+            <li><code>Set-Cookie</code> – serwer każe nim przeglądarce schować ciasteczko. Tak przychodzi refresh token. Ten nagłówek przygotowuje plik <a href="../src/Biblioteka.Api/Auth/RefreshCookie.cs"><code>Auth/RefreshCookie.cs</code></a>, klasa <code>RefreshCookie</code>, metoda <code>Write</code>.</li>
+            <li><code>Cookie</code> – tym nagłówkiem przeglądarka sama, bez udziału strony, oddaje ciasteczka serwerowi, od którego je dostała.</li>
+        </ul>
+
+        <a id="ciasteczko"></a>
+
+        <h2>Ciasteczko</h2>
+
+        <p>Ciasteczko (po angielsku <em>cookie</em>) to karteczka, którą serwer daje przeglądarce. Przeglądarka chowa ją i sama pokazuje przy każdej następnej wizycie u tego samego serwera. Serwer może nadać ciasteczku cechy, które je chronią. Ciasteczko z refresh tokenem ma w tej aplikacji wszystkie cztery:</p>
+
+        <table aria-label="Ciasteczko">
+            <thead>
+                <tr><th scope="col">Cecha</th><th scope="col">Co robi</th><th scope="col">Przed czym chroni</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>HttpOnly</code></td><td>żaden skrypt na stronie nie może odczytać ciasteczka</td><td>przed cudzym skryptem, który ktoś przemycił na stronę (atak XSS)</td></tr>
+                <tr><td><code>Secure</code></td><td>przeglądarka wysyła je tylko szyfrowanym połączeniem</td><td>przed podsłuchaniem po drodze</td></tr>
+                <tr><td><code>SameSite=Strict</code></td><td>przeglądarka nie dołącza go do żądań wysłanych z cudzej strony</td><td>przed cudzą stroną, która po cichu wysyła żądanie z twoimi ciasteczkami (atak CSRF)</td></tr>
+                <tr><td><code>Expires</code></td><td>data, po której przeglądarka wyrzuca ciasteczko</td><td>przed zbyt długim życiem: tu najwyżej 30 minut po zalogowaniu</td></tr>
+            </tbody>
+        </table>
+
+        <p>Nazwa ciasteczka zaczyna się od <code>__Host-</code>, na przykład <code>__Host-refresh-client</code>. Przeglądarka przyjmie ciasteczko o takiej nazwie tylko z cechą <code>Secure</code>, tylko od tego samego serwera i tylko dla wszystkich jego adresów naraz. Dzięki temu nikt nie podrzuci jej fałszywego ciasteczka o tej nazwie z innego adresu. Skutek: przeglądarka dołącza to ciasteczko do każdego żądania do tego serwera, ale czytają je tylko adresy logowania, odświeżania i wylogowania.</p>
+
+        <a id="https"></a>
+
+        <h2>HTTPS, czyli szyfrowane połączenie</h2>
+
+        <p>Adres strony zaczyna się od <code>https://</code>. Literka „s” znaczy, że połączenie jest szyfrowane, a sposób szyfrowania nazywa się TLS. Nikt po drodze, na przykład w tej samej sieci Wi-Fi, nie odczyta hasła ani tokenów. Bez szyfrowania tokeny nie miałyby sensu, bo każdy podsłuchujący mógłby je skopiować. Serwer pozwala tylko na nowoczesne wersje szyfrowania: plik <a href="../src/Biblioteka.Api/Hosting/ServerSetup.cs"><code>Hosting/ServerSetup.cs</code></a>, klasa <code>ServerSetup</code>, metoda <code>AddServer</code>.</p>
+
+        <p>Strona tej aplikacji ma adres <code>https://localhost:7443</code>. Słowo <code>localhost</code> znaczy „ten sam komputer”, a 7443 to numer portu, czyli drzwi, przez które serwer słucha.</p>
+
+        <a id="kto-co"></a>
+
+        <h2>Kim jesteś i co ci wolno</h2>
+
+        <p>Przy logowaniu i tokenach ważne są dwa słowa:</p>
+
+        <ul>
+            <li><strong>Uwierzytelnianie</strong> (po angielsku <em>authentication</em>) to sprawdzenie, <strong>kim jesteś</strong>. Tutaj najpierw loginem i hasłem, a potem przy każdym żądaniu przez JWT.</li>
+            <li><strong>Autoryzacja</strong> (po angielsku <em>authorization</em>) to sprawdzenie, <strong>co ci wolno</strong>. Tutaj decyduje o tym rola zapisana w JWT, a u klienta także status.</li>
+        </ul>
+
+        <p>Jak w szkole: portier sprawdza legitymację, czyli kim jesteś. Czy wolno ci wejść do pokoju nauczycielskiego, zależy od tego, czy jesteś uczniem, czy nauczycielem.</p>
+
+        <p>W Bibliotece są trzy role. <strong>Klient</strong> (<code>client</code>) wypożycza i oddaje książki. <strong>Bibliotekarz</strong> (<code>librarian</code>) dodaje książki, widzi klientów i zmienia im status. <strong>Admin</strong> (<code>admin</code>) dodaje i kasuje konta pracowników, zmienia hasła i statusy. Klient ma status: <code>bronze</code>, <code>silver</code>, <code>gold</code> albo <code>platinum</code>. Od statusu zależy, ile książek może mieć naraz: 3, 5, 10 albo 15. Wszystko to opisują <a href="tokeny_jwt_-wymagania_projektu.html">wymagania projektu</a>.</p>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <p>Strony są po angielsku, chyba że przy odnośniku jest napisane inaczej.</p>
+
+        <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">Przegląd HTTP</a> w MDN, czyli w dokumentacji twórców przeglądarek.</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">Kody odpowiedzi HTTP</a> w MDN.</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies">Ciasteczka</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie">nagłówek Set-Cookie</a> w MDN.</li>
+            <li><a href="https://learn.microsoft.com/pl-pl/aspnet/core/security/authentication/">Uwierzytelnianie w ASP.NET Core</a> i <a href="https://learn.microsoft.com/pl-pl/aspnet/core/security/authorization/introduction">autoryzacja w ASP.NET Core</a> w dokumentacji Microsoftu, po polsku.</li>
+            <li><a href="https://pl.wikipedia.org/wiki/JSON">JSON</a> w Wikipedii, po polsku.</li>
+        </ul>
+
+        <p>Dalej: <a href="lekcja_2_po_co_tokeny.html">Lekcja 2. Po co są JWT i refresh tokeny →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

@@ -22,7 +22,7 @@ Wstęp odsyła do konstytucji i mapy dokumentów oraz przypomina, żeby nie zacz
 | 1. Ustal, czego dotyczy zmiana | Znajdź moduł i czytaj tylko jego dokumenty. Gdy prośba kłóci się ze starszym wymaganiem albo z konstytucją, zapytaj użytkownika. |
 | 2. Zapisz prośbę użytkownika | Każda prośba, bez wyjątku, trafia w dwa miejsca: do `requirements.md` i na stronę z wymaganiami w folderze `docs`. To ten sam punkt, słowami użytkownika, z nowym numerem i kotwicą. Do tego wiersz w `traceability.md`. Starych punktów nie przerabiaj. |
 | 3. Popraw dokumenty modułu | Nowy punkt FR i jego wiersz w śledzeniu, plan, decyzja, model danych, kontrakty, zadanie. Przy zmianie uprawnień także dokument o bezpieczeństwie. Gdy zmienia się coś, co opisuje inna strona z folderu `docs`, także jej kontrakt i sama strona. |
-| 4. Napisz test | Opis testu w module 08 i sam test. Najpierw ma się nie udać. |
+| 4. Napisz test | Opis testu w module 08 i sam test. Najpierw ma się nie udać. Wymaganie tylko o dokumentacji nie dostaje nowego testu, a stare testy dokumentacji zostają. |
 | 5. Napisz kod | Najprostszy kod z pełnymi komentarzami. Nowy adres API trafia też do list w `AccessTests` i do kolekcji Postmana. |
 | 6. Sprawdź całość | Skill `sprawdz-projekt`, zaznaczenie zadania, krótka informacja dla użytkownika. Commit tylko na jego prośbę. |
 

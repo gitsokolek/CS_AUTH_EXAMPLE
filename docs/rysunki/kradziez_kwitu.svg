@@ -1,0 +1,63 @@
+<!-- Po co: rysunek „Wykrycie skradzionego kwitu” do lekcji 6. Gdzie i w jakim celu: pokazuje go strona docs/lekcja_6_podróbki.html. Opis jest w specs/001-biblioteka/10-docs/contracts/rysunki/kradziez-kwitu.md. Zmieniaj najpierw tam, a potem tutaj. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="712" viewBox="0 0 760 712" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2328">
+    <!-- Nazwa rysunku. Czytnik ekranu przeczyta ją, gdy ktoś otworzy sam plik. -->
+    <title>Wykrycie skradzionego kwitu</title>
+    <!-- Groty strzałek: pełny dla wywołań i żądań, pusty dla odpowiedzi, czerwone dla oszusta i odmowy. -->
+    <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f4761"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#0f4761" stroke-width="1.5"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b3261e"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#b3261e" stroke-width="1.5"/></marker></defs>
+    <!-- Białe tło całego rysunku. -->
+    <rect x="0" y="0" width="760" height="712" rx="0" fill="#fff" stroke="none"/>
+    <!-- Uczestnik „Złodziej” i jego linia życia: czas płynie w dół. -->
+    <path d="M70 60 V700" fill="none" stroke="#5b6670" stroke-width="1" stroke-dasharray="5 4"/><rect x="22" y="16" width="96" height="44" rx="6" fill="#fbeaea" stroke="#b3261e" stroke-width="1.5"/><text x="70" y="34.9" text-anchor="middle" font-size="12.5"><tspan x="70" dy="0" font-weight="700">Złodziej</tspan><tspan x="70" dy="15" font-size="10.5" fill="#5b6670">ma kopię K1</tspan></text>
+    <!-- Uczestnik „Strona Oli” i jego linia życia: czas płynie w dół. -->
+    <path d="M214 60 V700" fill="none" stroke="#5b6670" stroke-width="1" stroke-dasharray="5 4"/><rect x="164" y="16" width="100" height="44" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="214" y="34.9" text-anchor="middle" font-size="12.5"><tspan x="214" dy="0" font-weight="700">Strona Oli</tspan><tspan x="214" dy="15" font-size="10.5" fill="#5b6670">ma K1</tspan></text>
+    <!-- Uczestnik „Serwer” i jego linia życia: czas płynie w dół. -->
+    <path d="M382 60 V700" fill="none" stroke="#5b6670" stroke-width="1" stroke-dasharray="5 4"/><rect x="307" y="16" width="150" height="44" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="382" y="34.9" text-anchor="middle" font-size="12.5"><tspan x="382" dy="0" font-weight="700">Serwer</tspan><tspan x="382" dy="15" font-size="10.5" fill="#5b6670">strażnik, SessionService</tspan></text>
+    <!-- Uczestnik „Baza danych” i jego linia życia: czas płynie w dół. -->
+    <path d="M540 60 V700" fill="none" stroke="#5b6670" stroke-width="1" stroke-dasharray="5 4"/><rect x="490" y="16" width="100" height="44" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="540" y="34.9" text-anchor="middle" font-size="12.5"><tspan x="540" dy="0" font-weight="700">Baza danych</tspan><tspan x="540" dy="15" font-size="10.5" fill="#5b6670">tabela Sessions</tspan></text>
+    <!-- Uczestnik „Lista zakończonych” i jego linia życia: czas płynie w dół. -->
+    <path d="M680 60 V700" fill="none" stroke="#5b6670" stroke-width="1" stroke-dasharray="5 4"/><rect x="612" y="16" width="136" height="44" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="680" y="34.9" text-anchor="middle" font-size="12.5"><tspan x="680" dy="0" font-weight="700">Lista zakończonych</tspan><tspan x="680" dy="15" font-size="10.5" fill="#5b6670">EndedSessions</tspan></text>
+    <!-- Numer kroku 1 z listy w lekcji. -->
+    <circle cx="20" cy="100" r="11" fill="#0f4761" stroke="none"/><text x="20" y="104.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <!-- Złodziej pierwszy oddaje skradziony kwit. -->
+    <path d="M70 104 H376" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#r)"/><text x="226" y="97" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="226" dy="0">POST …/refresh z K1</tspan></text>
+    <!-- Wywołanie albo żądanie od „Serwer” do „Baza danych”. -->
+    <path d="M382 134 H534" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="461" y="127" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="461" dy="0">podmień skrót K1 na K2</tspan></text>
+    <!-- Odpowiedź od „Baza danych” do „Serwer”. -->
+    <path d="M540 164 H388" fill="none" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/><text x="461" y="157" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="461" dy="0">1 wiersz zmieniony</tspan></text>
+    <!-- Odpowiedź od „Serwer” do „Złodziej”. -->
+    <path d="M382 194 H76" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#q)"/><text x="226" y="187" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="226" dy="0">200: nowy JWT i K2</tspan></text>
+    <!-- Numer kroku 2 z listy w lekcji. -->
+    <circle cx="20" cy="236" r="11" fill="#0f4761" stroke="none"/><text x="20" y="240.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <!-- Strona Oli oddaje ten sam kwit. -->
+    <path d="M214 240 H376" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="298" y="233" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="298" dy="0">POST …/refresh z K1</tspan></text>
+    <!-- Wywołanie albo żądanie od „Serwer” do „Baza danych”. -->
+    <path d="M382 270 H534" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="461" y="263" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="461" dy="0">podmień skrót K1 na nowy</tspan></text>
+    <!-- Odpowiedź od „Baza danych” do „Serwer”. -->
+    <path d="M540 300 H388" fill="none" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/><text x="461" y="293" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="461" dy="0">0 wierszy: jest już skrót K2</tspan></text>
+    <!-- Numer kroku 3 z listy w lekcji. -->
+    <circle cx="20" cy="342" r="11" fill="#0f4761" stroke="none"/><text x="20" y="346.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <!-- „Serwer” robi coś sam u siebie. -->
+    <path d="M382 339 h26 v14 h-20" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#r)"/><text x="414" y="350" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">ostrzeżenie w dzienniku</text>
+    <!-- Wywołanie albo żądanie od „Serwer” do „Baza danych”. -->
+    <path d="M382 384 H534" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#r)"/><text x="461" y="377" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="461" dy="0">skasuj wiersz sesji</tspan></text>
+    <!-- Wywołanie albo żądanie od „Serwer” do „Lista zakończonych”. -->
+    <path d="M382 414 H674" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#r)"/><text x="531" y="407" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="531" dy="0">dopisz numer sesji na 15 s</tspan></text>
+    <!-- Odpowiedź od „Serwer” do „Strona Oli”. -->
+    <path d="M382 444 H220" fill="none" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/><text x="298" y="437" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="298" dy="0">401: zaloguj się ponownie</tspan></text>
+    <!-- Numer kroku 4 z listy w lekcji. -->
+    <circle cx="20" cy="486" r="11" fill="#0f4761" stroke="none"/><text x="20" y="490.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+    <!-- Złodziej próbuje użyć swojego JWT. -->
+    <path d="M70 490 H376" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#r)"/><text x="226" y="483" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="226" dy="0">GET /api/loans z JWT</tspan></text>
+    <!-- Wywołanie albo żądanie od „Serwer” do „Lista zakończonych”. -->
+    <path d="M382 520 H674" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="531" y="513" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="531" dy="0">czy sesja jest na liście?</tspan></text>
+    <!-- Odpowiedź od „Lista zakończonych” do „Serwer”. -->
+    <path d="M680 550 H388" fill="none" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/><text x="531" y="543" text-anchor="middle" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="531" dy="0">tak</tspan></text>
+    <!-- Odpowiedź od „Serwer” do „Złodziej”. -->
+    <path d="M382 580 H76" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#q)"/><text x="226" y="573" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="226" dy="0">401</tspan></text>
+    <!-- Złodziej próbuje użyć swojego kwitu K2. -->
+    <path d="M70 610 H376" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#r)"/><text x="226" y="603" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="226" dy="0">POST …/refresh z K2</tspan></text>
+    <!-- Odpowiedź od „Serwer” do „Złodziej”. -->
+    <path d="M382 640 H76" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#q)"/><text x="226" y="633" text-anchor="middle" font-size="11.5" fill="#b3261e" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><tspan x="226" dy="0">401: tej sesji już nie ma</tspan></text>
+    <!-- Ola loguje się hasłem, którego złodziej nie zna. -->
+    <path d="M214 669 h26 v14 h-20" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="246" y="680" font-size="11.5" fill="#1f2328" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">formularz: Ola podaje hasło</text>
+</svg>

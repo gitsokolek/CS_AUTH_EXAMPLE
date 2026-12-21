@@ -2,7 +2,7 @@
 
 ↑ [Specyfikacja modułu](../spec.md) · [Budowa stron](pages.md) · Dlaczego Ctrl + C: [decyzja R-1007](../research.md)
 
-Pod kreską jest cała treść strony `docs/uruchamianie_i_wyłączanie.html`, słowo w słowo. Jak zamienić ją na HTML, mówi [tabela zamian](pages.md#zamiana-markdownu-na-html). Polecenie, adres i port są takie same jak w [ustawieniach uruchamiania](../../05-hosting/contracts/configuration.md#uruchamianie-propertieslaunchsettingsjson).
+Pod kreską jest cała treść strony `docs/uruchamianie_i_wyłączanie.html`, słowo w słowo. Jak zamienić ją na HTML, mówi [tabela zamian](zamiana.md). Polecenie, adres i port są takie same jak w [ustawieniach uruchamiania](../../05-hosting/contracts/configuration.md#uruchamianie-propertieslaunchsettingsjson).
 
 ---
 

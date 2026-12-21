@@ -72,7 +72,7 @@ Testy bazy danych są razem z testami, które jej używają, bo baza nie ma wła
 
 `ProjectFiles` czyta pliki z dysku, począwszy od folderu, w którym jest `CS_AUTH_EXAMPLE.slnx`. Testy szukają w nich [ustalonych zapisów](data-model.md#zapis-w-dokumentach-który-czytają-testy) i porównują listy. `ProjectFiles.ExpectNone` wypisuje wszystkie problemy naraz, więc widać całą listę rzeczy do poprawienia.
 
-Stronę z folderu `docs` test najpierw dzieli na stały szkielet i treść. Szkielet porównuje z kontraktem, a treść zamienia na Markdown i porównuje linijka po linijce z dokumentem, z którego powstała. Znacznik, którego nie ma w [tabeli zamian](../10-docs/contracts/pages.md#zamiana-markdownu-na-html), zostaje w tekście i test się nie udaje.
+Stronę z folderu `docs` test najpierw dzieli na stały szkielet i treść. Szkielet porównuje z kontraktem, a treść zamienia na Markdown i porównuje linijka po linijce z dokumentem, z którego powstała. Znacznik, którego nie ma w [tabeli zamian](../10-docs/contracts/zamiana.md), zostaje w tekście i test się nie udaje.
 
 ## Zgodność z konstytucją (Constitution Check)
 

@@ -33,6 +33,7 @@ Każda prośba, bez wyjątku, trafia w dwa miejsca: do spec-kit i do HTML-a.
 
 - Opisz go w `specs/001-biblioteka/08-tests/contracts` i dopisz w obu plikach `traceability.md`.
 - Uruchom go. Ma się nie udać, bo kodu jeszcze nie ma.
+- Wymaganie, które dotyczy tylko dokumentacji, nie dostaje nowego testu, bo testy mają testować aplikację (wymaganie 7.6). Testów dokumentacji, które już są, nie zmieniaj.
 
 ## 5. Napisz kod
 
