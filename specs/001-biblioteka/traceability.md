@@ -175,3 +175,7 @@ Każde wymaganie FR ma tu jeden wiersz z testami, które go pilnują. „Ręczni
 | FR-1010 | `ReadmeLeadsToTheDocs` |
 | FR-1011 | `PageMatchesItsDescription`, `EveryRequirementIsTraced` |
 | FR-1012 | `ServerPageTellsTheTruth`, ręcznie: [uruchomienie i wyłączenie serwera](10-docs/quickstart.md#sprawdzenie-ręczne) |
+| FR-1013 | `PageMatchesItsDescription`, `EveryPageIsOneClickFromTheIndex`, `EveryTileOpensItsPage`, `DocsFitOnSmallPhone`, ręcznie: [przegląd lekcji](10-docs/quickstart.md#przegląd-lekcji) |
+| FR-1014 | `EveryLinkWorks` sprawdza, czy pliki z kodem istnieją, a [przegląd lekcji](10-docs/quickstart.md#przegląd-lekcji), czy klasy i metody się zgadzają |
+| FR-1015 | `EveryTagIsExplained`, `EveryLinkWorks`, `EveryFileIsDescribed`, ręcznie: [przegląd lekcji](10-docs/quickstart.md#przegląd-lekcji) |
+| FR-1016 | przegląd: żaden nowy test nie dotyczy lekcji ani rysunków, a testy dokumentacji są bez zmian |

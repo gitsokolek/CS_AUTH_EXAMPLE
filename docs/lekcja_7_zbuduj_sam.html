@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 7 o tokenach JWT i refresh tokenach: zbuduj podobną aplikację (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-7.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 7. Zbuduj podobną aplikację – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 7. Zbuduj podobną aplikację</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Przepis krok po kroku</p>
+        </header>
+
+        <p>Znasz już tokeny od środka. Ta lekcja to przepis na własną aplikację w C# z logowaniem przez JWT i refresh tokeny, na przykład na wypożyczalnię kaset wideo albo sklep internetowy. Każdy krok mówi, co zrobić, po co i gdzie w Bibliotece jest gotowe rozwiązanie. Otwieraj podane pliki: każda linijka ma tam komentarz po polsku.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#zamiana">Co się zmienia, a co zostaje</a></li>
+            <li><a href="#wymagania">Zacznij od listy wymagań</a></li>
+            <li><a href="#serwer">Serwer krok po kroku</a></li>
+            <li><a href="#strona">Strona krok po kroku</a></li>
+            <li><a href="#sprawdz">Jak sprawdzić, że działa</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="zamiana"></a>
+
+        <h2>Co się zmienia, a co zostaje</h2>
+
+        <table aria-label="Co się zmienia, a co zostaje">
+            <thead>
+                <tr><th scope="col">Biblioteka</th><th scope="col">Wypożyczalnia kaset albo sklep internetowy</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>książka</td><td>kaseta albo produkt</td></tr>
+                <tr><td>wypożyczenie</td><td>wypożyczenie kasety albo zamówienie</td></tr>
+                <tr><td>klient, bibliotekarz, admin</td><td>klient, pracownik, admin albo klient, sprzedawca, admin</td></tr>
+                <tr><td>status klienta i limit książek</td><td>status klienta i limit kaset albo status klienta i rabat</td></tr>
+            </tbody>
+        </table>
+
+        <p>Zmieniają się nazwy, role i to, co wolno każdej roli. Część o tokenach zostaje prawie taka sama: konta, hasła, sesje, JWT, kwity i strażnik działają w każdej z tych aplikacji tak samo. Zmieniasz tylko napisy <code>Issuer</code> i <code>Audience</code>, na przykład na <code>wypozyczalnia</code> i <code>wypozyczalnia-api</code>.</p>
+
+        <a id="wymagania"></a>
+
+        <h2>Zacznij od listy wymagań</h2>
+
+        <p>Zanim napiszesz pierwszą linijkę kodu, zapisz, co aplikacja ma robić: jakie są role, co wolno każdej z nich, jak długo działa JWT, a jak długo sesja. Ta aplikacja powstała z takiej listy: <a href="tokeny_jwt_-wymagania_projektu.html">wymagań projektu</a>. Lista pozwala potem sprawdzić, czy niczego nie pominąłeś i czy nie dodałeś niczego zbędnego.</p>
+
+        <a id="serwer"></a>
+
+        <h2>Serwer krok po kroku</h2>
+
+        <ol>
+            <li><strong>Projekt.</strong> Załóż pusty projekt ASP.NET Core poleceniem <code>dotnet new web</code>. Dodaj pakiety <code>Microsoft.AspNetCore.Authentication.JwtBearer</code>, czyli strażnika JWT, i <code>Microsoft.EntityFrameworkCore.Sqlite</code>, czyli bazę danych. Wersje pakietów tej aplikacji są w pliku <a href="../Directory.Packages.props"><code>Directory.Packages.props</code></a>. Jak uruchomić serwer i sprawić, żeby przeglądarka ufała jego certyfikatowi, mówi strona <a href="uruchamianie_i_wyłączanie.html">Uruchamianie i wyłączanie</a>.</li>
+            <li><strong>Ustawienia.</strong> Dodaj sekcję <code>Tokens</code> w pliku <code>appsettings.json</code> i klasę, która sprawdzi jej wartości przy starcie, jak <a href="../src/Biblioteka.Api/Auth/TokenSettings.cs"><code>Auth/TokenSettings.cs</code></a>. W prawdziwej aplikacji JWT żyje zwykle kilka minut. 15 sekund ma sens tylko do nauki.</li>
+            <li><strong>Tabele.</strong> Potrzebne są dwie: konta z loginem, skrótem hasła, rolą i statusem (<a href="../src/Biblioteka.Api/Data/Account.cs"><code>Data/Account.cs</code></a>) oraz sesje z numerem, kontem, skrótem kwitu i końcem sesji (<a href="../src/Biblioteka.Api/Data/Session.cs"><code>Data/Session.cs</code></a>). Do nich dochodzą twoje własne, na przykład kasety i wypożyczenia. Całą bazę opisuje <a href="../src/Biblioteka.Api/Data/LibraryDb.cs"><code>Data/LibraryDb.cs</code></a>. Tabele zakłada przy starcie <a href="../src/Biblioteka.Api/Data/DatabaseSetup.cs"><code>Data/DatabaseSetup.cs</code></a>. Wkłada też do bazy pierwsze konto admina z sekcji <code>FirstAdmin</code> w pliku <code>appsettings.json</code>, bo bez niego nikt nie założyłby kont pracowników.</li>
+            <li><strong>Hasła.</strong> Zapisuj tylko skróty z solą, liczone celowo wolno. Robi to klasa <code>PasswordHasher</code> z ASP.NET Core, ustawiona w metodzie <code>AddTokens</code>. Porównywanie haseł i udawane liczenie przy nieznanym loginie pokazuje <a href="../src/Biblioteka.Api/Auth/PasswordService.cs"><code>Auth/PasswordService.cs</code></a>.</li>
+            <li><strong>Klucz i strażnik.</strong> Wylosuj klucz z 32 bajtów i ustaw strażnika tak jak <a href="../src/Biblioteka.Api/Auth/TokensSetup.cs"><code>Auth/TokensSetup.cs</code></a>, metody <code>AddTokens</code> i <code>ConfigureJwt</code>: tylko metoda <code>HS256</code>, tylko typ <code>at+jwt</code>, twój wystawca i odbiorca, czas bez tolerancji, lista zakończonych sesji w <code>OnTokenValidated</code> i zasada „każdy adres wymaga zalogowania, chyba że powiesz inaczej” (<code>SetFallbackPolicy</code>). Ustawienie <code>MapInboundClaims = false</code> zostawia nazwy napisów takie, jak w JWT, na przykład <code>role</code>.</li>
+            <li><strong>JWT.</strong> Napisz klasę, która robi bilet z danych konta i numeru sesji, jak <a href="../src/Biblioteka.Api/Auth/JwtIssuer.cs"><code>Auth/JwtIssuer.cs</code></a>, metoda <code>Create</code>. Na bilet wpisuj tylko to, czego serwer potrzebuje przy każdym żądaniu. Żadnych tajemnic.</li>
+            <li><strong>Sesje i kwity.</strong> To najważniejsza klasa całego przepisu: <a href="../src/Biblioteka.Api/Auth/SessionService.cs"><code>Auth/SessionService.cs</code></a>. <code>StartAsync</code> zapisuje sesję i robi kwit, <code>RefreshAsync</code> wymienia kwit jednym poleceniem bazy z warunkiem „skrót wciąż ten sam”, a <code>EndAsync</code> i <code>EndAllAsync</code> kończą sesje. Do tego lista zakończonych sesji: <a href="../src/Biblioteka.Api/Auth/EndedSessions.cs"><code>Auth/EndedSessions.cs</code></a>.</li>
+            <li><strong>Ciasteczko.</strong> Kwit wysyłaj w ciasteczku, którego nazwa zaczyna się od <code>__Host-</code>, z cechami <code>HttpOnly</code>, <code>Secure</code> i <code>SameSite=Strict</code>, ze ścieżką <code>/</code> i z datą końca sesji, jak <a href="../src/Biblioteka.Api/Auth/RefreshCookie.cs"><code>Auth/RefreshCookie.cs</code></a>.</li>
+            <li><strong>HTTPS.</strong> Serwer słucha tylko pod adresem <code>https://</code> (plik <a href="../src/Biblioteka.Api/Properties/launchSettings.json"><code>Properties/launchSettings.json</code></a>) i pozwala tylko na nowoczesne szyfrowanie: <a href="../src/Biblioteka.Api/Hosting/ServerSetup.cs"><code>Hosting/ServerSetup.cs</code></a>, metoda <code>AddServer</code>. Do każdej odpowiedzi dokłada nagłówki bezpieczeństwa, w tym CSP: <a href="../src/Biblioteka.Api/Hosting/ServerPipeline.cs"><code>Hosting/ServerPipeline.cs</code></a>, metoda <code>UseSecurityHeaders</code>.</li>
+            <li><strong>Adresy logowania.</strong> Logowanie, odświeżanie i wylogowanie dla każdej roli są w <a href="../src/Biblioteka.Api/Auth/AuthEndpoints.cs"><code>Auth/AuthEndpoints.cs</code></a>. Logowanie ma licznik prób (<a href="../src/Biblioteka.Api/Hosting/LoginRateLimit.cs"><code>Hosting/LoginRateLimit.cs</code></a>) i jedną odpowiedź na każdy błąd. Odświeżanie i wylogowanie mają filtr <code>SameOriginFilter</code>. Tam są też zakładanie konta klienta i zmiana własnego hasła.</li>
+            <li><strong>Uprawnienia.</strong> Każdy adres dostaje listę ról przez <code>RequireRole</code>, jak w <a href="../src/Biblioteka.Api/Books/LoanEndpoints.cs"><code>Books/LoanEndpoints.cs</code></a>. Numer konta i status bierz z JWT (<a href="../src/Biblioteka.Api/Auth/CurrentUser.cs"><code>Auth/CurrentUser.cs</code></a>), nigdy z treści żądania. Inaczej klient wpisałby w żądanie cudzy numer konta albo lepszy status.</li>
+            <li><strong>Kończenie sesji.</strong> Przy zmianie hasła i usunięciu konta zakończ wszystkie sesje tego konta, jak <a href="../src/Biblioteka.Api/Accounts/AccountService.cs"><code>Accounts/AccountService.cs</code></a>.</li>
+            <li><strong>Kolejność.</strong> W pliku <a href="../src/Biblioteka.Api/Program.cs"><code>Program.cs</code></a> kolejność ma znaczenie: najpierw dziennik, nagłówki bezpieczeństwa i pliki strony, potem <code>UseAuthentication</code>, licznik prób i <code>UseAuthorization</code>, a na końcu adresy. Strażnik musi stać przed adresami, które chroni.</li>
+        </ol>
+
+        <a id="strona"></a>
+
+        <h2>Strona krok po kroku</h2>
+
+        <ol>
+            <li><strong>Jedna klasa do rozmów z serwerem</strong>, jak <code>Session</code> w pliku <a href="../src/Biblioteka.Api/wwwroot/js/session.js"><code>js/session.js</code></a>. Trzyma JWT w prywatnym polu i dokłada go w nagłówku <code>Authorization</code> (metoda <code>#send</code>). Po kodzie 401 raz odświeża bilet i powtarza żądanie (metoda <code>call</code>).</li>
+            <li><strong>Odświeżanie w kolejce.</strong> Metoda <code>refresh</code> używa <code>navigator.locks</code>, żeby dwie karty nie oddały tego samego kwitu.</li>
+            <li><strong>Powrót do sesji.</strong> Zaraz po otwarciu strony spróbuj odświeżyć JWT, jak metoda <code>init</code> w pliku <a href="../src/Biblioteka.Api/wwwroot/js/app.js"><code>js/app.js</code></a>. Dzięki temu klawisz F5 nie wylogowuje.</li>
+            <li><strong>Wylogowanie.</strong> Wyślij żądanie do <code>/logout</code>, a JWT zapomnij w części <code>finally</code>, czyli nawet wtedy, gdy serwer nie odpowie.</li>
+            <li><strong>Napisy z JWT tylko do pokazania.</strong> Strona może je odczytać, jak <a href="../src/Biblioteka.Api/wwwroot/js/jwt.js"><code>js/jwt.js</code></a>, ale nie sprawdzi podpisu, bo nie zna klucza. Decyzje podejmuje serwer.</li>
+        </ol>
+
+        <p>Zegar, który w Bibliotece odświeża bilet zaraz po jego końcu, jest po to, żeby odświeżanie było widać. W twojej aplikacji wystarczy odświeżanie po kodzie 401 z punktu 1.</p>
+
+        <a id="sprawdz"></a>
+
+        <h2>Jak sprawdzić, że działa</h2>
+
+        <p>Napisz testy, które zachowują się jak użytkownik i jak oszust. Wzory są w folderze <a href="../tests/Biblioteka.Tests/Auth"><code>tests/Biblioteka.Tests/Auth</code></a>:</p>
+
+        <ul>
+            <li>dobre hasło daje JWT i bezpieczne ciasteczko: <code>RefreshTokenIsHiddenInSafeCookie</code>;</li>
+            <li>zły login i złe hasło dają tę samą odpowiedź: <code>WrongPasswordAndUnknownLoginGiveTheSameAnswer</code>;</li>
+            <li>JWT działa 15 sekund i ani chwili dłużej: <code>JwtWorksForFifteenSeconds</code>;</li>
+            <li>podróbki nie przechodzą: <code>ForgedJwtIsRejected</code>;</li>
+            <li>kwit daje nowy JWT, a jego drugie użycie kończy sesję: <code>ExpiredJwtCanBeRefreshed</code> i <code>StolenRefreshTokenEndsTheSession</code>;</li>
+            <li>wylogowanie zatrzymuje oba tokeny: <code>LogoutStopsBothTokensAtOnce</code>;</li>
+            <li>za dużo prób daje kod 429: <code>TooManyAttemptsAreStopped</code>;</li>
+            <li>żądanie z cudzej strony daje kod 403: <code>ForeignSiteIsBlocked</code>.</li>
+        </ul>
+
+        <p>Testy nie czekają naprawdę 15 sekund. Serwer bierze czas z <code>TimeProvider</code>, a testy podmieniają go na zegar <code>FakeTimeProvider</code>, który przesuwają do przodu jednym poleceniem. Pokazuje to plik <a href="../tests/Biblioteka.Tests/Tools/TestApp.cs"><code>TestApp.cs</code></a>. Wszystkie testy uruchamia polecenie <code>dotnet test --solution CS_AUTH_EXAMPLE.slnx</code>.</p>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <ul>
+            <li><a href="https://learn.microsoft.com/pl-pl/aspnet/core/fundamentals/minimal-apis">Minimal API w ASP.NET Core</a>, czyli sposób pisania adresów użyty w tej aplikacji. Po polsku.</li>
+            <li><a href="https://learn.microsoft.com/pl-pl/dotnet/api/microsoft.identitymodel.jsonwebtokens.jsonwebtokenhandler">JsonWebTokenHandler</a>, czyli klasa, która robi i sprawdza JWT. Po polsku.</li>
+            <li><a href="https://asvs.owasp.org/">OWASP ASVS</a>: lista wymagań dla bezpiecznych aplikacji. Po angielsku.</li>
+        </ul>
+
+        <p><a href="lekcja_6_podróbki.html">← Lekcja 6</a> · Dalej: <a href="lekcja_8_sprawdzian.html">Lekcja 8. Częste błędy i sprawdzian →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

@@ -46,6 +46,7 @@ Każde wymaganie użytkownika ma tu jeden wiersz: gdzie jest opisane dokładniej
 | [7.3](requirements.md#p7-3) | [konstytucja IV](../.specify/memory/constitution.md#iv-każda-linijka-wyjaśniona) | `EveryStatementIsExplained`, `EveryTagIsExplained`, `EveryMethodSaysWhyAndWhere` |
 | [7.4](requirements.md#p7-4) | [konstytucja IV](../.specify/memory/constitution.md#iv-każda-linijka-wyjaśniona), [słowniczek](glossary.md) | przegląd: czy zrozumie to uczeń |
 | [7.5](requirements.md#p7-5) | [08-tests](001-biblioteka/08-tests/spec.md) | `TestsMatchTheirDescriptions` i [psucie kodu na próbę](001-biblioteka/08-tests/research.md) |
+| [7.6](requirements.md#p7-6) | [decyzja R-1011](001-biblioteka/10-docs/research.md#r-1011-lekcje-bez-nowych-testów) | przegląd: lekcje i rysunki nie mają własnych testów, a testy dokumentacji, które już były, zostały bez zmian |
 | [8.1](requirements.md#p8-1) | [mapa dokumentów](README.md#co-jest-w-każdym-folderze) | `EveryModuleHasAllDocuments` |
 | [8.2](requirements.md#p8-2) | [mapa dokumentów](README.md#trzy-piętra) | `DocumentsAreShort`, `EveryDocumentCanBeReached`, `EveryLinkWorks` |
 | [8.3](requirements.md#p8-3) | [jak odtworzyć projekt](README.md#jak-odtworzyć-projekt-od-zera) | `CodeMatchesItsContracts`, `EveryMessageIsDescribed`, `EveryFileIsDescribed` i reszta testów z folderu `Project` |
@@ -65,3 +66,4 @@ Każde wymaganie użytkownika ma tu jeden wiersz: gdzie jest opisane dokładniej
 | [10.9](requirements.md#p10-9) | [decyzja R-1006](001-biblioteka/10-docs/research.md) | `ReadmeLeadsToTheDocs` |
 | [10.10](requirements.md#p10-10) | zastąpione przez [10.11](requirements.md#p10-11) | `PageMatchesItsDescription`: w instrukcji Postmana jest już tylko odnośnik |
 | [10.11](requirements.md#p10-11) | [treść strony o serwerze](001-biblioteka/10-docs/contracts/uruchamianie.md) | `ServerPageTellsTheTruth`, `EveryPageIsOneClickFromTheIndex` i ręcznie: [uruchomienie i wyłączenie serwera](001-biblioteka/10-docs/quickstart.md#sprawdzenie-ręczne) |
+| [10.12](requirements.md#p10-12) | [treść lekcji](001-biblioteka/10-docs/contracts/lekcja-1.md), [rysunki](001-biblioteka/10-docs/contracts/rysunki.md) | `PageMatchesItsDescription`, `EveryPageIsOneClickFromTheIndex`, `EveryTileOpensItsPage`, `DocsFitOnSmallPhone`, `EveryTagIsExplained`, `EveryLinkWorks` i ręcznie: [przegląd lekcji](001-biblioteka/10-docs/quickstart.md#przegląd-lekcji) |

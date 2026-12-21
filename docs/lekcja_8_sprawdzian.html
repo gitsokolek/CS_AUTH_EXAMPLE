@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 8 o tokenach JWT i refresh tokenach: częste błędy i sprawdzian (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-8.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 8. Częste błędy i sprawdzian – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 8. Częste błędy i sprawdzian</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Sprawdź, czy wszystko rozumiesz</p>
+        </header>
+
+        <p>Ta lekcja zbiera błędy, które często zdarzają się przy tokenach, i pytania, na które odpowie każdy, kto zrozumiał lekcje od 1 do 7. Przy każdym błędzie jest napisane, jak unika go Biblioteka.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#bledy">Częste błędy</a></li>
+            <li><a href="#pytania">Pytania sprawdzające</a></li>
+            <li><a href="#odpowiedzi">Odpowiedzi</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="bledy"></a>
+
+        <h2>Częste błędy</h2>
+
+        <ol>
+            <li><strong>JWT w <code>localStorage</code>.</strong> Odczyta go stamtąd każdy skrypt na stronie, także przemycony. Biblioteka trzyma JWT w prywatnym polu klasy <code>Session</code> w pliku <a href="../src/Biblioteka.Api/wwwroot/js/session.js"><code>js/session.js</code></a>.</li>
+            <li><strong>Długi JWT bez odświeżania.</strong> Złodziej ma bilet na długo, a nowa rola czeka do jego końca. Tutaj bilet żyje 15 sekund, a następny daje kwit.</li>
+            <li><strong>Zostawiona tolerancja czasu.</strong> Strażnik ASP.NET Core sam z siebie przedłuża każdy bilet o 5 minut. Biblioteka sprawdza czas sama, metodą <code>IsWithin</code> w pliku <a href="../src/Biblioteka.Api/Auth/TokensSetup.cs"><code>Auth/TokensSetup.cs</code></a>.</li>
+            <li><strong>Brak listy dozwolonych metod podpisu.</strong> Wtedy może przejść bilet z <code>"alg": "none"</code>, czyli bez podpisu. Tutaj lista <code>ValidAlgorithms</code> ma tylko <code>HS256</code>.</li>
+            <li><strong>Klucz zapisany w pliku z kodem.</strong> Kto zobaczy kod, ten podrobi każdy bilet. Tutaj klucz jest losowany przy starcie i żyje tylko w pamięci serwera.</li>
+            <li><strong>Zwykłe losowanie zamiast bezpiecznego.</strong> Liczby z klasy <code>Random</code> da się przewidzieć, więc złodziej mógłby odgadnąć kwit. Tutaj kwit i klucz pochodzą z <code>RandomNumberGenerator</code>.</li>
+            <li><strong>Kwit zapisany w bazie wprost.</strong> Złodziej bazy miałby wszystkie kwity. Tutaj baza ma tylko skrót SHA-256 kwitu.</li>
+            <li><strong>Kwit, który działa wiele razy.</strong> Wtedy kradzieży nie widać. Tutaj każdy kwit działa raz, a drugie użycie kończy sesję.</li>
+            <li><strong>Wymiana kwitu w dwóch krokach.</strong> Gdy serwer najpierw czyta skrót, a potem go zapisuje, dwa żądania w tej samej chwili przejdą oba. Tutaj wymiana to jedno polecenie bazy z warunkiem (<code>ExecuteUpdateAsync</code> w pliku <a href="../src/Biblioteka.Api/Auth/SessionService.cs"><code>Auth/SessionService.cs</code></a>).</li>
+            <li><strong>Ciasteczko bez <code>HttpOnly</code>, <code>Secure</code> i <code>SameSite</code>.</strong> Kwit dałoby się wtedy ukraść skryptem, podsłuchać albo użyć z cudzej strony. Tutaj ma wszystkie trzy cechy: <a href="../src/Biblioteka.Api/Auth/RefreshCookie.cs"><code>Auth/RefreshCookie.cs</code></a>.</li>
+            <li><strong>Różne odpowiedzi na zły login i złe hasło.</strong> Zgadujący pozna, jakie loginy istnieją. Tutaj odpowiedź zawsze brzmi „Zły login lub hasło.”.</li>
+            <li><strong>Tajemnice w JWT.</strong> Każdy przeczyta treść biletu. Tutaj są w niej tylko numery, login, rola i status.</li>
+            <li><strong>Tokeny i hasła w dzienniku serwera.</strong> Kto czyta dziennik, ten przejąłby konto. Tutaj dziennik zapisuje metodę, adres, kod odpowiedzi, numer konta i adres IP, ale nigdy tokenów ani haseł: <a href="../src/Biblioteka.Api/Hosting/ServerPipeline.cs"><code>Hosting/ServerPipeline.cs</code></a>, metoda <code>UseAuditLog</code>.</li>
+            <li><strong>Uprawnienia sprawdzane tylko na stronie.</strong> Schowany przycisk nie zamyka adresu, bo żądanie można wysłać z pominięciem strony, na przykład Postmanem. Tutaj każdy adres ma <code>RequireRole</code> na serwerze.</li>
+            <li><strong>Prawdziwe tokeny wklejane do stron w internecie</strong>, na przykład do dekoderów JWT. Taka strona może je zapisać i użyć. Napisy z JWT pokaże ci bez internetu ramka „Twój JWT”.</li>
+        </ol>
+
+        <a id="pytania"></a>
+
+        <h2>Pytania sprawdzające</h2>
+
+        <ol>
+            <li>Czym różni się uwierzytelnianie od autoryzacji?</li>
+            <li>Z jakich trzech części składa się JWT i która z nich jest tajna?</li>
+            <li>Dlaczego klient nie zostanie adminem, gdy zmieni rolę w swoim JWT?</li>
+            <li>Dlaczego JWT działa tylko 15 sekund, a sesja trwa 30 minut?</li>
+            <li>Dlaczego JWT leży w pamięci strony, a kwit w ciasteczku <code>HttpOnly</code>?</li>
+            <li>Co się stanie, gdy złodziej i właściciel oddadzą ten sam kwit?</li>
+            <li>Po co lista zakończonych sesji, skoro wylogowanie kasuje wiersz sesji z bazy?</li>
+            <li>Dlaczego odświeżanie sprawdza, z jakiej strony przyszło żądanie, a pobieranie listy książek nie?</li>
+            <li>Kiedy klient zobaczy nowy status, który nadał mu bibliotekarz?</li>
+            <li>Co dzieje się z tokenami, gdy serwer uruchomi się ponownie?</li>
+        </ol>
+
+        <a id="odpowiedzi"></a>
+
+        <h2>Odpowiedzi</h2>
+
+        <ol>
+            <li>Uwierzytelnianie sprawdza, kim jesteś, a autoryzacja, co ci wolno. Tutaj pierwsze robią hasło i JWT, a drugie rola i status z JWT. Więcej w lekcji 1.</li>
+            <li>Nagłówek, treść i podpis. Żadna nie jest tajna: dwie pierwsze każdy odczyta, a podpis każdy zobaczy. Tajny jest tylko klucz, którym serwer liczy podpis. Więcej w lekcji 2.</li>
+            <li>Podpis pasował do starej treści. Nowego podpisu klient nie policzy, bo nie zna klucza, więc strażnik odpowie kodem 401. Więcej w lekcjach 2 i 6.</li>
+            <li>Wydanego JWT nie da się cofnąć, więc żyje krótko. Kwit można cofnąć w każdej chwili, bo serwer ma jego skrót w bazie, więc sesja może trwać dłużej. Po 30 minutach i tak trzeba znowu podać hasło. Więcej w lekcjach 2 i 3.</li>
+            <li>Strona musi znać JWT, bo sama wpisuje go do nagłówka <code>Authorization</code>. Kwitu strona nie potrzebuje: przeglądarka sama dołącza ciasteczko do żądań do serwera, więc kwit może być schowany przed skryptami. Więcej w lekcjach 2 i 3.</li>
+            <li>Kto odda go pierwszy, dostanie nowe tokeny. Drugie użycie serwer wykryje i zakończy całą sesję, więc tokeny obu przestaną działać, a właściciel zaloguje się hasłem. Więcej w lekcji 6.</li>
+            <li>Skasowany wiersz zatrzymuje kwit, ale nie JWT, bo strażnik nie zagląda do bazy. Lista zatrzymuje JWT przez te 15 sekund, przez które mógłby jeszcze działać. Więcej w lekcjach 3 i 6.</li>
+            <li>Tylko odświeżanie i wylogowanie działają na samym ciasteczku, a przeglądarka dokłada ciasteczka sama, także do żądań z cudzych stron. Lista książek wymaga JWT w nagłówku, a cudza strona go nie zna. Więcej w lekcji 6.</li>
+            <li>Status to napis na bilecie. Nowy status trafi na następny bilet, a ten przyjdzie najpóźniej po 15 sekundach. Więcej w lekcjach 3 i 5.</li>
+            <li>Serwer losuje nowy klucz, więc podpisy starych JWT przestają pasować. Baza leży w pamięci, więc po starcie jest pusta i stare kwity nie mają sesji. Trzeba zalogować się ponownie. Więcej w lekcji 3.</li>
+        </ol>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <p>Strony są po angielsku.</p>
+
+        <ul>
+            <li><a href="https://top10.owasp.org/">OWASP Top 10</a>: dziesięć najgroźniejszych rodzajów błędów w aplikacjach internetowych.</li>
+            <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html">HTML5 Security Cheat Sheet</a> od OWASP: między innymi dlaczego nie trzymać tokenów w <code>localStorage</code>.</li>
+        </ul>
+
+        <p><a href="lekcja_7_zbuduj_sam.html">← Lekcja 7</a> · Od początku: <a href="lekcja_1_podstawy.html">Lekcja 1. Przeglądarka, serwer i rozmowa między nimi →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

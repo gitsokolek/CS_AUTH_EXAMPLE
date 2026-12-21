@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 6 o tokenach JWT i refresh tokenach: podróbki, kradzieże i unieważnianie (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-6.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 6. Podróbki, kradzieże i unieważnianie – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 6. Podróbki, kradzieże i unieważnianie</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">W aplikacji: obrona przed oszustami</p>
+        </header>
+
+        <p>Bilet do kina można podrobić, przerobić albo ukraść. Z tokenami jest tak samo. Ta lekcja pokazuje, kto i po co mógłby to robić, kiedy i jak serwer to wykrywa i jak tokeny przestają działać.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#po-co">Kto i po co oszukuje</a></li>
+            <li><a href="#straznik">Strażnik sprawdza każdy JWT</a></li>
+            <li><a href="#podrobiony">Podrobiony albo przerobiony JWT</a></li>
+            <li><a href="#skradziony-jwt">Prawdziwy JWT w cudzych rękach</a></li>
+            <li><a href="#kwit">Podrobiony albo skradziony kwit</a></li>
+            <li><a href="#cudza-strona">Żądanie z cudzej strony</a></li>
+            <li><a href="#uniewaznianie">Unieważnianie krok po kroku</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="po-co"></a>
+
+        <h2>Kto i po co oszukuje</h2>
+
+        <p>Każdy klient widzi swój JWT w ramce „Twój JWT”. Kusi więc, żeby go przerobić:</p>
+
+        <ul>
+            <li>klient chce mieć rolę <code>admin</code>, żeby zmieniać hasła i statusy, tak jak ktoś, kto dopisuje sobie na bilecie „obsługa”;</li>
+            <li>klient chce mieć status <code>platinum</code>, żeby wypożyczyć 15 książek zamiast 3, tak jak ktoś, kto poprawia na bilecie „ulgowy” na „VIP”;</li>
+            <li>ktoś chce przesunąć godzinę <code>exp</code>, żeby bilet działał dłużej, tak jak ktoś, kto poprawia datę na bilecie miesięcznym;</li>
+            <li>ktoś chce wpisać cudzy numer konta w <code>sub</code>, żeby udawać inną osobę.</li>
+        </ul>
+
+        <p>Inni wolą ukraść prawdziwy token. Na każdą z tych prób aplikacja ma zabezpieczenie, a na większość także test, który je sprawdza.</p>
+
+        <a id="straznik"></a>
+
+        <h2>Strażnik sprawdza każdy JWT</h2>
+
+        <p><a href="rysunki/straznik.svg"><img src="rysunki/straznik.svg" alt="Schemat blokowy strażnika: najpierw pytania o nagłówek Authorization, odczytanie JWT, podpis, napisy i listę zakończonych sesji, potem o to, czy adres wpuszcza gości i czy rola pasuje. Bez ważnego JWT adres dla zalogowanych daje 401, a zła rola 403." /></a></p>
+
+        <p><em>Rysunek 1.</em> Co strażnik sprawdza przy każdym żądaniu. Romb to pytanie, a prostokąt to czynność. Kliknij rysunek, żeby zobaczyć go w pełnym rozmiarze.</p>
+
+        <p>Strażnik działa, zanim żądanie dotrze do kodu, który robi coś z książkami albo kontami. Plik <a href="../src/Biblioteka.Api/Program.cs"><code>Program.cs</code></a> włącza go poleceniami <code>UseAuthentication</code> (kim jesteś) i <code>UseAuthorization</code> (co ci wolno), a reguły ustawia <a href="../src/Biblioteka.Api/Auth/TokensSetup.cs"><code>Auth/TokensSetup.cs</code></a>:</p>
+
+        <ol>
+            <li><strong>Czy jest bilet?</strong> Bez nagłówka <code>Authorization: Bearer …</code> z adresów API wpuszczane są tylko adresy logowania, odświeżania, wylogowania i zakładania konta. Wszystkie inne wymagają zalogowania, bo tak każe <code>SetFallbackPolicy</code> w metodzie <code>AddTokens</code>.</li>
+            <li><strong>Czy da się go odczytać?</strong> Trzy części oddzielone kropkami, a w nich poprawny Base64url i JSON.</li>
+            <li><strong>Czy podpis się zgadza?</strong> Metoda podpisu musi być <code>HS256</code> (<code>ValidAlgorithms</code>), a podpis musi pasować do klucza serwera (<code>IssuerSigningKey</code>).</li>
+            <li><strong>Czy napisy się zgadzają?</strong> <code>typ</code> równy <code>at+jwt</code> (<code>ValidTypes</code>), <code>iss</code> równy <code>biblioteka</code> (<code>ValidIssuer</code>), <code>aud</code> równy <code>biblioteka-api</code> (<code>ValidAudience</code>) oraz <code>nbf</code> ≤ teraz &lt; <code>exp</code> (metoda <code>IsWithin</code>).</li>
+            <li><strong>Czy sesja trwa?</strong> Zdarzenie <code>OnTokenValidated</code> w metodzie <code>ConfigureJwt</code> sprawdza, czy numeru <code>sid</code> nie ma na liście zakończonych sesji (<code>EndedSessions</code>).</li>
+            <li><strong>Czy rola pasuje do adresu?</strong> Metoda <code>RequireRole</code> mówi, które role wpuszczać pod dany adres. Na przykład <code>/api/admin</code> wpuszcza tylko admina: <a href="../src/Biblioteka.Api/Accounts/AdminEndpoints.cs"><code>Accounts/AdminEndpoints.cs</code></a>.</li>
+        </ol>
+
+        <p>Gdy adres wymaga zalogowania, a któreś z pytań od 1 do 5 dostanie odpowiedź „nie”, serwer odpowiada kodem 401, czyli „nie wiem, kim jesteś”. Zła rola daje kod 403 i słowa „Twoja rola na to nie pozwala.”.</p>
+
+        <a id="podrobiony"></a>
+
+        <h2>Podrobiony albo przerobiony JWT</h2>
+
+        <table aria-label="Podrobiony albo przerobiony JWT">
+            <thead>
+                <tr><th scope="col">Oszustwo</th><th scope="col">Co je zatrzymuje</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>zmiana roli, statusu, <code>exp</code> albo <code>sub</code> w treści</td><td>podpis pasował do starej treści, więc teraz się nie zgadza</td></tr>
+                <tr><td>własny bilet podpisany zgadniętym kluczem</td><td>klucza nie da się zgadnąć: ma 2 do potęgi 256 możliwości</td></tr>
+                <tr><td>bilet bez podpisu, z <code>"alg": "none"</code></td><td>strażnik przyjmuje tylko <code>HS256</code></td></tr>
+                <tr><td>bilet innego wystawcy albo dla innego programu</td><td>napisy <code>iss</code> i <code>aud</code></td></tr>
+                <tr><td>inny rodzaj tokena</td><td>napis <code>typ</code></td></tr>
+                <tr><td>bilet bez daty końca, bez daty początku albo z przyszłości</td><td>metoda <code>IsWithin</code></td></tr>
+            </tbody>
+        </table>
+
+        <p>Klucz to 32 losowe bajty. Nawet milion milionów prób na sekundę nie wystarczyłby, żeby go zgadnąć przez czas o wiele dłuższy niż wiek Wszechświata. Bilet bez podpisu to stary podstęp: niektóre źle ustawione serwery wierzyły napisowi <code>"alg": "none"</code> i nie sprawdzały podpisu wcale.</p>
+
+        <p>Te próby naprawdę wykonują testy z pliku <a href="../tests/Biblioteka.Tests/Auth/JwtTests.cs"><code>JwtTests.cs</code></a>. Test <code>ForgedJwtIsRejected</code> robi osiem podróbek, <code>ChangedRoleBreaksTheSignature</code> zamienia rolę <code>client</code> na <code>admin</code>, a <code>OnlyOneSigningMethodIsAllowed</code> sprawdza, że strażnik zna tylko jedną metodę podpisu.</p>
+
+        <a id="skradziony-jwt"></a>
+
+        <h2>Prawdziwy JWT w cudzych rękach</h2>
+
+        <p>Skradziony JWT jest prawdziwy, więc strażnik go przepuści, bo bilet jest na okaziciela. Dlatego aplikacja utrudnia kradzież i skraca czas, przez który łup jest coś wart:</p>
+
+        <ul>
+            <li><strong>HTTPS</strong>: nikt nie podsłucha biletu po drodze.</li>
+            <li><strong>Pamięć strony</strong>: JWT nie leży w <code>localStorage</code>, skąd mógłby go odczytać każdy skrypt, i znika po zamknięciu karty.</li>
+            <li><strong>Nagłówek CSP</strong>, czyli zasady bezpieczeństwa treści: przeglądarka uruchamia tylko skrypty z plików naszego serwera, a nie te wklejone w treść strony ani pobrane z cudzych serwerów. Ustawia go <a href="../src/Biblioteka.Api/Hosting/ServerPipeline.cs"><code>Hosting/ServerPipeline.cs</code></a>, metoda <code>UseSecurityHeaders</code>.</li>
+            <li><strong>15 sekund życia</strong>: po tym czasie bilet nic nie jest wart.</li>
+            <li><strong>Lista zakończonych sesji</strong>: po wylogowaniu bilet przestaje działać od razu, a nie dopiero po 15 sekundach.</li>
+            <li><strong>Rola z biletu</strong>: nawet prawdziwy bilet klienta nie otworzy adresów admina.</li>
+        </ul>
+
+        <a id="kwit"></a>
+
+        <h2>Podrobiony albo skradziony kwit</h2>
+
+        <p>Podrobić kwitu się nie da. Jego losowa część to 32 bajty, a serwer porównuje jej skrót ze skrótem zapisanym w bazie. Kwit klienta nie działa też pod adresem odświeżania admina, bo <code>SessionService.RefreshAsync</code> szuka sesji tylko wśród kont tej roli. Kwit z prawdziwym numerem sesji, ale z inną losową częścią, serwer traktuje tak jak zużyty kwit i kończy sesję. Lepiej wylogować kogoś niepotrzebnie, niż wpuścić złodzieja.</p>
+
+        <p>Kwit leży w ciasteczku <code>HttpOnly</code>, więc nie odczyta go żaden skrypt. Może go jednak skopiować ktoś, kto siedzi przy odblokowanym komputerze i otworzy narzędzia F12, albo szkodliwy program, który czyta pliki przeglądarki. Wtedy działa wykrywanie kopii.</p>
+
+        <p><a href="rysunki/kradziez_kwitu.svg"><img src="rysunki/kradziez_kwitu.svg" alt="Diagram sekwencji UML: złodziej pierwszy oddaje skradziony kwit i dostaje nowe tokeny. Potem strona Oli oddaje ten sam kwit. Serwer widzi drugie użycie, kończy sesję, a tokeny złodzieja przestają działać." /></a></p>
+
+        <p><em>Rysunek 2.</em> Wykrycie skradzionego kwitu w języku UML. Ola i złodziej mają ten sam kwit, nazwany tu K1.</p>
+
+        <ol>
+            <li>Złodziej oddaje K1 pierwszy. Serwer wymienia go na nowy bilet i nowy kwit K2, bo nie wie jeszcze o kradzieży.</li>
+            <li>Po chwili strona Oli też oddaje K1. W bazie jest już skrót K2, więc podmiana skrótu w metodzie <code>RefreshAsync</code> zmienia zero wierszy.</li>
+            <li>Kwit, którego użyto drugi raz, ma co najmniej dwóch właścicieli. Serwer nie wie, który z nich to złodziej, więc kończy całą sesję: kasuje jej wiersz i wpisuje jej numer na listę zakończonych sesji. Do dziennika serwera trafia ostrzeżenie „Refresh token użyty drugi raz. Kończę sesję konta …”.</li>
+            <li>Bilet złodzieja od razu przestaje działać, a jego K2 nie ma już sesji. Ola widzi formularz logowania i loguje się hasłem, którego złodziej nie zna.</li>
+        </ol>
+
+        <p>Gdyby pierwsza była Ola, złodziej zostałby złapany przy swoim pierwszym podejściu i nie dostałby nic, a Ola musiałaby zalogować się ponownie. Bez wymiany kwitu przy każdym użyciu złodziej mógłby po cichu korzystać z niego do końca sesji. Sprawdzają to testy <code>StolenRefreshTokenEndsTheSession</code>, <code>BrokenRefreshTokenIsRejected</code> i <code>RefreshTokenWorksOnlyForItsRole</code> z pliku <a href="../tests/Biblioteka.Tests/Auth/RefreshTests.cs"><code>RefreshTests.cs</code></a>. Test <code>ParallelRefreshesSucceedOnlyOnce</code> pilnuje, żeby dwa jednoczesne żądania z tym samym kwitem nie przeszły oba, a test <code>DatabaseKeepsOnlyTheHash</code>, żeby w bazie był tylko skrót kwitu.</p>
+
+        <a id="cudza-strona"></a>
+
+        <h2>Żądanie z cudzej strony</h2>
+
+        <p>Wyobraź sobie stronę z grą, która ukrywa przycisk wysyłający żądanie <code>POST https://localhost:7443/api/auth/client/logout</code>. Przeglądarka sama dokłada ciasteczka, więc taka strona mogłaby po cichu wysłać żądanie w twoim imieniu, na przykład wylogować cię w środku pracy. Ten atak nazywa się CSRF. Dotyczy tylko adresów <code>/refresh</code> i <code>/logout</code>, bo tylko one działają na samym ciasteczku. Inne adresy wymagają JWT w nagłówku, a cudza strona go nie zna.</p>
+
+        <p>Przed tym chronią dwie zasuwy w jednych drzwiach:</p>
+
+        <ol>
+            <li>Cecha <code>SameSite=Strict</code>: przeglądarka nie dołącza ciasteczka do żądań wysłanych z cudzej strony.</li>
+            <li><a href="../src/Biblioteka.Api/Auth/SameOriginFilter.cs"><code>Auth/SameOriginFilter.cs</code></a>, klasa <code>SameOriginFilter</code>, patrzy na nagłówki <code>Sec-Fetch-Site</code> i <code>Origin</code>. Przeglądarka dokłada je sama, a strona nie może ich zmienić. Gdy mówią „z cudzej strony”, serwer odpowiada kodem 403 i słowami „To żądanie przyszło z innej strony, więc je odrzucam.”. Postman tych nagłówków nie wysyła, więc działa. Sprawdza to test <code>ForeignSiteIsBlocked</code>.</li>
+        </ol>
+
+        <a id="uniewaznianie"></a>
+
+        <h2>Unieważnianie krok po kroku</h2>
+
+        <p>Na przykładzie wylogowania:</p>
+
+        <ol>
+            <li>Przycisk „Wyloguj” woła metodę <code>logOut</code> w pliku <code>js/app.js</code>, a ta metodę <code>logout</code> klasy <code>Session</code> w pliku <code>js/session.js</code>. Strona wysyła <code>POST /api/auth/client/logout</code>, a przeglądarka dokłada ciasteczko z kwitem.</li>
+            <li><code>SameOriginFilter</code> sprawdza, czy żądanie przyszło z naszej strony.</li>
+            <li><a href="../src/Biblioteka.Api/Auth/AuthEndpoints.cs"><code>Auth/AuthEndpoints.cs</code></a>, metoda <code>LogoutAsync</code>, woła <code>SessionService.EndAsync</code>. Ta odczytuje numer sesji z kwitu, kasuje wiersz sesji i wpisuje numer na listę zakończonych sesji na 15 sekund.</li>
+            <li><code>RefreshCookie.Delete</code> wysyła ciasteczko z datą z 1970 roku, więc przeglądarka je wyrzuca. Serwer odpowiada kodem 204.</li>
+            <li>Strona w części <code>finally</code> metody <code>logout</code> woła <code>#forget</code> i zapomina JWT, nawet gdy serwer nie odpowiedział. Gdy odpowiedział, pokazuje napis „Wylogowano. Ani JWT, ani refresh token już nie działają.”.</li>
+        </ol>
+
+        <p>Od tej chwili kopia JWT dostaje kod 401 od listy zakończonych sesji, a kopia kwitu nie znajduje sesji. Lista trzyma numer tylko 15 sekund, bo później każdy JWT tej sesji i tak jest przeterminowany, więc lista nie rośnie bez końca. Sprawdza to test <code>LogoutStopsBothTokensAtOnce</code> z pliku <a href="../tests/Biblioteka.Tests/Auth/LoginTests.cs"><code>LoginTests.cs</code></a>. Pozostałe chwile, w których sesja się kończy, opisuje tabela w lekcji 3.</p>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <p>Strony są po angielsku.</p>
+
+        <ul>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc8725.html">RFC 8725</a>: dobre praktyki JWT. <a href="https://www.rfc-editor.org/rfc/rfc8725.html#section-3.1">Część 3.1</a> mówi, dlaczego trzeba sprawdzać metodę podpisu.</li>
+            <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html">JSON Web Token Cheat Sheet</a> od OWASP. Przykłady są w Javie, ale rady pasują do każdego języka.</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF">CSRF</a> i <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS">XSS</a> w MDN oraz <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">Cross-Site Request Forgery Prevention Cheat Sheet</a> od OWASP.</li>
+        </ul>
+
+        <p><a href="lekcja_5_odświeżanie.html">← Lekcja 5</a> · Dalej: <a href="lekcja_7_zbuduj_sam.html">Lekcja 7. Zbuduj podobną aplikację →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

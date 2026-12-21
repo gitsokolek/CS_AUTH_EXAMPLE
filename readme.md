@@ -55,7 +55,7 @@ Więcej: [testy](specs/001-biblioteka/08-tests/quickstart.md).
 
 ## Dokumentacja
 
-W folderze `docs` jest plik [index.html](docs/index.html) z wyjaśnieniami: wymagania projektu, opis plików, instrukcja kolekcji Postmana oraz uruchamianie i wyłączanie serwera. Kliknij go dwa razy na dysku, a otworzy się w przeglądarce. Programu nie trzeba do tego uruchamiać.
+W folderze `docs` jest plik [index.html](docs/index.html) z wyjaśnieniami: wymagania projektu, opis plików, instrukcja kolekcji Postmana, uruchamianie i wyłączanie serwera oraz osiem lekcji o tokenach JWT i refresh tokenach, z rysunkami i odnośnikami do kodu. Kliknij go dwa razy na dysku, a otworzy się w przeglądarce. Programu nie trzeba do tego uruchamiać.
 
 Projekt jest też opisany w standardzie spec-kit, tak dokładnie, że z samych dokumentów da się go odtworzyć od zera.
 

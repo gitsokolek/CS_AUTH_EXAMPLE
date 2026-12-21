@@ -1,0 +1,67 @@
+<!-- Po co: rysunek „Mapa klas” do lekcji 3. Gdzie i w jakim celu: pokazuje go strona docs/lekcja_3_życie_tokenów.html. Opis jest w specs/001-biblioteka/10-docs/contracts/rysunki/mapa-klas.md. Zmieniaj najpierw tam, a potem tutaj. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="690" viewBox="0 0 760 690" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#1f2328">
+    <!-- Nazwa rysunku. Czytnik ekranu przeczyta ją, gdy ktoś otworzy sam plik. -->
+    <title>Mapa klas</title>
+    <!-- Groty strzałek: pełny dla wywołań i żądań, pusty dla odpowiedzi, czerwone dla oszusta i odmowy. -->
+    <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#0f4761"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#0f4761" stroke-width="1.5"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L10 5L0 9z" fill="#b3261e"/></marker><marker id="q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#b3261e" stroke-width="1.5"/></marker></defs>
+    <!-- Białe tło całego rysunku. -->
+    <rect x="0" y="0" width="760" height="690" rx="0" fill="#fff" stroke="none"/>
+    <!-- Pole przeglądarki. -->
+    <rect x="10" y="10" width="740" height="100" rx="10" fill="#f6f9fb" stroke="#d7dee4" stroke-width="1.5"/><text x="24" y="30" font-size="12" font-weight="700" fill="#5b6670">Przeglądarka: pliki z folderu src/Biblioteka.Api/wwwroot/js</text>
+    <!-- Plik js/jwt.js. -->
+    <rect x="30" y="46" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="120" y="68" text-anchor="middle"><tspan x="120" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">js/jwt.js</tspan><tspan x="120" dy="17" font-size="12">funkcja readClaims</tspan></text>
+    <!-- Plik js/app.js. -->
+    <rect x="290" y="46" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="380" y="68" text-anchor="middle"><tspan x="380" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">js/app.js</tspan><tspan x="380" dy="17" font-size="12">funkcja createLibrary</tspan></text>
+    <!-- Plik js/session.js. -->
+    <rect x="550" y="46" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="640" y="68" text-anchor="middle"><tspan x="640" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">js/session.js</tspan><tspan x="640" dy="17" font-size="12">klasa Session</tspan></text>
+    <!-- app.js woła readClaims z jwt.js i metody klasy Session. -->
+    <path d="M290 72H212" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><path d="M470 72H548" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- Pole serwera. -->
+    <rect x="10" y="150" width="740" height="528" rx="10" fill="#f6f9fb" stroke="#d7dee4" stroke-width="1.5"/><text x="24" y="171" font-size="12" font-weight="700" fill="#5b6670">Serwer: folder src/Biblioteka.Api</text>
+    <!-- Strażnik, przez którego przechodzi każde żądanie do API. -->
+    <rect x="30" y="185" width="700" height="54" rx="6" fill="#fff" stroke="#0f4761" stroke-width="2.5"/><text x="44" y="207"><tspan x="44" dy="0" font-weight="700">Strażnik z ASP.NET Core</tspan><tspan x="44" dy="18" font-size="12">sprawdza JWT i rolę, włącza go Program.cs</tspan></text><text x="400" y="207" font-size="12"><tspan x="400" dy="0">Adresy /api/auth/… wpuszcza bez JWT,</tspan><tspan x="400" dy="18">pozostałe tylko z ważnym JWT.</tspan></text>
+    <!-- Żądania logowania, odświeżania i wylogowania. -->
+    <path d="M580 98V130H380V263" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="570" y="125" font-size="11.5" text-anchor="end" fill="#5b6670">logowanie, odświeżanie, wylogowanie</text>
+    <!-- Pozostałe żądania, zawsze z JWT w nagłówku. -->
+    <path d="M690 98V263" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><text x="682" y="145" font-size="11.5" text-anchor="end" fill="#5b6670">inne adresy z JWT</text>
+    <!-- TokensSetup ustawia strażnikowi reguły i klucz. -->
+    <rect x="30" y="270" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="120" y="292.1" text-anchor="middle"><tspan x="120" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/TokensSetup</tspan><tspan x="120" dy="17" font-size="12">klucz i reguły JWT</tspan></text>
+    <!-- Przerywana strzałka: TokensSetup ustawia strażnika. -->
+    <path d="M120 270V241" fill="none" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#s)"/><text x="128" y="258" font-size="11.5" fill="#5b6670">ustawia</text>
+    <!-- AuthEndpoints: adresy logowania, odświeżania i wylogowania. -->
+    <rect x="290" y="265" width="180" height="97" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="380" y="284.1" text-anchor="middle"><tspan x="380" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/AuthEndpoints</tspan><tspan x="380" dy="17" font-size="12">adresy /api/auth/…</tspan></text>
+    <!-- SameOriginFilter pilnuje dwóch z tych adresów, dlatego stoi w środku. -->
+    <rect x="300" y="314" width="160" height="40" rx="6" fill="#fff" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="4 3"/><text x="380" y="331.1" text-anchor="middle"><tspan x="380" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="11.5">SameOriginFilter</tspan><tspan x="380" dy="15" font-size="11">odświeżanie, wylogowanie</tspan></text>
+    <!-- Adresy książek, wypożyczeń i kont. -->
+    <rect x="550" y="265" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="640" y="287.1" text-anchor="middle"><tspan x="640" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Books, Accounts</tspan><tspan x="640" dy="17" font-size="12">książki, wypożyczenia, konta</tspan></text>
+    <!-- Klasa AccountService. -->
+    <rect x="30" y="400" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="120" y="422.1" text-anchor="middle"><tspan x="120" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Accounts/AccountService</tspan><tspan x="120" dy="17" font-size="12">konto i hasło</tspan></text>
+    <!-- Klasa SessionService. -->
+    <rect x="290" y="400" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="380" y="422.1" text-anchor="middle"><tspan x="380" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/SessionService</tspan><tspan x="380" dy="17" font-size="12">sesje i refresh tokeny</tspan></text>
+    <!-- Klasa CurrentUser. -->
+    <rect x="550" y="400" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="640" y="422.1" text-anchor="middle"><tspan x="640" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/CurrentUser</tspan><tspan x="640" dy="17" font-size="12">konto i status z JWT</tspan></text>
+    <!-- AuthEndpoints woła AccountService i SessionService. -->
+    <path d="M320 362V380H120V398" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><path d="M380 362V398" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- Adresy książek i kont pytają CurrentUser, kto wysłał żądanie. -->
+    <path d="M640 317V398" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- AccountService woła SessionService, gdy zmienia hasło albo kasuje konto. -->
+    <path d="M210 426H288" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- Klasa PasswordService. -->
+    <rect x="30" y="500" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="120" y="522" text-anchor="middle"><tspan x="120" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/PasswordService</tspan><tspan x="120" dy="17" font-size="12">skróty haseł</tspan></text>
+    <!-- Klasa JwtIssuer. -->
+    <rect x="290" y="500" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="380" y="522" text-anchor="middle"><tspan x="380" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/JwtIssuer</tspan><tspan x="380" dy="17" font-size="12">robi i podpisuje JWT</tspan></text>
+    <!-- Klasa RefreshCookie. -->
+    <rect x="550" y="500" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="640" y="522" text-anchor="middle"><tspan x="640" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/RefreshCookie</tspan><tspan x="640" dy="17" font-size="12">ciasteczko z kwitem</tspan></text>
+    <!-- AccountService woła PasswordService, a SessionService woła JwtIssuer. -->
+    <path d="M120 452V498" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><path d="M380 452V498" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- AuthEndpoints woła RefreshCookie. -->
+    <path d="M470 300H510V526H548" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- Klasa Session z folderu Data, czyli wiersz tabeli Sessions. -->
+    <rect x="30" y="600" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="120" y="622" text-anchor="middle"><tspan x="120" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Data/Session</tspan><tspan x="120" dy="17" font-size="12">wiersz tabeli Sessions</tspan></text>
+    <!-- Klasa EndedSessions. -->
+    <rect x="290" y="600" width="180" height="52" rx="6" fill="#e7f0f5" stroke="#0f4761" stroke-width="1.5"/><text x="380" y="622" text-anchor="middle"><tspan x="380" dy="0" font-family="Consolas, monospace" font-weight="700" font-size="12.5">Auth/EndedSessions</tspan><tspan x="380" dy="17" font-size="12">lista zakończonych sesji</tspan></text>
+    <!-- SessionService zapisuje sesje w bazie i dopisuje je do listy zakończonych. -->
+    <path d="M310 452V476H250V626H212" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/><path d="M450 452V476H490V626H472" fill="none" stroke="#0f4761" stroke-width="1.5" marker-end="url(#s)"/>
+    <!-- Przerywana strzałka: strażnik sprawdza listę zakończonych sesji. -->
+    <path d="M730 212H742V666H380V654" fill="none" stroke="#0f4761" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#s)"/><text x="605" y="661" font-size="11.5" text-anchor="middle" fill="#5b6670">czy sesja trwa?</text>
+</svg>

@@ -13,5 +13,9 @@ Ten moduł powstaje na końcu, bo opisuje gotowy kod i gotowe kolekcje.
 - [x] T1007 [US9] Dopisz w `readme.md`, że w folderze `docs` jest `index.html` z wyjaśnieniami. Nazwa tego pliku ma być zapisana małymi literami
 - [x] T1008 [US9] Uruchom testy i przejdź [sprawdzenie ręczne](quickstart.md#sprawdzenie-ręczne)
 - [x] T1009 [P] [US9] Utwórz `docs/uruchamianie_i_wyłączanie.html` z [treści strony o serwerze](contracts/uruchamianie.md) i wykonaj tę instrukcję w prawdziwym oknie CMD
+- [x] T1010 [US9] Napisz treść ośmiu lekcji, od [lekcji 1](contracts/lekcja-1.md) do lekcji 8. Nowych testów nie pisz (wymaganie [7.6](../../requirements.md#p7-6))
+- [x] T1011 [US9] Narysuj rysunki według [kontraktu rysunków](contracts/rysunki.md) i dopisz komentarz nad każdym znacznikiem
+- [x] T1012 [US9] Utwórz strony lekcji z ich treści, dopisz kafelki na stronie głównej i reguły w `docs/dokumentacja.css`
+- [x] T1013 [US9] Przejdź [przegląd lekcji](quickstart.md#przegląd-lekcji) oczami ucznia i popraw luki w tekście i na rysunkach
 
-**Zależności**: T1001 → T1002 → T1003–T1006 i T1009 → T1007 → T1008.
+**Zależności**: T1001 → T1002 → T1003–T1006 i T1009 → T1007 → T1008. Lekcje: T1010 → T1011 → T1012 → T1013.

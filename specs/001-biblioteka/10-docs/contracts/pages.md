@@ -1,12 +1,12 @@
 # Budowa stron dokumentacji (Contracts)
 
-↑ [Specyfikacja modułu](../spec.md) · [Wygląd](styles.md)
+↑ [Specyfikacja modułu](../spec.md) · [Wygląd](styles.md) · [Zamiana Markdownu na HTML](zamiana.md)
 
 Szkielet i stronę główną przepisuje się dokładnie, linijka po linijce. Tylko wcięcia nie mają znaczenia. Na stronach nad każdą linijką jest jeszcze komentarz, a tutaj komentarzy nie ma.
 
 ## Strony
 
-Cztery strony z treścią mają ten sam szkielet. Różnią się tym, co jest w tabeli. Treść to wszystko, co w podanym dokumencie stoi pod poziomą kreską.
+Cztery strony o projekcie i osiem lekcji mają ten sam szkielet. Różnią się tym, co jest w tabeli. Treść to wszystko, co w podanym dokumencie stoi pod poziomą kreską, zamienione na HTML według [tabeli zamian](zamiana.md).
 
 | Plik w folderze `docs` | Tytuł | Podtytuł | Skąd treść |
 |---|---|---|---|
@@ -14,6 +14,14 @@ Cztery strony z treścią mają ten sam szkielet. Różnią się tym, co jest w 
 | `opis_plików.html` | Opis plików | Który plik za co odpowiada | [opis-plikow.md](opis-plikow.md) |
 | `kolekcje_postman.html` | Kolekcje Postmana | Instrukcja obsługi | [kolekcje-postman.md](kolekcje-postman.md) |
 | `uruchamianie_i_wyłączanie.html` | Uruchamianie i wyłączanie | Serwer krok po kroku | [uruchamianie.md](uruchamianie.md) |
+| `lekcja_1_podstawy.html` | Lekcja 1. Przeglądarka, serwer i rozmowa między nimi | Teoria: jak strona rozmawia z serwerem | [lekcja-1.md](lekcja-1.md) |
+| `lekcja_2_po_co_tokeny.html` | Lekcja 2. Po co są JWT i refresh tokeny | Teoria: bilet i kwit | [lekcja-2.md](lekcja-2.md) |
+| `lekcja_3_życie_tokenów.html` | Lekcja 3. Wydawanie, odświeżanie i unieważnianie | Teoria: życie tokenów w kodzie | [lekcja-3.md](lekcja-3.md) |
+| `lekcja_4_logowanie.html` | Lekcja 4. Wejście na stronę i logowanie | W aplikacji: pierwsze kroki | [lekcja-4.md](lekcja-4.md) |
+| `lekcja_5_odświeżanie.html` | Lekcja 5. Gdy JWT wygasa: odświeżanie | W aplikacji: co 15 sekund | [lekcja-5.md](lekcja-5.md) |
+| `lekcja_6_podróbki.html` | Lekcja 6. Podróbki, kradzieże i unieważnianie | W aplikacji: obrona przed oszustami | [lekcja-6.md](lekcja-6.md) |
+| `lekcja_7_zbuduj_sam.html` | Lekcja 7. Zbuduj podobną aplikację | Przepis krok po kroku | [lekcja-7.md](lekcja-7.md) |
+| `lekcja_8_sprawdzian.html` | Lekcja 8. Częste błędy i sprawdzian | Sprawdź, czy wszystko rozumiesz | [lekcja-8.md](lekcja-8.md) |
 
 ## Szkielet strony z treścią
 
@@ -47,33 +55,9 @@ Cztery strony z treścią mają ten sam szkielet. Różnią się tym, co jest w 
 
 Strona, która ma własne reguły w [kontrakcie wyglądu](styles.md), ma je w elemencie `<style>` na końcu `<head>`. Dotyczy to też strony głównej.
 
-## Zamiana Markdownu na HTML
-
-| W dokumencie | Na stronie |
-|---|---|
-| nagłówek `##` albo `###` | `<h2>` albo `<h3>` |
-| akapit | `<p>` |
-| lista z myślnikami albo z numerami | `<ul>` albo `<ol>`, a w środku `<li>` |
-| tabela | `<table aria-label="…">` z nazwą nagłówka, pod którym stoi. W środku `<thead>` z komórkami `<th scope="col">` i `<tbody>` z komórkami `<td>` |
-| cytat, czyli akapit po znaku `>` | wyróżnione pudełko `<div class="notka"><p>` |
-| blok z poleceniem | `<pre><code>` |
-| kod, pogrubienie, pochylenie | `<code>`, `<strong>`, `<em>` |
-| odnośnik do innej strony z folderu `docs` | `<a href="…">` z samą nazwą pliku, bo strony leżą w jednym folderze |
-
-Strona z wymaganiami ma jeszcze numery, do których prowadzą odnośniki:
-
-| W `requirements.md` | Na stronie |
-|---|---|
-| dział, na przykład 5 | `<section id="dzial-5">`, a w nim `<h2><span class="nr">5. </span>` z tytułem i punkty w listach `<ol>` |
-| punkt, na przykład 5.3 | `<li id="p5-3"><span class="nr">5.3 </span>` z treścią. Tabela albo lista, która należy do punktu, jest w środku tego samego `<li>` |
-| podpunkt a) w punkcie 7.3 | `<li id="p7-3a"><span class="nr">a) </span>` z treścią, w liście `<ol class="podpunkty">` |
-| odnośnik do punktu 5.3 | `<a href="#p5-3">` |
-
-Po liczbie, po skrócie „pkt” i przed ukośnikiem stoi tam twarda spacja `&nbsp;`, żeby koniec linijki nie rozdzielił słów, które należą do siebie.
-
 ## Strona główna
 
-Ikony na kafelkach to rysunki z linii: podkładka z listą zadań, kartka z tekstem, papierowy samolot i przycisk zasilania.
+Ikony na kafelkach to rysunki z linii: podkładka z listą zadań, kartka z tekstem, papierowy samolot i przycisk zasilania. Kafelki lekcji mają zamiast ikony numer lekcji.
 
 ```html
 <!DOCTYPE html>
@@ -151,6 +135,66 @@ Ikony na kafelkach to rysunki z linii: podkładka z listą zadań, kartka z teks
         <span class="etykieta">krok po kroku</span>
         <h2>Uruchamianie i wyłączanie</h2>
         <p>Jak uruchomić serwer w oknie CMD, pod jakim adresem i na jakim porcie jest strona oraz jak wyłączyć serwer.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+    </nav>
+    <h2 class="dzial">Lekcje o tokenach</h2>
+    <p class="wstep">Osiem lekcji po kolei: od rozmowy przeglądarki z serwerem do własnej aplikacji z logowaniem.</p>
+    <nav class="kafelki" aria-label="Lekcje o tokenach">
+      <a class="kafelek" href="lekcja_1_podstawy.html">
+        <span class="ikona numer" aria-hidden="true">1</span>
+        <span class="etykieta">teoria</span>
+        <h2>Lekcja 1. Przeglądarka, serwer i rozmowa między nimi</h2>
+        <p>Żądanie i odpowiedź, kody, nagłówki, ciasteczka, HTTPS oraz różnica między uwierzytelnianiem a autoryzacją.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_2_po_co_tokeny.html">
+        <span class="ikona numer" aria-hidden="true">2</span>
+        <span class="etykieta">teoria</span>
+        <h2>Lekcja 2. Po co są JWT i refresh tokeny</h2>
+        <p>Z czego składa się JWT, jak działa podpis i dlaczego potrzebne są dwa tokeny.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_3_życie_tokenów.html">
+        <span class="ikona numer" aria-hidden="true">3</span>
+        <span class="etykieta">teoria</span>
+        <h2>Lekcja 3. Wydawanie, odświeżanie i unieważnianie</h2>
+        <p>Całe życie tokenów krok po kroku, z klasami i metodami, które za nie odpowiadają.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_4_logowanie.html">
+        <span class="ikona numer" aria-hidden="true">4</span>
+        <span class="etykieta">w aplikacji</span>
+        <h2>Lekcja 4. Wejście na stronę i logowanie</h2>
+        <p>Co dzieje się z tokenami po otwarciu strony oraz po udanym i nieudanym logowaniu.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_5_odświeżanie.html">
+        <span class="ikona numer" aria-hidden="true">5</span>
+        <span class="etykieta">w aplikacji</span>
+        <h2>Lekcja 5. Gdy JWT wygasa: odświeżanie</h2>
+        <p>Jak strona i serwer zauważają koniec JWT oraz gdzie i jak powstaje nowy.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_6_podróbki.html">
+        <span class="ikona numer" aria-hidden="true">6</span>
+        <span class="etykieta">w aplikacji</span>
+        <h2>Lekcja 6. Podróbki, kradzieże i unieważnianie</h2>
+        <p>Jak serwer wykrywa fałszywe i skradzione tokeny i jak tokeny przestają działać.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_7_zbuduj_sam.html">
+        <span class="ikona numer" aria-hidden="true">7</span>
+        <span class="etykieta">praktyka</span>
+        <h2>Lekcja 7. Zbuduj podobną aplikację</h2>
+        <p>Przepis na wypożyczalnię kaset albo sklep internetowy z logowaniem przez JWT.</p>
+        <span class="otworz">Otwórz <span class="strzalka">→</span></span>
+      </a>
+      <a class="kafelek" href="lekcja_8_sprawdzian.html">
+        <span class="ikona numer" aria-hidden="true">8</span>
+        <span class="etykieta">sprawdzian</span>
+        <h2>Lekcja 8. Częste błędy i sprawdzian</h2>
+        <p>Błędy, których trzeba unikać, i pytania z odpowiedziami.</p>
         <span class="otworz">Otwórz <span class="strzalka">→</span></span>
       </a>
     </nav>

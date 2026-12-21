@@ -2,7 +2,7 @@
 
 ↑ [Specyfikacja modułu](../spec.md) · [Budowa stron](pages.md) · Same kolekcje: [07-postman](../../07-postman/spec.md)
 
-Pod kreską jest cała treść strony `docs/kolekcje_postman.html`, słowo w słowo. Jak zamienić ją na HTML, mówi [tabela zamian](pages.md#zamiana-markdownu-na-html). Foldery i żądania mają te same nazwy i tę samą kolejność co w plikach kolekcji. Gdy żądanie ma skończyć się błędem, za nazwą stoi w nawiasie jego kod.
+Pod kreską jest cała treść strony `docs/kolekcje_postman.html`, słowo w słowo. Jak zamienić ją na HTML, mówi [tabela zamian](zamiana.md). Foldery i żądania mają te same nazwy i tę samą kolejność co w plikach kolekcji. Gdy żądanie ma skończyć się błędem, za nazwą stoi w nawiasie jego kod.
 
 ---
 

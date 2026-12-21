@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 2 o tokenach JWT i refresh tokenach: po co są JWT i refresh tokeny (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-2.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 2. Po co są JWT i refresh tokeny – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 2. Po co są JWT i refresh tokeny</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Teoria: bilet i kwit</p>
+        </header>
+
+        <p>Z lekcji 1 wiesz, że serwer nie pamięta, kto wysłał poprzednie żądanie, a dołączanie hasła do każdego żądania to zły pomysł. Ta lekcja wyjaśnia, jak radzą sobie z tym dwa tokeny: JWT i refresh token. Token to napis, który coś udowadnia, tak jak bilet udowadnia, że zapłaciłeś za wejście.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#bilet">Bilet zamiast hasła</a></li>
+            <li><a href="#budowa">Z czego składa się JWT</a></li>
+            <li><a href="#podpis">Podpis, którego nie da się podrobić</a></li>
+            <li><a href="#krotko">Dlaczego JWT żyje tak krótko</a></li>
+            <li><a href="#kwit">Refresh token, czyli kwit na nowy bilet</a></li>
+            <li><a href="#porownanie">Dwa tokeny w jednej tabeli</a></li>
+            <li><a href="#dlaczego-dwa">Dlaczego nie jeden token</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="bilet"></a>
+
+        <h2>Bilet zamiast hasła</h2>
+
+        <p>Pomyśl o kinie. W kasie płacisz raz, a potem przy wejściu na salę pokazujesz już tylko bilet. Bileter nie dzwoni do kasy, żeby zapytać, czy bilet jest prawdziwy. Poznaje to po znaku, który umie zrobić tylko kasa, i patrzy, czy seans jeszcze się nie skończył.</p>
+
+        <p>JWT, czyli JSON Web Token, to właśnie taki bilet. Serwer daje go po zalogowaniu. Na bilecie są napisy: kim jesteś, jaką masz rolę i do kiedy bilet działa. Serwer podpisuje bilet, więc przy każdym następnym żądaniu sprawdza tylko podpis i godzinę. Nie pyta o hasło i nie zagląda do bazy danych, dlatego robi to bardzo szybko.</p>
+
+        <a id="budowa"></a>
+
+        <h2>Z czego składa się JWT</h2>
+
+        <p>JWT to trzy kawałki tekstu połączone kropkami: <strong>nagłówek</strong>, <strong>treść</strong> i <strong>podpis</strong>. JWT z tej aplikacji ma około 380 znaków i zaczyna się tak: <code>eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOi…</code>.</p>
+
+        <p>Każdy kawałek to bajty zapisane w Base64url. Bajt to najmniejsza porcja danych w komputerze, czyli liczba od 0 do 255. Base64url zamienia dowolne bajty na litery, cyfry, myślnik i podkreślenie, żeby bilet dało się przesłać jako zwykły tekst. To nie jest szyfrowanie. Każdy może zamienić te znaki z powrotem i przeczytać, co jest w środku. Robi to strona w panelu „Twój JWT”: plik <a href="../src/Biblioteka.Api/wwwroot/js/jwt.js"><code>js/jwt.js</code></a>, funkcja <code>readClaims</code>.</p>
+
+        <p><a href="rysunki/budowa_jwt.svg"><img src="rysunki/budowa_jwt.svg" alt="JWT rozcięty na trzy części: nagłówek, treść i podpis. Pod każdą częścią jej odczytana zawartość, a pod podpisem przepis, jak serwer go liczy." /></a></p>
+
+        <p><em>Rysunek 1.</em> Trzy części JWT i to, co w nich jest. Kliknij rysunek, żeby zobaczyć go w pełnym rozmiarze.</p>
+
+        <ul>
+            <li><strong>Nagłówek</strong> mówi, jak bilet jest podpisany: <code>{"alg": "HS256", "typ": "at+jwt"}</code>. <code>HS256</code> to metoda podpisu HMAC-SHA256, a <code>at+jwt</code> znaczy „JWT, który jest biletem wstępu”. Po angielsku bilet wstępu to <em>access token</em>, stąd litery <code>at</code>.</li>
+            <li><strong>Treść</strong> to napisy na bilecie, fachowo <em>claims</em>. Są zapisane w JSON-ie. Opisuje je tabela poniżej.</li>
+            <li><strong>Podpis</strong> to znak, który umie zrobić tylko serwer. Opisuje go następna część lekcji.</li>
+        </ul>
+
+        <h3>Napisy na bilecie</h3>
+
+        <table aria-label="Napisy na bilecie">
+            <thead>
+                <tr><th scope="col">Napis</th><th scope="col">Co znaczy</th><th scope="col">Przykład</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>sub</code></td><td>numer konta, po angielsku <em>subject</em>, czyli „kogo dotyczy”</td><td><code>1</code></td></tr>
+                <tr><td><code>name</code></td><td>login</td><td><code>admin</code></td></tr>
+                <tr><td><code>role</code></td><td>rola: od niej zależy, co wolno</td><td><code>admin</code></td></tr>
+                <tr><td><code>status</code></td><td>status klienta: od niego zależy limit książek. Mają go tylko klienci</td><td><code>bronze</code></td></tr>
+                <tr><td><code>sid</code></td><td>numer sesji, czyli jednego zalogowania</td><td><code>5b1d0c3e-…-…4c5d6e</code></td></tr>
+                <tr><td><code>jti</code></td><td>numer tego jednego biletu</td><td><code>a3f09d12-…</code></td></tr>
+                <tr><td><code>iss</code></td><td>kto wydał bilet, po angielsku <em>issuer</em></td><td><code>biblioteka</code></td></tr>
+                <tr><td><code>aud</code></td><td>dla kogo jest bilet, po angielsku <em>audience</em></td><td><code>biblioteka-api</code></td></tr>
+                <tr><td><code>iat</code></td><td>kiedy bilet wydano, po angielsku <em>issued at</em></td><td><code>1797860990</code></td></tr>
+                <tr><td><code>nbf</code></td><td>od kiedy działa, po angielsku <em>not before</em></td><td><code>1797860990</code></td></tr>
+                <tr><td><code>exp</code></td><td>do kiedy działa, po angielsku <em>expires</em></td><td><code>1797861005</code>, czyli 15 sekund później</td></tr>
+            </tbody>
+        </table>
+
+        <p>Czas jest zapisany jako liczba sekund, które minęły od początku 1970 roku. Tak umówili się twórcy standardu. Nazwy <code>iss</code>, <code>sub</code>, <code>aud</code>, <code>exp</code>, <code>nbf</code>, <code>iat</code> i <code>jti</code> ustala standard JWT, a pozostałe dobrał ten projekt. Bilet z tymi napisami robi plik <a href="../src/Biblioteka.Api/Auth/JwtIssuer.cs"><code>Auth/JwtIssuer.cs</code></a>, klasa <code>JwtIssuer</code>, metoda <code>Create</code>.</p>
+
+        <a id="podpis"></a>
+
+        <h2>Podpis, którego nie da się podrobić</h2>
+
+        <p>Podpis powstaje tak: serwer bierze nagłówek i treść biletu, dokłada swój tajny klucz i z tej mieszanki liczy skrót. Skrót to odcisk palca tekstu. Z tekstu łatwo go policzyć, ale z odcisku nie da się odtworzyć tekstu, a zmiana jednej litery daje zupełnie inny odcisk. Ten przepis nazywa się HMAC-SHA256.</p>
+
+        <p>Przy każdym żądaniu serwer liczy odcisk jeszcze raz i porównuje go z podpisem na bilecie. Gdy ktoś zmieni choć jedną literę treści, na przykład <code>"role": "client"</code> na <code>"role": "admin"</code>, odciski się nie zgodzą. Nowego, pasującego podpisu ten ktoś nie policzy, bo nie zna klucza.</p>
+
+        <p>Tajny klucz to 32 losowe bajty. Serwer losuje go przy każdym uruchomieniu i trzyma tylko w pamięci, więc nie ma go w żadnym pliku: <a href="../src/Biblioteka.Api/Auth/TokensSetup.cs"><code>Auth/TokensSetup.cs</code></a>, klasa <code>TokensSetup</code>, metoda <code>AddTokens</code>. Skutek: po ponownym uruchomieniu serwera żaden stary JWT już nie działa.</p>
+
+        <div class="notka">
+            <p>Zapamiętaj: JWT każdy może przeczytać, ale nikt poza serwerem nie może go zmienić ani zrobić od nowa. Dlatego w JWT nie wolno zapisywać tajemnic, na przykład hasła.</p>
+        </div>
+
+        <a id="krotko"></a>
+
+        <h2>Dlaczego JWT żyje tak krótko</h2>
+
+        <p>JWT to bilet na okaziciela. Serwer nie sprawdza, kto go pokazuje, tylko czy bilet jest prawdziwy i ważny. Kto ukradnie bilet, może go używać jak właściciel. Do tego raz wydanego biletu nie da się „odpodpisać”: podpis zostaje dobry aż do godziny zapisanej w <code>exp</code>.</p>
+
+        <p>Dlatego bilet żyje krótko. Złodziej ma mało czasu, a nowa rola albo nowy status szybko trafiają na nowy bilet. W prawdziwych aplikacjach JWT działa zwykle kilka minut. Tutaj tylko 15 sekund, żeby wszystko działo się na twoich oczach. O to prosi wymaganie 4.3, a ustawia to <code>AccessTokenLifetime</code> w pliku <a href="../src/Biblioteka.Api/appsettings.json"><code>appsettings.json</code></a>. Klasa <code>TokenSettings</code> z pliku <a href="../src/Biblioteka.Api/Auth/TokenSettings.cs"><code>Auth/TokenSettings.cs</code></a> pozwala tam na JWT od 1 sekundy do 5 minut i na sesję najwyżej na dobę. Przy złych wartościach serwer nie wystartuje, więc literówka nie zrobi z biletu na 15 sekund biletu na 15 godzin.</p>
+
+        <a id="kwit"></a>
+
+        <h2>Refresh token, czyli kwit na nowy bilet</h2>
+
+        <p>Krótki bilet ma wadę: co 15 sekund trzeba by podawać hasło. Rozwiązaniem jest drugi token, refresh token. To <strong>kwit na nowy bilet</strong>. Kto odda kwit w specjalnym okienku, dostaje nowy bilet i nowy kwit. Każdy kwit działa tylko raz. Wymiana kwitu na nowy przy każdym użyciu nazywa się rotacją.</p>
+
+        <p>Refresh token w tej aplikacji wygląda tak: <code>5b1d0c3e…4c5d6e.Qm9uam91…r0kXy9Zq</code>. Przed kropką jest numer sesji (32 znaki), a po kropce 32 losowe bajty zapisane w Base64url (43 znaki). Numer sesji mówi serwerowi, gdzie szukać, a losowa część udowadnia, że kwit jest prawdziwy. Kwit nie ma w środku żadnych napisów ani podpisu. Serwer rozpoznaje go po tym, że ma u siebie zapisany jego skrót.</p>
+
+        <p>Kwit działa najdłużej do końca sesji. Sesja to jedna wizyta: od zalogowania do wylogowania, ale najwyżej 30 minut. Odświeżanie nie przesuwa tego końca. Po 30 minutach trzeba znowu podać hasło. Ustawia to <code>RefreshTokenLifetime</code> w pliku <code>appsettings.json</code>.</p>
+
+        <a id="porownanie"></a>
+
+        <h2>Dwa tokeny w jednej tabeli</h2>
+
+        <table aria-label="Dwa tokeny w jednej tabeli">
+            <thead>
+                <tr><th scope="col">Pytanie</th><th scope="col">JWT, czyli bilet</th><th scope="col">Refresh token, czyli kwit</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Do czego służy?</td><td>wchodzi się z nim pod adresy API</td><td>wymienia się go na nowy bilet i nowy kwit</td></tr>
+                <tr><td>Jak długo działa?</td><td>15 sekund</td><td>jeden raz, najdłużej do końca sesji</td></tr>
+                <tr><td>Co ma w środku?</td><td>napisy i podpis</td><td>numer sesji i losową część</td></tr>
+                <tr><td>Gdzie leży?</td><td>w pamięci strony, w klasie <code>Session</code> z pliku <code>js/session.js</code></td><td>w ciasteczku <code>HttpOnly</code>, którego strona nie widzi</td></tr>
+                <tr><td>Komu się go pokazuje?</td><td>każdemu adresowi API, w nagłówku <code>Authorization</code></td><td>trafia do serwera z każdym żądaniem, ale czytają go tylko adresy <code>/login</code>, <code>/refresh</code> i <code>/logout</code></td></tr>
+                <tr><td>Jak serwer go sprawdza?</td><td>liczy podpis i patrzy na zegar, bez bazy danych</td><td>szuka jego skrótu w tabeli <code>Sessions</code> w bazie</td></tr>
+                <tr><td>Czy można go cofnąć od razu?</td><td>tylko listą zakończonych sesji (lekcja 3)</td><td>tak, wystarczy skasować wiersz sesji w bazie</td></tr>
+            </tbody>
+        </table>
+
+        <a id="dlaczego-dwa"></a>
+
+        <h2>Dlaczego nie jeden token</h2>
+
+        <ul>
+            <li><strong>Jeden długi JWT</strong>: złodziej miałby go na długo, nie dałoby się go łatwo cofnąć, a nowy status czekałby do końca jego życia.</li>
+            <li><strong>Sam kwit, bez biletu</strong>: serwer przy każdym żądaniu musiałby szukać kwitu w bazie danych, a skoro kwit działa raz, trzeba by go wymieniać po każdym żądaniu.</li>
+            <li><strong>Dwa tokeny</strong> łączą zalety. Bilet szybko się sprawdza i żyje krótko. Kwit jest schowany przed skryptami, serwer sprawdza go rzadko i można go cofnąć w każdej chwili.</li>
+        </ul>
+
+        <p>Inne aplikacje używają zwykłej sesji: ciasteczka z numerem, który serwer przy każdym żądaniu sprawdza w bazie. To też dobre rozwiązanie. Ten projekt pokazuje JWT, bo o to prosi wymaganie 1.2. Czym sesja w tym projekcie różni się od zwykłej, wyjaśnia strona <a href="opis_plików.html">Opis plików</a>, w części „Czy w tym projekcie jest więc sesja?”.</p>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <p>Strony są po angielsku.</p>
+
+        <ul>
+            <li><a href="https://www.jwt.io/introduction">Wprowadzenie do JWT</a> na stronie jwt.io. Uwaga: nie wklejaj prawdziwych tokenów do stron w internecie. Ktoś mógłby je przeczytać albo ich użyć.</li>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc7519.html">RFC 7519</a>, czyli standard JWT. Listę napisów podaje jego <a href="https://www.rfc-editor.org/rfc/rfc7519.html#section-4.1">część 4.1</a>.</li>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc9068.html">RFC 9068</a>: JWT jako bilet wstępu. Stąd w nagłówku <code>typ</code> równy <code>at+jwt</code>.</li>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc6749.html#section-1.5">RFC 6749, część 1.5</a>: skąd się wziął refresh token. To część standardu OAuth 2.0.</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Base64">Base64</a> w MDN i <a href="https://www.rfc-editor.org/rfc/rfc4648.html#section-5">Base64url w RFC 4648</a>.</li>
+            <li><a href="https://en.wikipedia.org/wiki/HMAC">HMAC</a> w Wikipedii.</li>
+        </ul>
+
+        <p><a href="lekcja_1_podstawy.html">← Lekcja 1</a> · Dalej: <a href="lekcja_3_życie_tokenów.html">Lekcja 3. Wydawanie, odświeżanie i unieważnianie →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>

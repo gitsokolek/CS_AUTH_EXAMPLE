@@ -2,7 +2,7 @@
 
 ↑ [Specyfikacja modułu](../spec.md) · [Budowa stron](pages.md)
 
-Pod kreską jest cała treść strony `docs/opis_plików.html`, słowo w słowo. Jak zamienić ją na HTML, mówi [tabela zamian](pages.md#zamiana-markdownu-na-html).
+Pod kreską jest cała treść strony `docs/opis_plików.html`, słowo w słowo. Jak zamienić ją na HTML, mówi [tabela zamian](zamiana.md).
 
 ## Numery linii
 

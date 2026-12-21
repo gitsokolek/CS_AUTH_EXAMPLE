@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+    Po co: lekcja 3 o tokenach JWT i refresh tokenach: wydawanie, odświeżanie i unieważnianie (wymaganie 10.12).
+    Gdzie i w jakim celu: prowadzi tu kafelek ze strony głównej i odnośniki z sąsiednich lekcji. Te same słowa są w specs/001-biblioteka/10-docs/contracts/lekcja-3.md. Zmieniaj najpierw tam, a potem tutaj.
+-->
+<html lang="pl">
+
+<!-- Informacje dla przeglądarki. Czytelnik ich nie widzi. -->
+<head>
+    <!-- Polskie litery zapisujemy w UTF-8. -->
+    <meta charset="utf-8">
+    <!-- Na telefonie strona ma mieć szerokość ekranu. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Nazwa na karcie przeglądarki. -->
+    <title>Lekcja 3. Wydawanie, odświeżanie i unieważnianie – Biblioteka</title>
+    <!-- Wspólny wygląd wszystkich stron dokumentacji. -->
+    <link rel="stylesheet" href="dokumentacja.css">
+</head>
+
+<!-- Widoczna część strony. -->
+<body>
+
+    <!-- Pasek na górze. Zostaje na ekranie, gdy przewijasz stronę. -->
+    <nav class="pasek">
+        <!-- Strzałka powrotu do strony głównej (wymaganie 10.2). Czytnik ekranu pomija strzałkę i czyta sam napis. -->
+        <a class="powrot" href="index.html"><span class="strzalka" aria-hidden="true">←</span> Dokumentacja</a>
+        <!-- Nazwa projektu. -->
+        <span class="marka">Biblioteka – demo JWT</span>
+    </nav>
+
+    <!-- Biała kartka z treścią. -->
+    <main class="tresc">
+
+        <!-- Początek kartki: tytuł i podtytuł. -->
+        <header>
+            <!-- Tytuł strony. -->
+            <h1>Lekcja 3. Wydawanie, odświeżanie i unieważnianie</h1>
+            <!-- O czym jest strona, w kilku słowach. -->
+            <p class="podtytul">Teoria: życie tokenów w kodzie</p>
+        </header>
+
+        <p>Ta lekcja opisuje całe życie tokenów: jak powstają, jak się je odświeża i jak przestają działać. Przy każdym kroku podaje miejsce w kodzie. Co dokładnie dzieje się na ekranie, pokazują lekcje od 4 do 6.</p>
+
+        <p><strong>W tej lekcji:</strong></p>
+
+        <ol>
+            <li><a href="#mapa">Kto jest kim w kodzie</a></li>
+            <li><a href="#wydawanie">Wydawanie tokenów</a></li>
+            <li><a href="#odswiezanie">Odświeżanie tokenów</a></li>
+            <li><a href="#uniewaznianie">Unieważnianie tokenów</a></li>
+            <li><a href="#wiecej">Gdzie przeczytać więcej</a></li>
+        </ol>
+
+        <a id="mapa"></a>
+
+        <h2>Kto jest kim w kodzie</h2>
+
+        <p><a href="rysunki/mapa_klas.svg"><img src="rysunki/mapa_klas.svg" alt="Mapa klas: po lewej przeglądarka z plikami app.js, session.js i jwt.js, po prawej serwer z klasami z folderów Auth, Accounts i Data. Strzałki pokazują, kto kogo woła." /></a></p>
+
+        <p><em>Rysunek 1.</em> Klasy, które zajmują się tokenami. Strzałka znaczy „woła” albo „wysyła żądanie”. Kliknij rysunek, żeby zobaczyć go w pełnym rozmiarze.</p>
+
+        <table aria-label="Kto jest kim w kodzie">
+            <thead>
+                <tr><th scope="col">Klasa</th><th scope="col">Plik</th><th scope="col">Co robi</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><code>Session</code></td><td><a href="../src/Biblioteka.Api/wwwroot/js/session.js"><code>wwwroot/js/session.js</code></a></td><td>w przeglądarce trzyma JWT w pamięci, dołącza go do żądań, odświeża go i wylogowuje</td></tr>
+                <tr><td><code>createLibrary</code></td><td><a href="../src/Biblioteka.Api/wwwroot/js/app.js"><code>wwwroot/js/app.js</code></a></td><td>funkcja, a nie klasa: w przeglądarce odlicza czas JWT, pokazuje jego napisy i uruchamia odświeżanie</td></tr>
+                <tr><td><code>AuthEndpoints</code></td><td><a href="../src/Biblioteka.Api/Auth/AuthEndpoints.cs"><code>Auth/AuthEndpoints.cs</code></a></td><td>adresy logowania, odświeżania i wylogowania</td></tr>
+                <tr><td><code>AccountService</code></td><td><a href="../src/Biblioteka.Api/Accounts/AccountService.cs"><code>Accounts/AccountService.cs</code></a></td><td>szuka konta i sprawdza hasło, a przy zmianie hasła i kasowaniu konta kończy sesje</td></tr>
+                <tr><td><code>PasswordService</code></td><td><a href="../src/Biblioteka.Api/Auth/PasswordService.cs"><code>Auth/PasswordService.cs</code></a></td><td>liczy i porównuje skróty haseł</td></tr>
+                <tr><td><code>SessionService</code></td><td><a href="../src/Biblioteka.Api/Auth/SessionService.cs"><code>Auth/SessionService.cs</code></a></td><td>zaczyna, odświeża i kończy sesje oraz robi refresh tokeny</td></tr>
+                <tr><td><code>JwtIssuer</code></td><td><a href="../src/Biblioteka.Api/Auth/JwtIssuer.cs"><code>Auth/JwtIssuer.cs</code></a></td><td>robi i podpisuje JWT</td></tr>
+                <tr><td><code>RefreshCookie</code></td><td><a href="../src/Biblioteka.Api/Auth/RefreshCookie.cs"><code>Auth/RefreshCookie.cs</code></a></td><td>zapisuje, czyta i kasuje ciasteczko z refresh tokenem</td></tr>
+                <tr><td><code>TokensSetup</code></td><td><a href="../src/Biblioteka.Api/Auth/TokensSetup.cs"><code>Auth/TokensSetup.cs</code></a></td><td>losuje klucz i mówi strażnikowi, jaki JWT jest ważny</td></tr>
+                <tr><td><code>EndedSessions</code></td><td><a href="../src/Biblioteka.Api/Auth/EndedSessions.cs"><code>Auth/EndedSessions.cs</code></a></td><td>lista zakończonych sesji, przy której strażnik sprawdza każdy JWT</td></tr>
+                <tr><td><code>SameOriginFilter</code></td><td><a href="../src/Biblioteka.Api/Auth/SameOriginFilter.cs"><code>Auth/SameOriginFilter.cs</code></a></td><td>odrzuca odświeżanie i wylogowanie wysłane z cudzej strony</td></tr>
+                <tr><td><code>CurrentUser</code></td><td><a href="../src/Biblioteka.Api/Auth/CurrentUser.cs"><code>Auth/CurrentUser.cs</code></a></td><td>odczytuje z JWT numer konta, status i numer sesji</td></tr>
+                <tr><td><code>Session</code></td><td><a href="../src/Biblioteka.Api/Data/Session.cs"><code>Data/Session.cs</code></a></td><td>jeden wiersz tabeli <code>Sessions</code> w bazie, czyli jedna sesja</td></tr>
+            </tbody>
+        </table>
+
+        <div class="notka">
+            <p>Uwaga: są dwie klasy o nazwie <code>Session</code>. Ta z pliku <code>js/session.js</code> działa w przeglądarce i pilnuje JWT. Ta z pliku <code>Data/Session.cs</code> działa na serwerze i jest wierszem w bazie danych. W lekcjach zawsze podaję plik, żeby ich nie pomylić.</p>
+        </div>
+
+        <p>Strażnik to część programu, która przy każdym żądaniu sprawdza bilet i rolę. W naszym kodzie nie ma go jako osobnej klasy, bo to gotowa część ASP.NET Core z pakietu <code>Microsoft.AspNetCore.Authentication.JwtBearer</code>. Nasz kod mówi mu tylko, co ma sprawdzać (<code>TokensSetup</code>, metoda <code>ConfigureJwt</code>), a plik <a href="../src/Biblioteka.Api/Program.cs"><code>Program.cs</code></a> włącza go poleceniami <code>UseAuthentication</code> i <code>UseAuthorization</code>.</p>
+
+        <a id="wydawanie"></a>
+
+        <h2>Wydawanie tokenów</h2>
+
+        <p>Tokeny dostaje tylko ktoś, o kim serwer wie na pewno, kim jest, czyli po dobrym loginie i haśle. Wydawanie ma pięć kroków:</p>
+
+        <ol>
+            <li><strong>Sprawdzenie hasła.</strong> <code>AccountService</code>, metoda <code>FindByPasswordAsync</code>, szuka konta po loginie i roli, a <code>PasswordService</code>, metoda <code>IsCorrect</code>, porównuje hasło ze skrótem z bazy. W bazie nie ma haseł, tylko ich skróty z solą, czyli z losowym dodatkiem. Skrót liczy się przepisem PBKDF2-HMAC-SHA512 powtórzonym 220 000 razy. Powtórzenia celowo spowalniają liczenie, żeby złodziej bazy nie mógł szybko sprawdzać milionów haseł.</li>
+            <li><strong>Początek sesji.</strong> <code>SessionService</code>, metoda <code>StartAsync</code>, losuje numer sesji i robi refresh token (metoda <code>CreateRefreshToken</code>): numer sesji, kropka i 32 bajty z bezpiecznego losowania, czyli z klasy <code>RandomNumberGenerator</code>. Potem zapisuje w tabeli <code>Sessions</code> wiersz: numer sesji, numer konta, skrót refresh tokena (SHA-256, metoda <code>Hash</code>) i koniec sesji, czyli teraz plus 30 minut. Samego refresh tokena serwer nie zapisuje nigdzie. Skrót wystarczy, żeby poznać prawdziwy kwit, ale złodziej bazy nie zrobi z niego kwitu.</li>
+            <li><strong>Zrobienie JWT.</strong> <code>JwtIssuer</code>, metoda <code>Create</code>, wpisuje napisy z konta i numer sesji, ustawia czas (od teraz do teraz plus 15 sekund) i podpisuje bilet kluczem. Gotowy tekst składa klasa <code>JsonWebTokenHandler</code> z biblioteki Microsoftu.</li>
+            <li><strong>Wysłanie.</strong> <code>AuthEndpoints</code>, metoda <code>Send</code>, wkłada refresh token do ciasteczka (<code>RefreshCookie</code>, metoda <code>Write</code>), a JWT do treści odpowiedzi. Treść to rekord <code>TokenResponse</code> z pliku <a href="../src/Biblioteka.Api/Auth/AuthContracts.cs"><code>Auth/AuthContracts.cs</code></a>: pola <code>accessToken</code> i <code>expiresInSeconds</code>.</li>
+            <li><strong>Przechowanie.</strong> Klasa <code>Session</code> z pliku <code>js/session.js</code>, metoda <code>#remember</code>, zapisuje JWT w prywatnym polu <code>#token</code>, czyli tylko w pamięci strony. Nie w <code>localStorage</code>, czyli w pamięci przeglądarki dla stron, bo stamtąd odczyta go każdy skrypt. Ciasteczko z refresh tokenem przeglądarka chowa sama, a strona nigdy go nie widzi.</li>
+        </ol>
+
+        <a id="odswiezanie"></a>
+
+        <h2>Odświeżanie tokenów</h2>
+
+        <p>Gdy JWT przestaje działać, strona wymienia kwit na nowy bilet. Odświeżanie ma sześć kroków:</p>
+
+        <ol>
+            <li><strong>Kiedy.</strong> Strona liczy czas od dostania JWT i po 15 sekundach prosi o nowy. Prosi też wtedy, gdy serwer odpowie na zwykłe żądanie kodem 401, a po odświeżeniu powtarza to żądanie jeden raz.</li>
+            <li><strong>Jak.</strong> Strona wysyła <code>POST /api/auth/{rola}/refresh</code> bez treści, a w miejscu <code>{rola}</code> stoi <code>client</code>, <code>librarian</code> albo <code>admin</code>. Przeglądarka sama dołącza ciasteczko z kwitem.</li>
+            <li><strong>Sprawdzenie.</strong> <code>SessionService</code>, metoda <code>RefreshAsync</code>, czyta numer sesji z kwitu i szuka w bazie sesji o tym numerze, należącej do konta tej roli. Gdy sesji nie ma albo minęło już 30 minut, odmawia.</li>
+            <li><strong>Rotacja.</strong> Serwer robi nowy kwit i jednym poleceniem bazy danych wpisuje jego skrót w miejsce starego, ale tylko wtedy, gdy w wierszu wciąż jest skrót kwitu, który właśnie przyszedł. Gdy dwa żądania przyjdą z tym samym kwitem w tej samej chwili, uda się tylko jedno.</li>
+            <li><strong>Wykrycie kopii.</strong> Jeśli podmiana się nie udała, kwit był już zużyty, więc ktoś ma jego kopię. Serwer kończy wtedy całą sesję. Dokładniej opisuje to lekcja 6.</li>
+            <li><strong>Nowy JWT.</strong> Bilet powstaje z danych konta świeżo przeczytanych z bazy, więc ma aktualną rolę i status. Dlatego nowy status, który nadał admin albo bibliotekarz, klient widzi najpóźniej po 15 sekundach. Koniec sesji się nie zmienia.</li>
+        </ol>
+
+        <p><a href="rysunki/os_czasu_sesji.svg"><img src="rysunki/os_czasu_sesji.svg" alt="Oś czasu jednej sesji: logowanie, potem co 15 sekund nowy JWT i nowy refresh token, a po 30 minutach koniec sesji i ponowne logowanie." /></a></p>
+
+        <p><em>Rysunek 2.</em> Oś czasu jednej sesji. Każdy kwit działa raz, a każdy bilet 15 sekund. Sesja kończy się najpóźniej 30 minut po zalogowaniu.</p>
+
+        <a id="uniewaznianie"></a>
+
+        <h2>Unieważnianie tokenów</h2>
+
+        <p>Kwit łatwo unieważnić, bo serwer ma go zapisanego w bazie. Z biletem jest trudniej: raz podpisany JWT zostaje prawdziwy aż do godziny <code>exp</code>. Dlatego aplikacja używa czterech sposobów naraz:</p>
+
+        <ol>
+            <li><strong>Krótkie życie JWT.</strong> Bilet sam przestaje działać po 15 sekundach.</li>
+            <li><strong>Skasowanie wiersza sesji.</strong> <code>SessionService</code> ma dwie metody <code>EndAsync</code>. Publiczna odczytuje numer sesji z kwitu i woła prywatną, a ta kasuje wiersz z tabeli <code>Sessions</code> poleceniem <code>ExecuteDeleteAsync</code>. Od tej chwili kwit nic nie znaczy.</li>
+            <li><strong>Lista zakończonych sesji.</strong> Ta sama prywatna metoda wpisuje numer sesji do <code>EndedSessions</code> na 15 sekund, czyli dokładnie na tyle, ile może jeszcze żyć wydany wcześniej JWT. Strażnik po sprawdzeniu podpisu patrzy na tę listę (<code>TokensSetup</code>, zdarzenie <code>OnTokenValidated</code>, czyli miejsce, w którym strażnik woła nasz kod) i odrzuca bilet zakończonej sesji. Lista leży w pamięci serwera, więc to sprawdzenie jest bardzo szybkie.</li>
+            <li><strong>Wyrzucenie tokenów z przeglądarki.</strong> Serwer każe skasować ciasteczko (<code>RefreshCookie</code>, metoda <code>Delete</code>), a strona zapomina JWT (<code>Session</code>, metoda <code>#forget</code>).</li>
+        </ol>
+
+        <h3>Kiedy sesja się kończy</h3>
+
+        <table aria-label="Kiedy sesja się kończy">
+            <thead>
+                <tr><th scope="col">Zdarzenie</th><th scope="col">Co robi kod</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>wylogowanie</td><td><code>AuthEndpoints.LogoutAsync</code> woła <code>SessionService.EndAsync</code> i <code>RefreshCookie.Delete</code></td></tr>
+                <tr><td>ponowne logowanie w tej samej przeglądarce i roli</td><td><code>AuthEndpoints.LoginAsync</code> kończy starszą sesję, której kwit był w ciasteczku</td></tr>
+                <tr><td>zmiana hasła, własna albo przez admina</td><td><code>AccountService.SetPasswordAsync</code> woła <code>SessionService.EndAllAsync</code>, która kończy wszystkie sesje konta</td></tr>
+                <tr><td>skasowanie konta</td><td><code>AccountService.DeleteAsync</code> woła <code>SessionService.EndAllAsync</code></td></tr>
+                <tr><td>drugie użycie tego samego kwitu</td><td><code>SessionService.RefreshAsync</code> woła <code>EndAsync</code></td></tr>
+                <tr><td>minęło 30 minut</td><td>przeglądarka wyrzuca ciasteczko, a <code>SessionService.RefreshAsync</code> odrzuca kwity tej sesji. Gdy ktoś pokaże zachowaną kopię kwitu, kasuje też wiersz sesji. Ostatni JWT działa do swojego <code>exp</code></td></tr>
+                <tr><td>ponowne uruchomienie serwera</td><td>nowy klucz psuje podpisy starych JWT, a baza w pamięci jest pusta, więc stare kwity nie mają sesji</td></tr>
+            </tbody>
+        </table>
+
+        <p>Zmiana statusu klienta sesji nie kończy, i to celowo. Nowy status przychodzi z następnym biletem, bo właśnie to ma pokazać ta aplikacja (wymaganie 4.5).</p>
+
+        <p><a href="rysunki/stany_sesji.svg"><img src="rysunki/stany_sesji.svg" alt="Diagram stanów UML sesji: po zalogowaniu sesja jest aktywna, a każde odświeżenie zostawia ją aktywną z nowym kwitem. Pięć zdarzeń kończy ją od razu. Po 30 minutach sesja jest przeterminowana, a ponowne uruchomienie serwera usuwa wszystko." /></a></p>
+
+        <p><em>Rysunek 3.</em> Stany sesji w języku UML, czyli w umownym języku rysunków, którego używają programiści. Zaokrąglony prostokąt to stan, czarne kółko to początek, a kółko z obwódką to koniec.</p>
+
+        <a id="wiecej"></a>
+
+        <h2>Gdzie przeczytać więcej</h2>
+
+        <p>Strony są po angielsku, chyba że przy odnośniku jest napisane inaczej.</p>
+
+        <ul>
+            <li><a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14">RFC 9700, część 4.14</a>: jak chronić refresh tokeny, w tym rotacja i wykrywanie kopii.</li>
+            <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">Session Management Cheat Sheet</a> i <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a> od OWASP, czyli organizacji, która spisuje zasady bezpiecznego programowania.</li>
+            <li><a href="https://learn.microsoft.com/pl-pl/aspnet/core/security/authentication/configure-jwt-bearer-authentication">Uwierzytelnianie tokenem JWT w ASP.NET Core</a> w dokumentacji Microsoftu, po polsku.</li>
+            <li><a href="https://learn.microsoft.com/pl-pl/dotnet/api/system.security.cryptography.randomnumbergenerator">Bezpieczne losowanie</a> i <a href="https://learn.microsoft.com/pl-pl/ef/core/saving/execute-insert-update-delete">zmiany w bazie jednym poleceniem</a> w dokumentacji Microsoftu, po polsku.</li>
+        </ul>
+
+        <p><a href="lekcja_2_po_co_tokeny.html">← Lekcja 2</a> · Dalej: <a href="lekcja_4_logowanie.html">Lekcja 4. Wejście na stronę i logowanie →</a></p>
+    </main>
+
+    <!-- Stopka z drugim powrotem, żeby po przeczytaniu nie trzeba było przewijać do góry. -->
+    <footer class="stopka">
+        <!-- Odnośnik do strony głównej. -->
+        <p><a href="index.html">← Wróć do spisu dokumentów</a></p>
+    </footer>
+
+</body>
+</html>
